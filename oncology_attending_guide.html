@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>肿瘤内科主治医师知识汇总</title>
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --accent: #2980b9;
+    --light: #ecf0f1;
+    --border: #bdc3c7;
+    --warn: #c0392b;
+    --success: #27ae60;
+    --bg: #f5f7fa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    background: var(--bg);
+    color: #2c3e50;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  #toc-btn {
+    position: fixed; top: 18px; left: 18px; z-index: 1000;
+    background: var(--primary); color: #fff; border: none;
+    border-radius: 6px; padding: 8px 14px; cursor: pointer;
+    font-size: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  #toc-btn:hover { background: var(--accent); }
+  #sidebar {
+    position: fixed; top: 0; left: -320px; width: 300px; height: 100vh;
+    background: #fff; box-shadow: 2px 0 16px rgba(0,0,0,0.15);
+    overflow-y: auto; transition: left 0.3s; z-index: 999;
+    padding: 60px 16px 24px;
+  }
+  #sidebar.open { left: 0; }
+  #sidebar h2 { font-size: 16px; color: var(--primary); margin-bottom: 12px; border-bottom: 2px solid var(--accent); padding-bottom: 8px; }
+  #sidebar a { display: block; padding: 4px 8px; color: #34495e; text-decoration: none; font-size: 13px; border-radius: 4px; margin: 1px 0; }
+  #sidebar a:hover { background: var(--light); color: var(--accent); }
+  #sidebar a.h2-link { font-weight: bold; color: var(--primary); font-size: 14px; margin-top: 8px; }
+  #sidebar a.h3-link { padding-left: 20px; }
+  #sidebar a.h4-link { padding-left: 36px; font-size: 12px; color: #7f8c8d; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 60px; }
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, #2980b9 100%);
+    color: #fff; padding: 48px 40px; border-radius: 12px;
+    margin-bottom: 36px; text-align: center;
+  }
+  .hero h1 { font-size: 32px; margin-bottom: 10px; }
+  .hero p { font-size: 15px; opacity: 0.9; }
+  .hero .meta { font-size: 13px; opacity: 0.75; margin-top: 12px; }
+  section { background: #fff; border-radius: 10px; padding: 32px 36px; margin-bottom: 28px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  h2 { font-size: 22px; color: var(--primary); border-left: 5px solid var(--accent); padding-left: 14px; margin: 0 0 20px; }
+  h3 { font-size: 18px; color: #1a5276; margin: 24px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  h4 { font-size: 15px; color: #2471a3; margin: 18px 0 8px; }
+  h5 { font-size: 14px; color: #1a3a5c; margin: 12px 0 6px; }
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 24px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  th { background: var(--primary); color: #fff; padding: 10px 12px; text-align: left; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .warn-box { background: #fef9f0; border-left: 4px solid #e67e22; padding: 14px 18px; border-radius: 6px; margin: 14px 0; }
+  .info-box { background: #eaf4fb; border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 6px; margin: 14px 0; }
+  .danger-box { background: #fdedec; border-left: 4px solid var(--warn); padding: 14px 18px; border-radius: 6px; margin: 14px 0; }
+  .success-box { background: #eafaf1; border-left: 4px solid var(--success); padding: 14px 18px; border-radius: 6px; margin: 14px 0; }
+  .box-title { font-weight: bold; margin-bottom: 6px; }
+  .tag { display: inline-block; background: #2980b9; color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin: 2px; }
+  .tag-red { background: var(--warn); }
+  .tag-green { background: var(--success); }
+  .tag-orange { background: #e67e22; }
+  .ref-list { font-size: 13px; color: #555; }
+  .ref-list li { margin-bottom: 6px; }
+  .ref-list a { color: var(--accent); word-break: break-all; }
+  .ref-list a:hover { text-decoration: underline; }
+  code { background: #ecf0f1; padding: 1px 6px; border-radius: 3px; font-family: monospace; font-size: 13px; color: #c0392b; }
+  .drug-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .drug-card h5 { color: var(--primary); margin-top: 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width: 700px) { .two-col { grid-template-columns: 1fr; } section { padding: 20px 16px; } .container { padding: 16px 8px 40px; } }
+  .back-top { position: fixed; bottom: 24px; right: 24px; background: var(--accent); color: #fff; border: none; border-radius: 50%; width: 44px; height: 44px; font-size: 20px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  .back-top:hover { background: var(--primary); }
+  .timeline { border-left: 3px solid var(--accent); padding-left: 20px; margin: 14px 0; }
+  .timeline-item { position: relative; margin-bottom: 16px; }
+  .timeline-item::before { content: ''; position: absolute; left: -27px; top: 6px; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 2px var(--accent); }
+</style>
+</head>
+<body>
+<button id="toc-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ 目录</button>
+<div id="sidebar">
+  <h2>📋 知识目录</h2>
+  <a class="h2-link" href="#s1">一、肿瘤学基础</a>
+  <a class="h3-link" href="#s1-1">1.1 定义与分类</a>
+  <a class="h3-link" href="#s1-2">1.2 流行病学</a>
+  <a class="h3-link" href="#s1-3">1.3 病因学</a>
+  <a class="h3-link" href="#s1-4">1.4 发病机制</a>
+  <a class="h3-link" href="#s1-5">1.5 肿瘤标志物</a>
+  <a class="h2-link" href="#s2">二、病理与分子诊断</a>
+  <a class="h3-link" href="#s2-1">2.1 病理分型</a>
+  <a class="h3-link" href="#s2-2">2.2 免疫组化</a>
+  <a class="h3-link" href="#s2-3">2.3 基因检测</a>
+  <a class="h3-link" href="#s2-4">2.4 液体活检</a>
+  <a class="h2-link" href="#s3">三、TNM分期与影像</a>
+  <a class="h2-link" href="#s4">四、肺癌</a>
+  <a class="h3-link" href="#s4-1">4.1 NSCLC</a>
+  <a class="h3-link" href="#s4-2">4.2 SCLC</a>
+  <a class="h2-link" href="#s5">五、乳腺癌</a>
+  <a class="h2-link" href="#s6">六、结直肠癌</a>
+  <a class="h2-link" href="#s7">七、胃癌</a>
+  <a class="h2-link" href="#s8">八、肝癌</a>
+  <a class="h2-link" href="#s9">九、食管癌</a>
+  <a class="h2-link" href="#s10">十、胰腺癌</a>
+  <a class="h2-link" href="#s11">十一、妇科肿瘤</a>
+  <a class="h3-link" href="#s11-1">11.1 宫颈癌</a>
+  <a class="h3-link" href="#s11-2">11.2 卵巢癌</a>
+  <a class="h3-link" href="#s11-3">11.3 子宫内膜癌</a>
+  <a class="h2-link" href="#s12">十二、泌尿系肿瘤</a>
+  <a class="h3-link" href="#s12-1">12.1 肾癌</a>
+  <a class="h3-link" href="#s12-2">12.2 膀胱癌</a>
+  <a class="h3-link" href="#s12-3">12.3 前列腺癌</a>
+  <a class="h2-link" href="#s13">十三、淋巴瘤与白血病</a>
+  <a class="h3-link" href="#s13-1">13.1 淋巴瘤</a>
+  <a class="h3-link" href="#s13-2">13.2 白血病</a>
+  <a class="h2-link" href="#s14">十四、其他常见肿瘤</a>
+  <a class="h2-link" href="#s15">十五、化疗药物学</a>
+  <a class="h2-link" href="#s16">十六、靶向治疗</a>
+  <a class="h2-link" href="#s17">十七、免疫治疗</a>
+  <a class="h2-link" href="#s18">十八、内分泌治疗</a>
+  <a class="h2-link" href="#s19">十九、支持治疗</a>
+  <a class="h2-link" href="#s20">二十、肿瘤急症</a>
+  <a class="h2-link" href="#s21">二十一、临床试验</a>
+  <a class="h2-link" href="#s22">二十二、医患沟通与规范</a>
+  <a class="h2-link" href="#refs">参考文献</a>
+</div>
+
+<div class="container">
+<div class="hero">
+  <h1>🏥 肿瘤内科主治医师知识汇总</h1>
+  <p>理论基础 · 临床诊疗 · 药物治疗 · 急症处理 · 临床试验</p>
+  <div class="meta">整理时间：2024年 ｜ 内容仅供学习参考，临床决策请遵循最新指南及个体化原则</div>
+</div>
+
+<!-- ===== SECTION 1 ===== -->
+<section id="s1">
+<h2>一、肿瘤学基础</h2>
+
+<h3 id="s1-1">1.1 肿瘤的定义与分类</h3>
+<p>肿瘤（Neoplasm/Tumor）是机体在各种致瘤因素作用下，局部组织的细胞在基因水平上失去对其生长的正常调控，导致细胞异常增殖而形成的新生物。</p>
+<div class="two-col">
+<div>
+<h4>良性肿瘤特征</h4>
+<ul>
+  <li>生长缓慢，有包膜，膨胀性生长</li>
+  <li>细胞分化成熟，异型性小</li>
+  <li>不转移，复发少</li>
+  <li>对机体影响小（压迫除外）</li>
+  <li>手术切除预后好</li>
+</ul>
+</div>
+<div>
+<h4>恶性肿瘤特征</h4>
+<ul>
+  <li>生长迅速，无包膜，浸润性生长</li>
+  <li>细胞异型性明显，病理性核分裂</li>
+  <li>可转移（淋巴道、血道、种植）</li>
+  <li>复发率高，严重危害生命</li>
+  <li>治疗需手术+放化疗+靶免</li>
+</ul>
+</div>
+</div>
+
+<h4>恶性肿瘤分类</h4>
+<table>
+  <tr><th>类型</th><th>起源组织</th><th>常见示例</th></tr>
+  <tr><td>癌（Carcinoma）</td><td>上皮组织</td><td>肺癌、胃癌、乳腺癌、结直肠癌</td></tr>
+  <tr><td>肉瘤（Sarcoma）</td><td>间叶组织</td><td>骨肉瘤、软组织肉瘤、横纹肌肉瘤</td></tr>
+  <tr><td>白血病/淋巴瘤</td><td>造血/淋巴组织</td><td>AML、ALL、弥漫大B细胞淋巴瘤</td></tr>
+  <tr><td>神经母细胞瘤</td><td>神经组织</td><td>神经母细胞瘤、胶质母细胞瘤</td></tr>
+  <tr><td>黑色素瘤</td><td>黑色素细胞</td><td>皮肤黑色素瘤、眼脉络膜黑色素瘤</td></tr>
+  <tr><td>生殖细胞肿瘤</td><td>生殖细胞</td><td>睾丸癌、卵巢生殖细胞肿瘤</td></tr>
+</table>
+
+<h3 id="s1-2">1.2 肿瘤流行病学</h3>
+<p>根据国际癌症研究机构（IARC）2022年数据，全球新发癌症约<strong>2000万例</strong>，死亡约<strong>970万例</strong>。中国是全球癌症负担最重的国家之一。</p>
+<h4>中国癌症流行特征（2022年）</h4>
+<ul>
+  <li>新发病例约<strong>482万例</strong>，死亡约<strong>257万例</strong></li>
+  <li>发病率前5位：<strong>肺癌、结直肠癌、甲状腺癌、肝癌、胃癌</strong></li>
+  <li>死亡率前5位：<strong>肺癌、肝癌、胃癌、结直肠癌、食管癌</strong></li>
+  <li>男性发病最高：肺癌；女性发病最高：乳腺癌</li>
+  <li>城乡差异：城市结直肠癌、乳腺癌发病率高；农村食管癌、胃癌仍高发</li>
+</ul>
+<div class="info-box">
+<div class="box-title">📊 重要流行病学概念</div>
+<ul>
+  <li><strong>发病率</strong>：每10万人口中新发病例数</li>
+  <li><strong>患病率</strong>：某时点每10万人口现患病例数</li>
+  <li><strong>死亡率</strong>：每10万人口因癌死亡数</li>
+  <li><strong>5年生存率</strong>：确诊后5年仍存活的比例（中国整体约40.5%）</li>
+  <li><strong>标化率</strong>：消除年龄构成差异后的率，便于比较</li>
+</ul>
+</div>
+
+<h3 id="s1-3">1.3 肿瘤病因学</h3>
+<h4>外源性因素</h4>
+<ul>
+  <li><strong>化学致癌物</strong>：烟草（苯并芘）、黄曲霉素（肝癌）、亚硝胺（胃癌）、苯（白血病）、砷（皮肤癌）、石棉（间皮瘤）</li>
+  <li><strong>物理因素</strong>：电离辐射（白血病、甲状腺癌）、紫外线（皮肤癌、黑色素瘤）、慢性局部刺激</li>
+  <li><strong>生物因素</strong>：
+    <ul>
+      <li>病毒：HPV（宫颈癌）、HBV/HCV（肝癌）、EBV（鼻咽癌、淋巴瘤）、HTLV-1（T细胞白血病）、MCV（Merkel细胞癌）</li>
+      <li>细菌：<em>幽门螺旋杆菌</em>（胃癌、MALT淋巴瘤）</li>
+      <li>寄生虫：华支睾吸虫（胆管癌）、血吸虫（膀胱癌）</li>
+    </ul>
+  </li>
+</ul>
+<h4>内源性因素</h4>
+<ul>
+  <li><strong>遗传易感性</strong>：BRCA1/2（乳腺癌/卵巢癌）、Lynch综合征（结直肠癌）、Li-Fraumeni综合征（TP53）、家族性腺瘤性息肉病（APC）、MEN（多发性内分泌腺瘤）</li>
+  <li><strong>免疫功能缺陷</strong>：AIDS相关恶性肿瘤（Kaposi肉瘤、非霍奇金淋巴瘤）</li>
+  <li><strong>内分泌激素</strong>：雌激素与乳腺癌、子宫内膜癌相关</li>
+  <li><strong>年龄</strong>：大多数恶性肿瘤随年龄增加而发病率升高</li>
+</ul>
+
+<h3 id="s1-4">1.4 肿瘤发病机制</h3>
+<h4>癌变的分子基础</h4>
+<div class="info-box">
+<div class="box-title">Hanahan & Weinberg 肿瘤十大特征（Hallmarks of Cancer）</div>
+<ol>
+  <li>持续增殖信号（Sustaining proliferative signaling）</li>
+  <li>逃避生长抑制（Evading growth suppressors）</li>
+  <li>抵抗细胞死亡（Resisting cell death）</li>
+  <li>复制永生（Enabling replicative immortality）</li>
+  <li>诱导血管生成（Inducing angiogenesis）</li>
+  <li>激活侵袭与转移（Activating invasion and metastasis）</li>
+  <li>重编程能量代谢（Reprogramming energy metabolism）</li>
+  <li>逃避免疫破坏（Evading immune destruction）</li>
+  <li>肿瘤促炎症（Tumor-promoting inflammation）</li>
+  <li>基因组不稳定与突变（Genome instability and mutation）</li>
+</ol>
+</div>
+
+<h4>关键信号通路</h4>
+<table>
+  <tr><th>信号通路</th><th>关键分子</th><th>相关肿瘤</th><th>靶向药物</th></tr>
+  <tr><td>EGFR/RAS/MAPK</td><td>EGFR, KRAS, BRAF, MEK, ERK</td><td>肺癌、结直肠癌、黑色素瘤</td><td>吉非替尼、曲美替尼</td></tr>
+  <tr><td>PI3K/AKT/mTOR</td><td>PI3K, PTEN, AKT, mTOR</td><td>乳腺癌、子宫内膜癌</td><td>依维莫司、阿培利司</td></tr>
+  <tr><td>Wnt/β-catenin</td><td>APC, β-catenin, TCF</td><td>结直肠癌</td><td>研发中</td></tr>
+  <tr><td>Notch</td><td>Notch1-4, DLL, Jagged</td><td>T-ALL、乳腺癌</td><td>γ-secretase抑制剂</td></tr>
+  <tr><td>Hedgehog</td><td>PTCH1, SMO, GLI</td><td>基底细胞癌、髓母细胞瘤</td><td>维莫德吉</td></tr>
+  <tr><td>JAK/STAT</td><td>JAK1/2, STAT3/5</td><td>骨髓增殖性肿瘤、淋巴瘤</td><td>芦可替尼</td></tr>
+  <tr><td>HGF/MET</td><td>MET, HGF</td><td>肺癌（MET扩增/14号外显子跳变）</td><td>卡博替尼、克唑替尼</td></tr>
+</table>
+
+<h4>癌基因与抑癌基因</h4>
+<div class="two-col">
+<div>
+<h5>原癌基因激活方式</h5>
+<ul>
+  <li>点突变（如KRAS G12C）</li>
+  <li>基因扩增（如HER2扩增）</li>
+  <li>染色体易位（如BCR-ABL, BCL2-IgH）</li>
+  <li>插入突变（逆转录病毒）</li>
+</ul>
+</div>
+<div>
+<h5>抑癌基因失活方式</h5>
+<ul>
+  <li>点突变（如TP53突变）</li>
+  <li>纯合性缺失（LOH）</li>
+  <li>甲基化沉默（表观遗传）</li>
+  <li>蛋白质降解增加</li>
+</ul>
+</div>
+</div>
+
+<h4>常见抑癌基因</h4>
+<table>
+  <tr><th>基因</th><th>功能</th><th>相关肿瘤</th><th>遗传综合征</th></tr>
+  <tr><td>TP53</td><td>细胞周期检查点、凋亡调控</td><td>几乎所有肿瘤</td><td>Li-Fraumeni综合征</td></tr>
+  <tr><td>RB1</td><td>细胞周期G1/S检查点</td><td>视网膜母细胞瘤、骨肉瘤</td><td>遗传性视网膜母细胞瘤</td></tr>
+  <tr><td>BRCA1/2</td><td>DNA同源重组修复</td><td>乳腺癌、卵巢癌、前列腺癌</td><td>遗传性乳腺-卵巢癌综合征</td></tr>
+  <tr><td>APC</td><td>Wnt信号负调控</td><td>结直肠癌</td><td>家族性腺瘤性息肉病</td></tr>
+  <tr><td>PTEN</td><td>PI3K/AKT通路负调控</td><td>子宫内膜癌、胶质母细胞瘤</td><td>Cowden综合征</td></tr>
+  <tr><td>VHL</td><td>HIF-α调控、缺氧应答</td><td>肾癌</td><td>VHL综合征</td></tr>
+  <tr><td>MLH1/MSH2/MSH6/PMS2</td><td>错配修复（MMR）</td><td>结直肠癌、子宫内膜癌</td><td>Lynch综合征</td></tr>
+  <tr><td>CDKN2A(p16)</td><td>CDK4/6抑制</td><td>黑色素瘤、胰腺癌</td><td>家族性黑色素瘤</td></tr>
+</table>
+
+<h3 id="s1-5">1.5 肿瘤标志物</h3>
+<p>肿瘤标志物是由肿瘤细胞产生或宿主对肿瘤细胞反应产生的物质，可在血液、尿液、组织中检测到。</p>
+<div class="warn-box">
+<div class="box-title">⚠️ 重要原则</div>
+单一标志物敏感性和特异性均有限，不能单独用于诊断，需结合临床及影像。主要用于<strong>疗效监测、随访、筛查高危人群</strong>。
+</div>
+<table>
+  <tr><th>标志物</th><th>类型</th><th>主要相关肿瘤</th><th>正常参考值</th><th>注意事项</th></tr>
+  <tr><td>AFP</td><td>胎儿蛋白</td><td>肝癌、生殖细胞瘤</td><td>&lt;20 ng/mL</td><td>肝硬化、妊娠可升高</td></tr>
+  <tr><td>CEA</td><td>癌胚抗原</td><td>结直肠癌、胃癌、肺癌、乳腺癌</td><td>&lt;5 ng/mL</td><td>吸烟、良性疾病可轻度升高</td></tr>
+  <tr><td>CA125</td><td>糖蛋白抗原</td><td>卵巢癌</td><td>&lt;35 U/mL</td><td>盆腔炎、子宫内膜异位症可升高</td></tr>
+  <tr><td>CA19-9</td><td>糖类抗原</td><td>胰腺癌、胆管癌、胃癌</td><td>&lt;37 U/mL</td><td>胆道梗阻、胰腺炎可升高</td></tr>
+  <tr><td>CA15-3</td><td>糖类抗原</td><td>乳腺癌</td><td>&lt;25 U/mL</td><td>监测复发转移更有价值</td></tr>
+  <tr><td>PSA</td><td>前列腺特异性抗原</td><td>前列腺癌</td><td>&lt;4 ng/mL</td><td>前列腺炎、良性增生可升高</td></tr>
+  <tr><td>β-hCG</td><td>绒毛膜促性腺激素</td><td>滋养细胞肿瘤、生殖细胞瘤</td><td>男性&lt;5 mIU/mL</td><td>妊娠显著升高</td></tr>
+  <tr><td>NSE</td><td>神经元特异性烯醇化酶</td><td>SCLC、神经母细胞瘤</td><td>&lt;16.3 ng/mL</td><td>溶血标本假阳性</td></tr>
+  <tr><td>CYFRA21-1</td><td>细胞角蛋白片段</td><td>NSCLC（鳞癌）</td><td>&lt;3.3 ng/mL</td><td>监测鳞癌最有价值</td></tr>
+  <tr><td>SCC</td><td>鳞状细胞癌抗原</td><td>宫颈鳞癌、食管鳞癌、肺鳞癌</td><td>&lt;1.5 ng/mL</td><td>皮肤病可轻度升高</td></tr>
+  <tr><td>LDH</td><td>乳酸脱氢酶</td><td>淋巴瘤、黑色素瘤、生殖细胞瘤</td><td>120-250 U/L</td><td>肿瘤负荷、预后指标</td></tr>
+  <tr><td>β2-MG</td><td>β2微球蛋白</td><td>多发性骨髓瘤、淋巴瘤</td><td>&lt;2 mg/L</td><td>肾功能不全升高</td></tr>
+  <tr><td>Calcitonin</td><td>降钙素</td><td>甲状腺髓样癌</td><td>&lt;10 pg/mL</td><td>手术后监测复发</td></tr>
+  <tr><td>Tg</td><td>甲状腺球蛋白</td><td>甲状腺癌（分化型）</td><td>手术后应&lt;1 ng/mL</td><td>TgAb阳性时结果不可靠</td></tr>
+  <tr><td>CA72-4</td><td>糖类抗原</td><td>胃癌</td><td>&lt;6.9 U/mL</td><td>与CEA联合检测胃癌</td></tr>
+</table>
+</section>
+
+
+<!-- ===== SECTION 2 ===== -->
+<section id="s2">
+<h2>二、肿瘤病理学与分子诊断</h2>
+
+<h3 id="s2-1">2.1 病理组织学分型原则</h3>
+<p>病理诊断是肿瘤诊断的"金标准"。活检方式包括：</p>
+<ul>
+  <li><strong>细针穿刺活检（FNA）</strong>：创伤小，细胞学诊断，可能不足以分型</li>
+  <li><strong>粗针穿刺活检（CNB）</strong>：可获组织块，行组织学、IHC、基因检测</li>
+  <li><strong>内镜活检</strong>：消化道、气道肿瘤首选</li>
+  <li><strong>手术切除标本</strong>：最终病理诊断依据</li>
+  <li><strong>骨髓活检</strong>：血液系统肿瘤诊断必要</li>
+</ul>
+<div class="warn-box">
+<div class="box-title">⚠️ 活检原则</div>
+<ul>
+  <li>活检部位选择：优先选取代谢活跃区（PET-CT高摄取区）</li>
+  <li>避免穿刺路径污染手术切除视野</li>
+  <li>液性坏死区不能代表肿瘤活性区</li>
+  <li>尽量获取足够组织量供分子检测</li>
+</ul>
+</div>
+
+<h3 id="s2-2">2.2 免疫组化（IHC）</h3>
+<p>免疫组化是利用抗原-抗体特异性反应，检测组织中特定蛋白表达的技术。</p>
+<h4>常用IHC标记物</h4>
+<table>
+  <tr><th>标记物</th><th>阳性意义</th><th>应用场景</th></tr>
+  <tr><td>CK（广谱）</td><td>上皮源性</td><td>区分癌与肉瘤</td></tr>
+  <tr><td>CK7/CK20</td><td>CK7+/CK20-：肺腺癌、乳腺癌；CK7-/CK20+：结直肠癌</td><td>腺癌来源判断</td></tr>
+  <tr><td>TTF-1</td><td>肺腺癌、甲状腺癌</td><td>肺腺癌诊断</td></tr>
+  <tr><td>Napsin A</td><td>肺腺癌特异性较TTF-1高</td><td>肺腺癌诊断</td></tr>
+  <tr><td>p40/p63/CK5/6</td><td>鳞状细胞癌</td><td>肺鳞癌诊断</td></tr>
+  <tr><td>Synaptophysin/ChromograninA</td><td>神经内分泌肿瘤（NET）</td><td>NET诊断及分级</td></tr>
+  <tr><td>Ki-67</td><td>增殖指数，越高恶性程度越高</td><td>分级、预后</td></tr>
+  <tr><td>ER/PR</td><td>激素受体阳性</td><td>乳腺癌分型、指导内分泌治疗</td></tr>
+  <tr><td>HER2</td><td>HER2过表达/扩增</td><td>乳腺癌、胃癌靶向治疗选择</td></tr>
+  <tr><td>PD-L1</td><td>免疫检查点表达</td><td>指导免疫治疗</td></tr>
+  <tr><td>ALK（D5F3）</td><td>ALK融合蛋白</td><td>肺癌ALK抑制剂适应证</td></tr>
+  <tr><td>MMR蛋白（MLH1/MSH2/MSH6/PMS2）</td><td>缺失=dMMR</td><td>Lynch综合征筛查，免疫治疗预测</td></tr>
+  <tr><td>CD20</td><td>B细胞标记</td><td>B细胞淋巴瘤，利妥昔单抗适应证</td></tr>
+  <tr><td>CD30</td><td>霍奇金/间变大细胞淋巴瘤</td><td>维布妥昔单抗适应证</td></tr>
+</table>
+<div class="info-box">
+<div class="box-title">HER2评分标准（乳腺癌）</div>
+<ul>
+  <li><strong>0</strong>：无染色或&lt;10%细胞不完整微弱染色→阴性</li>
+  <li><strong>1+</strong>：≥10%细胞不完整微弱膜染色→阴性</li>
+  <li><strong>2+</strong>：≥10%细胞完整弱/中等膜染色→可疑，需FISH确认</li>
+  <li><strong>3+</strong>：≥10%细胞完整强膜染色→阳性，可行抗HER2治疗</li>
+  <li><strong>HER2低表达</strong>：IHC 1+或IHC 2+且FISH阴性→可用T-DXd（DS-8201）</li>
+</ul>
+</div>
+
+<h3 id="s2-3">2.3 基因检测（分子诊断）</h3>
+<h4>检测技术比较</h4>
+<table>
+  <tr><th>技术</th><th>检测内容</th><th>优点</th><th>缺点</th></tr>
+  <tr><td>Sanger测序</td><td>已知热点突变</td><td>成本低</td><td>灵敏度低（20%），通量小</td></tr>
+  <tr><td>PCR-ARMS</td><td>已知突变（EGFR等）</td><td>灵敏度高（1%），快速</td><td>只能检测已知突变</td></tr>
+  <tr><td>FISH</td><td>基因扩增、融合、缺失</td><td>ALK/ROS1标准方法</td><td>费时，需特殊设备</td></tr>
+  <tr><td>NGS（Panel）</td><td>多基因突变、融合、扩增、MSI、TMB</td><td>全面，一次检测多个靶点</td><td>费用较高，解读复杂</td></tr>
+  <tr><td>全外显子组（WES）</td><td>全部编码区变异</td><td>最全面</td><td>费用高，数据分析复杂</td></tr>
+  <tr><td>全基因组（WGS）</td><td>含非编码区所有变异</td><td>最全面</td><td>费用最高</td></tr>
+</table>
+
+<h4>肺癌必检基因（NSCLC一线标准）</h4>
+<ul>
+  <li><strong>EGFR突变</strong>：18-21号外显子（尤其19del、21 L858R），频率约50%（亚裔）</li>
+  <li><strong>ALK融合</strong>：EML4-ALK等，频率约5%</li>
+  <li><strong>ROS1融合</strong>：频率约2%</li>
+  <li><strong>KRAS G12C突变</strong>：频率约12%</li>
+  <li><strong>MET扩增/14号外显子跳变</strong>：频率约3-4%</li>
+  <li><strong>RET融合</strong>：频率约2%</li>
+  <li><strong>BRAF V600E</strong>：频率约2%</li>
+  <li><strong>HER2突变/扩增</strong>：频率约3%</li>
+  <li><strong>NTRK融合</strong>：频率&lt;1%</li>
+  <li><strong>PD-L1表达（TPS/CPS）</strong>：指导免疫治疗</li>
+  <li><strong>TMB-H</strong>：≥10 mut/Mb，指导帕博利珠单抗</li>
+</ul>
+
+<h4>MSI/dMMR与TMB</h4>
+<div class="two-col">
+<div>
+<h5>微卫星不稳定性（MSI）</h5>
+<ul>
+  <li>MSI-H / dMMR：错配修复缺陷，可用帕博利珠单抗（泛癌种）</li>
+  <li>检测方法：PCR（MSI）或IHC（dMMR）</li>
+  <li>高发肿瘤：结直肠癌（约15%）、子宫内膜癌（约30%）</li>
+</ul>
+</div>
+<div>
+<h5>肿瘤突变负荷（TMB）</h5>
+<ul>
+  <li>TMB-H（≥10 mut/Mb）：帕博利珠单抗泛癌种适应证</li>
+  <li>TMB检测需NGS，建议&gt;1Mb Panel</li>
+  <li>不同瘤种TMB分布差异大</li>
+</ul>
+</div>
+</div>
+
+<h3 id="s2-4">2.4 液体活检</h3>
+<p>液体活检（Liquid Biopsy）通过检测血液中循环肿瘤DNA（ctDNA）、循环肿瘤细胞（CTC）、外泌体等，实现无创肿瘤分子检测。</p>
+<table>
+  <tr><th>类型</th><th>检测物</th><th>应用</th><th>局限性</th></tr>
+  <tr><td>ctDNA</td><td>cfDNA中肿瘤来源片段</td><td>EGFR T790M检测、疗效监测、MRD、早期筛查</td><td>早期肿瘤释放量少，敏感性受限</td></tr>
+  <tr><td>CTC</td><td>循环肿瘤细胞</td><td>前列腺癌、乳腺癌预后、耐药机制研究</td><td>捕获技术复杂，数量少</td></tr>
+  <tr><td>外泌体</td><td>肿瘤分泌的纳米囊泡</td><td>研究阶段</td><td>尚未临床常规应用</td></tr>
+</table>
+<div class="success-box">
+<div class="box-title">✅ ctDNA临床应用要点</div>
+<ul>
+  <li>EGFR T790M耐药检测：一代TKI耐药后，血液ctDNA检测T790M灵敏度约70%，组织活检约50%（取样局限）</li>
+  <li>NSCLC辅助治疗后MRD监测：ctDNA阳性预示高复发风险</li>
+  <li>泛癌种早筛（GRAIL Galleri等）：研究阶段，尚非标准临床应用</li>
+</ul>
+</div>
+</section>
+
+<!-- ===== SECTION 3 ===== -->
+<section id="s3">
+<h2>三、TNM分期系统与影像学评估</h2>
+
+<h3>3.1 TNM分期原则</h3>
+<p>TNM分期由AJCC/UICC制定，是全球通用的恶性肿瘤分期系统（第8版，2017年）。</p>
+<table>
+  <tr><th>符号</th><th>含义</th><th>分级</th></tr>
+  <tr><td>T</td><td>原发肿瘤大小/侵犯范围</td><td>T0（无原发）→TX→Tis→T1→T2→T3→T4</td></tr>
+  <tr><td>N</td><td>区域淋巴结转移</td><td>N0（无转移）→N1→N2→N3</td></tr>
+  <tr><td>M</td><td>远处转移</td><td>M0（无）→M1（有）</td></tr>
+</table>
+<p>分期前缀：<code>c</code>（临床分期）、<code>p</code>（病理分期）、<code>y</code>（新辅助治疗后）、<code>r</code>（复发后）、<code>a</code>（尸检）</p>
+
+<h3>3.2 肿瘤影像学评估</h3>
+<h4>各种影像方法比较</h4>
+<table>
+  <tr><th>影像方法</th><th>优势</th><th>主要应用</th><th>局限性</th></tr>
+  <tr><td>CT（增强）</td><td>空间分辨率高，快速，广泛可及</td><td>分期、疗效评估（RECIST）、引导穿刺</td><td>软组织分辨率不及MRI，放射线暴露</td></tr>
+  <tr><td>MRI</td><td>软组织分辨率最高，多参数成像</td><td>脑/脊髓/肝/盆腔肿瘤</td><td>费时，禁忌（金属植入物），价格高</td></tr>
+  <tr><td>PET-CT（18F-FDG）</td><td>代谢功能信息，全身分期，发现隐性转移</td><td>初始分期、疗效评估（Deauville）、鉴别良恶性</td><td>假阳性（炎症）、假阴性（低糖代谢肿瘤）、价格高</td></tr>
+  <tr><td>超声</td><td>无放射、实时、引导穿刺</td><td>肝、甲状腺、乳腺、腹腔肿块</td><td>操作者依赖，肠气干扰</td></tr>
+  <tr><td>骨扫描（SPECT）</td><td>全身骨代谢状态</td><td>骨转移筛查（乳腺癌、前列腺癌）</td><td>特异性低，早期溶骨灶可假阴性</td></tr>
+  <tr><td>PSMA PET-CT</td><td>前列腺特异性膜抗原显像</td><td>前列腺癌分期、复发检测</td><td>费用高，可及性有限</td></tr>
+</table>
+
+<h4>RECIST 1.1疗效评估标准</h4>
+<div class="two-col">
+<div>
+<ul>
+  <li><strong>CR（完全缓解）</strong>：所有靶病灶消失，病理淋巴结短径&lt;10mm</li>
+  <li><strong>PR（部分缓解）</strong>：靶病灶径线之和减少≥30%</li>
+  <li><strong>PD（疾病进展）</strong>：靶病灶径线之和增加≥20%且绝对值≥5mm，或出现新病灶</li>
+  <li><strong>SD（疾病稳定）</strong>：介于PR和PD之间</li>
+</ul>
+</div>
+<div>
+<div class="info-box" style="margin:0">
+<div class="box-title">ORR / DCR / PFS / OS</div>
+<ul>
+  <li><strong>ORR</strong>（客观缓解率）= CR+PR</li>
+  <li><strong>DCR</strong>（疾病控制率）= CR+PR+SD</li>
+  <li><strong>PFS</strong>：无进展生存期</li>
+  <li><strong>OS</strong>：总生存期</li>
+  <li><strong>DOR</strong>：缓解持续时间</li>
+  <li><strong>DoR</strong>：缓解深度</li>
+</ul>
+</div>
+</div>
+</div>
+
+<h4>iRECIST（免疫治疗疗效评估）</h4>
+<p>免疫治疗可出现"假性进展"（伪进展），须与真正进展鉴别：</p>
+<ul>
+  <li><strong>iUPD</strong>（待确认的进展）：首次符合RECIST进展标准</li>
+  <li><strong>iCPD</strong>（确认的进展）：4-8周复查后仍进展</li>
+  <li>若一般状况允许，iUPD可继续治疗4-8周后复查</li>
+</ul>
+</section>
+
+
+<!-- ===== SECTION 4: 肺癌 ===== -->
+<section id="s4">
+<h2>四、肺癌</h2>
+<p>肺癌是全球发病率和死亡率最高的恶性肿瘤，中国每年新发病例超过<strong>106万例</strong>，死亡超过<strong>87万例</strong>。</p>
+
+<h3>4.0 分型与分期概述</h3>
+<table>
+  <tr><th>类型</th><th>比例</th><th>主要亚型</th><th>吸烟相关</th></tr>
+  <tr><td>非小细胞肺癌（NSCLC）</td><td>~85%</td><td>腺癌（最多，~50%）、鳞癌（~30%）、大细胞癌</td><td>腺癌相对弱，鳞癌强</td></tr>
+  <tr><td>小细胞肺癌（SCLC）</td><td>~15%</td><td>小细胞癌、混合型</td><td>极强</td></tr>
+</table>
+
+<h3 id="s4-1">4.1 非小细胞肺癌（NSCLC）</h3>
+
+<h4>诊断流程</h4>
+<div class="timeline">
+  <div class="timeline-item">症状/体检发现 → 胸部CT（首选低剂量螺旋CT筛查）</div>
+  <div class="timeline-item">PET-CT / 增强CT：分期评估</div>
+  <div class="timeline-item">组织/细胞学活检：确立病理诊断</div>
+  <div class="timeline-item">分子检测：EGFR、ALK、ROS1、KRAS、MET、RET、BRAF、HER2、NTRK、PD-L1、TMB、MSI</div>
+  <div class="timeline-item">脑MRI：排除脑转移（尤其腺癌）</div>
+  <div class="timeline-item">骨扫描/骨ECT：排除骨转移</div>
+</div>
+
+<h4>NSCLC的TNM分期（AJCC第8版）</h4>
+<table>
+  <tr><th>分期</th><th>T</th><th>N</th><th>M</th><th>5年生存率（约）</th></tr>
+  <tr><td>IA1</td><td>T1a(mi)/T1a</td><td>N0</td><td>M0</td><td>~92%</td></tr>
+  <tr><td>IA2</td><td>T1b</td><td>N0</td><td>M0</td><td>~83%</td></tr>
+  <tr><td>IA3</td><td>T1c</td><td>N0</td><td>M0</td><td>~77%</td></tr>
+  <tr><td>IB</td><td>T2a</td><td>N0</td><td>M0</td><td>~68%</td></tr>
+  <tr><td>IIA</td><td>T2b</td><td>N0</td><td>M0</td><td>~60%</td></tr>
+  <tr><td>IIB</td><td>T1a-T2b N1 / T3 N0</td><td>N0-N1</td><td>M0</td><td>~53%</td></tr>
+  <tr><td>IIIA</td><td>T1-T2 N2 / T3 N1 / T4 N0-N1</td><td>N0-N2</td><td>M0</td><td>~36%</td></tr>
+  <tr><td>IIIB</td><td>T1-T2 N3 / T3-T4 N2</td><td>N2-N3</td><td>M0</td><td>~26%</td></tr>
+  <tr><td>IIIC</td><td>T3-T4 N3</td><td>N3</td><td>M0</td><td>~13%</td></tr>
+  <tr><td>IVA</td><td>任何T 任何N</td><td>任何N</td><td>M1a/M1b</td><td>~10%</td></tr>
+  <tr><td>IVB</td><td>任何T 任何N</td><td>任何N</td><td>M1c</td><td>~&lt;5%</td></tr>
+</table>
+
+<h4>早期NSCLC（I-II期）治疗</h4>
+<ul>
+  <li><strong>手术切除</strong>：肺叶切除+系统性纵隔淋巴结清扫（金标准）</li>
+  <li><strong>辅助化疗（IIA-IIIA期）</strong>：顺铂为基础方案（NP、GP、DP），4周期</li>
+  <li><strong>辅助靶向治疗</strong>：EGFR突变IB-IIIA期，奥希替尼辅助治疗3年（ADAURA研究）</li>
+  <li><strong>辅助免疫治疗</strong>：PD-L1≥1%的IB-IIIA期，阿替利珠单抗（IMpower010研究）</li>
+  <li><strong>SBRT/SABR</strong>：不能手术的早期NSCLC的根治性放疗</li>
+</ul>
+
+<h4>局部晚期NSCLC（III期）治疗</h4>
+<ul>
+  <li><strong>不可切除IIIA/IIIB期</strong>：同步放化疗（顺铂/依托泊苷或卡铂/紫杉醇）→ 度伐利尤单抗（PACIFIC方案）巩固治疗1年</li>
+  <li><strong>可切除IIIA期</strong>：手术±新辅助/辅助治疗（个体化讨论）</li>
+  <li>新辅助免疫+化疗（纳武利尤单抗+化疗，CheckMate-816研究）</li>
+</ul>
+
+<h4>晚期NSCLC（IV期）驱动基因阳性治疗</h4>
+<table>
+  <tr><th>驱动基因</th><th>一线治疗</th><th>代表研究</th></tr>
+  <tr><td>EGFR 敏感突变</td><td>奥希替尼（首选）/ 阿美替尼 / 伏美替尼（三代TKI）</td><td>FLAURA、AENEAS</td></tr>
+  <tr><td>EGFR 敏感突变（二线）</td><td>奥希替尼（T790M+），铂类化疗（T790M-）</td><td>AURA3</td></tr>
+  <tr><td>ALK融合</td><td>阿来替尼（首选）/ 布格替尼 / 洛拉替尼</td><td>ALEX、ALESIA</td></tr>
+  <tr><td>ROS1融合</td><td>克唑替尼 / 恩曲替尼 / 劳拉替尼</td><td>PROFILE 1001</td></tr>
+  <tr><td>KRAS G12C</td><td>索托拉西布 / 阿达格拉西布（二线）</td><td>CodeBreaK 100</td></tr>
+  <tr><td>MET外显子14跳变</td><td>卡马替尼 / 特泊替尼</td><td>GEOMETRY mono-1</td></tr>
+  <tr><td>RET融合</td><td>普雷沙替尼 / 塞普替尼</td><td>ARROW、LIBRETTO-001</td></tr>
+  <tr><td>BRAF V600E</td><td>达拉非尼+曲美替尼</td><td>BRF113928</td></tr>
+  <tr><td>NTRK融合</td><td>拉罗替尼 / 恩曲替尼</td><td>NAVIGATE</td></tr>
+  <tr><td>HER2突变</td><td>T-DXd（DS-8201，二线）</td><td>DESTINY-Lung02</td></tr>
+</table>
+
+<h4>晚期NSCLC（IV期）无驱动基因治疗</h4>
+<ul>
+  <li><strong>PD-L1≥50%，非鳞癌</strong>：帕博利珠单抗单药（KEYNOTE-024）</li>
+  <li><strong>PD-L1≥50%，鳞癌</strong>：帕博利珠单抗单药（KEYNOTE-407）</li>
+  <li><strong>PD-L1 1-49%</strong>：帕博利珠单抗+铂类+化疗（KEYNOTE-189/407）</li>
+  <tr><td><strong>PD-L1&lt;1%</strong>：化疗+帕博利珠单抗（鳞癌GP+帕博；非鳞AP/PP+帕博）</td></tr>
+  <li><strong>二线化疗</strong>：多西他赛±雷莫芦单抗/纳武利尤单抗</li>
+</ul>
+
+<h4>NSCLC常用化疗方案</h4>
+<table>
+  <tr><th>方案</th><th>药物</th><th>适用</th><th>周期</th></tr>
+  <tr><td>PP方案</td><td>培美曲塞 500mg/m² d1 + 顺铂 75mg/m² d1</td><td>非鳞NSCLC</td><td>21天/周期</td></tr>
+  <tr><td>GP方案</td><td>吉西他滨 1000-1250mg/m² d1,8 + 顺铂 75mg/m²</td><td>鳞癌/非鳞</td><td>21天/周期</td></tr>
+  <tr><td>TP方案</td><td>紫杉醇 175mg/m² d1 + 顺铂 75mg/m² d1</td><td>鳞癌/非鳞</td><td>21天/周期</td></tr>
+  <tr><td>白蛋白紫杉醇+卡铂</td><td>白蛋白紫杉醇 100mg/m² d1,8,15 + 卡铂AUC6 d1</td><td>鳞癌（优先）</td><td>21天/周期</td></tr>
+  <tr><td>维持治疗</td><td>培美曲塞（非鳞）</td><td>4周期后无进展</td><td>持续至PD</td></tr>
+</table>
+
+<h3 id="s4-2">4.2 小细胞肺癌（SCLC）</h3>
+<h4>分期与特点</h4>
+<ul>
+  <li><strong>局限期（LD）</strong>：肿瘤局限于一侧胸腔，可被一个放射野包括（约1/3患者）</li>
+  <li><strong>广泛期（ED）</strong>：超出局限期范围，含胸腔积液/心包积液（约2/3患者）</li>
+  <li>SCLC侵袭性极强，倍增时间短，早期转移，对化放疗高度敏感但极易耐药</li>
+</ul>
+<h4>治疗方案</h4>
+<table>
+  <tr><th>分期</th><th>治疗策略</th><th>代表研究</th></tr>
+  <tr><td>局限期</td><td>EP化疗4-6周期 + 同步放疗（45Gy/30f或60-70Gy）→ 达CR者行全脑预防照射（PCI）</td><td>Turrisi NEJM 1999</td></tr>
+  <tr><td>广泛期（一线）</td><td>阿替利珠单抗/度伐利尤单抗 + EC方案（依托泊苷+卡铂）4周期，续免疫维持</td><td>IMpower133、CASPIAN</td></tr>
+  <tr><td>广泛期（二线）</td><td>托泊替康（标准）/ 鲁比卡丁（Trabectedin）/ 阿米替尼（中国）/ 安罗替尼（三线）</td><td>ATLANTIS</td></tr>
+</table>
+<h4>EC方案</h4>
+<ul>
+  <li>依托泊苷 100mg/m² d1-3 + 卡铂 AUC5 d1，每21天一周期，共4周期</li>
+  <li>广泛期：联合阿替利珠单抗 1200mg d1 或度伐利尤单抗 1500mg d1</li>
+</ul>
+</section>
+
+<!-- ===== SECTION 5: 乳腺癌 ===== -->
+<section id="s5">
+<h2>五、乳腺癌</h2>
+<p>乳腺癌是中国女性发病率最高的恶性肿瘤，年新发约35万例，死亡约10万例。5年生存率约83%。</p>
+
+<h3>5.1 分子分型</h3>
+<table>
+  <tr><th>分子亚型</th><th>IHC特征</th><th>比例</th><th>特点</th><th>治疗策略</th></tr>
+  <tr><td>Luminal A</td><td>ER+和/或PR+，HER2-，Ki-67&lt;20%</td><td>~40%</td><td>低增殖，预后最好</td><td>内分泌治疗为主</td></tr>
+  <tr><td>Luminal B（HER2-）</td><td>ER+和/或PR+，HER2-，Ki-67≥20%</td><td>~20%</td><td>增殖较高</td><td>内分泌+化疗</td></tr>
+  <tr><td>Luminal B（HER2+）</td><td>ER+和/或PR+，HER2+</td><td>~10%</td><td>复杂，需抗HER2</td><td>内分泌+化疗+抗HER2</td></tr>
+  <tr><td>HER2过表达型</td><td>ER-，PR-，HER2+</td><td>~15%</td><td>侵袭性强</td><td>化疗+抗HER2治疗</td></tr>
+  <tr><td>三阴性（TNBC）</td><td>ER-，PR-，HER2-</td><td>~15%</td><td>侵袭性最强，化疗为主</td><td>化疗±免疫（PD-L1+）±PARP抑制剂（BRCA+）</td></tr>
+</table>
+
+<h3>5.2 早期乳腺癌治疗</h3>
+<h4>手术方式</h4>
+<ul>
+  <li><strong>保乳手术</strong>：肿瘤≤3cm，切缘阴性，术后必须行放疗</li>
+  <li><strong>改良根治术</strong>：肿瘤较大或多发灶</li>
+  <li><strong>前哨淋巴结活检（SLNB）</strong>：临床N0者行前哨淋巴结活检，阴性可免腋清扫</li>
+  <li><strong>即刻乳房重建</strong>：乳房全切后可选</li>
+</ul>
+
+<h4>辅助化疗方案</h4>
+<table>
+  <tr><th>方案</th><th>药物</th><th>适用人群</th></tr>
+  <tr><td>TC方案</td><td>多西他赛75mg/m² + 环磷酰胺600mg/m²，×4周期</td><td>低中危，不适合蒽环</td></tr>
+  <tr><td>AC-T方案</td><td>AC（多柔比星60+环磷酰胺600）×4周期 → 紫杉醇80 d1,8,15×4周期</td><td>中高危</td></tr>
+  <tr><td>ddAC-T方案</td><td>剂量密集AC×4 → 紫杉醇×12周</td><td>高危，淋巴结阳性</td></tr>
+  <tr><td>TAC方案</td><td>多西他赛+多柔比星+环磷酰胺</td><td>淋巴结阳性</td></tr>
+</table>
+
+<h4>HER2阳性早期乳腺癌辅助治疗</h4>
+<ul>
+  <li>曲妥珠单抗（H）辅助治疗1年（标准）</li>
+  <li>高危（N+或新辅助后非pCR）：帕妥珠单抗+曲妥珠单抗（双靶）辅助1年</li>
+  <li>新辅助后non-pCR：T-DM1替代曲妥珠单抗辅助治疗14周期（KATHERINE研究）</li>
+  <li>低危HER2+（T1a-b N0）：H单药1年可考虑</li>
+</ul>
+
+<h4>TNBC早期辅助治疗</h4>
+<ul>
+  <li>Capecitabine（卡培他滨）：新辅助后non-pCR者，辅助卡培他滨8周期（CREATE-X研究）</li>
+  <li>奥拉帕利：BRCA1/2突变高危早期，辅助治疗1年（OlympiA研究）</li>
+  <li>帕博利珠单抗：早期高危TNBC，新辅助+辅助帕博利珠单抗（KEYNOTE-522研究）</li>
+</ul>
+
+<h4>Luminal型辅助内分泌治疗</h4>
+<table>
+  <tr><th>绝经状态</th><th>方案</th><th>疗程</th></tr>
+  <tr><td>绝经前低危</td><td>他莫昔芬（TAM）20mg/d</td><td>5年</td></tr>
+  <tr><td>绝经前高危</td><td>卵巢功能抑制（OFS：戈舍瑞林/亮丙瑞林）+ AI（来曲唑/阿那曲唑/依西美坦）</td><td>5年</td></tr>
+  <tr><td>绝经后低中危</td><td>AI（来曲唑/阿那曲唑/依西美坦）</td><td>5-10年</td></tr>
+  <tr><td>绝经后高危</td><td>AI 10年 或 TAM5年→AI5年</td><td>10年</td></tr>
+</table>
+
+<h3>5.3 晚期乳腺癌治疗</h3>
+<h4>HER2阳性晚期乳腺癌</h4>
+<ul>
+  <li><strong>一线</strong>：帕妥珠单抗+曲妥珠单抗+多西他赛（CLEOPATRA方案，mOS 57.1个月）</li>
+  <li><strong>二线</strong>：T-DM1（EMILIA研究）</li>
+  <li><strong>三线及以后</strong>：T-DXd（DS-8201）（DESTINY-Breast03，PFS显著优于T-DM1）/ 吡咯替尼+卡培他滨 / 拉帕替尼+卡培他滨</li>
+  <li><strong>脑转移</strong>：图卡替尼+曲妥珠单抗+卡培他滨（HER2CLIMB研究）</li>
+</ul>
+
+<h4>Luminal型晚期乳腺癌</h4>
+<ul>
+  <li>绝经后/OFS后：AI（来曲唑/阿那曲唑）+ CDK4/6抑制剂（哌柏西利/阿贝西利/瑞博西利）</li>
+  <li>ESR1突变：氟维司群±CDK4/6i 或 Elacestrant（口服SERD）</li>
+  <li>PIK3CA突变：阿培利司+氟维司群（SOLAR-1研究）</li>
+  <li>内脏危象：化疗优先</li>
+</ul>
+
+<h4>TNBC晚期治疗</h4>
+<ul>
+  <li><strong>PD-L1 CPS≥10</strong>：帕博利珠单抗+化疗（KEYNOTE-355）/ 阿替利珠单抗+白蛋白紫杉醇（IMpassion130）</li>
+  <li><strong>BRCA1/2突变</strong>：奥拉帕利 / 他拉唑帕利（OlympiAD、EMBRACA研究）</li>
+  <li><strong>Trop-2高表达</strong>：戈沙妥珠单抗（Sacituzumab govitecan，ASCENT研究）</li>
+  <li>安罗替尼（三线及以后，中国）</li>
+</ul>
+</section>
+
+<!-- ===== SECTION 6: 结直肠癌 ===== -->
+<section id="s6">
+<h2>六、结直肠癌（CRC）</h2>
+<p>结直肠癌是中国发病率第二的肿瘤，年新发约56万例，死亡约29万例。</p>
+
+<h3>6.1 高危人群与筛查</h3>
+<ul>
+  <li>年龄≥50岁（平均风险）：结肠镜筛查每10年一次，或粪便隐血检测（FOBT/FIT）每年一次</li>
+  <li>Lynch综合征（MSH2/MLH1/MSH6/PMS2突变）：20-25岁起每1-2年结肠镜</li>
+  <li>家族性腺瘤性息肉病（FAP，APC突变）：10-15岁起每年乙状结肠镜</li>
+  <li>炎症性肠病（IBD）：病程8-10年后，每1-2年结肠镜+活检</li>
+</ul>
+
+<h3>6.2 诊断与分期</h3>
+<ul>
+  <li>结肠镜+活检：确诊金标准</li>
+  <li>CT胸腹盆：分期必要</li>
+  <li>直肠MRI：直肠癌局部分期（T分期、环周切缘、EMVI）</li>
+  <li>PET-CT：疑有远处转移时</li>
+  <li>必检分子：KRAS/NRAS/BRAF突变（影响anti-EGFR治疗）、MSI/dMMR、HER2、NTRK融合</li>
+</ul>
+
+<h3>6.3 结肠癌手术治疗原则</h3>
+<ul>
+  <li>I-III期：根治性手术（右半结肠切除/左半结肠切除/乙状结肠切除）+区域淋巴结清扫</li>
+  <li>III期：术后辅助化疗（FOLFOX或CAPOX，6个月）</li>
+  <li>高危II期（T4、切缘阳性、梗阻穿孔、淋巴结送检&lt;12枚）：FOLFOX/CAPOX辅助化疗</li>
+  <li>dMMR/MSI-H的II期：辅助化疗获益不明显（5-FU无效），可考虑免疫治疗</li>
+</ul>
+
+<h3>6.4 直肠癌治疗</h3>
+<ul>
+  <li><strong>T1 N0</strong>：局部切除（经肛）可考虑</li>
+  <li><strong>T2 N0</strong>：TME根治手术（全直肠系膜切除）</li>
+  <li><strong>T3-4 或 N+（MRI分期）</strong>：新辅助放化疗（长程同步放化疗：50Gy+卡培他滨）→ 手术→ 辅助化疗</li>
+  <li>短程放疗（5×5Gy）→ 间期手术：可行</li>
+  <li>全直肠系膜切除（TME）：直肠癌根治性手术标准，显著降低局部复发</li>
+  <li>低位直肠癌保肛手术：肿瘤距肛缘>2cm可考虑保肛，需多学科讨论</li>
+</ul>
+
+<h3>6.5 晚期结直肠癌治疗</h3>
+<h4>初始化疗方案选择</h4>
+<table>
+  <tr><th>方案</th><th>药物组成</th><th>适用</th></tr>
+  <tr><td>FOLFOX</td><td>奥沙利铂85mg/m²+LV400mg/m²+5-FU 400mg/m² bolus + 2400mg/m² civ46h，q14d</td><td>标准一线（结合贝伐或西妥）</td></tr>
+  <tr><td>FOLFIRI</td><td>伊立替康180mg/m²+LV400mg/m²+5-FU 400mg/m² bolus + 2400mg/m² civ46h，q14d</td><td>标准一线/二线</td></tr>
+  <tr><td>CAPOX/XELOX</td><td>奥沙利铂130mg/m²d1 + 卡培他滨1000mg/m² bid d1-14，q21d</td><td>口服方便患者</td></tr>
+  <tr><td>FOLFOXIRI</td><td>奥沙利铂+伊立替康+5-FU（三药联合）</td><td>高转化治疗需求，体能好</td></tr>
+</table>
+
+<h4>靶向治疗选择</h4>
+<div class="warn-box">
+<div class="box-title">⚠️ anti-EGFR治疗禁忌</div>
+<strong>RAS突变（KRAS/NRAS第2-4号外显子）</strong>或<strong>BRAF V600E突变</strong>，不能使用西妥昔单抗/帕尼单抗。
+</div>
+<table>
+  <tr><th>分子状态</th><th>靶向药物</th><th>联合方案</th><th>代表研究</th></tr>
+  <tr><td>RAS/BRAF野生型，左半结肠</td><td>西妥昔单抗（优先）</td><td>FOLFOX/FOLFIRI+西妥昔单抗</td><td>CRYSTAL、PRIME</td></tr>
+  <tr><td>RAS/BRAF任何状态</td><td>贝伐珠单抗</td><td>FOLFOX/FOLFIRI+贝伐</td><td>AVF2107g</td></tr>
+  <tr><td>BRAF V600E突变</td><td>恩考芬尼+西妥昔单抗（±Binimetinib）</td><td>BEACON方案（二线）</td><td>BEACON-CRC</td></tr>
+  <tr><td>HER2扩增（RAS野生）</td><td>曲妥珠单抗+拉帕替尼/帕妥珠单抗</td><td>MOUNTAINEER等</td><td>MOUNTAINEER</td></tr>
+  <tr><td>NTRK融合</td><td>拉罗替尼/恩曲替尼</td><td>单药</td><td>NAVIGATE</td></tr>
+  <tr><td>dMMR/MSI-H</td><td>帕博利珠单抗（一线优先）</td><td>单药</td><td>KEYNOTE-177</td></tr>
+</table>
+
+<h4>转移性CRC肝转移转化治疗</h4>
+<ul>
+  <li>目标：使不可切除的肝转移转化为可切除</li>
+  <li>强烈联合方案：FOLFOXIRI+贝伐或FOLFOX/FOLFIRI+西妥昔单抗（RAS野生）</li>
+  <li>转化成功后R0切除（肝切除）→ 总生存可达50个月以上</li>
+</ul>
+</section>
+
+
+<!-- ===== SECTION 7: 胃癌 ===== -->
+<section id="s7">
+<h2>七、胃癌</h2>
+<p>中国是全球胃癌发病率最高的国家之一，年新发约35万例，死亡约26万例，5年生存率约35%。</p>
+
+<h3>7.1 诊断与分期</h3>
+<ul>
+  <li>胃镜+活检：诊断金标准，同时评估Borrmann分型（I-IV型）</li>
+  <li>CT胸腹盆增强：分期评估，T分期、N分期、M分期</li>
+  <li>EUS（超声内镜）：早期胃癌T分期最准确</li>
+  <li>腹腔镜探查：疑诊腹膜转移时</li>
+  <li>必检分子：HER2（IHC+FISH）、PD-L1（CPS）、MSI/dMMR、CLDN18.2、FGFR2、VEGFR2</li>
+</ul>
+
+<h3>7.2 早期胃癌</h3>
+<ul>
+  <li>内镜下黏膜切除（EMR）/ 内镜黏膜下剥离（ESD）：cT1a、分化型、&lt;2cm、无溃疡的早期胃癌</li>
+  <li>D2根治术：进展期胃癌金标准手术</li>
+</ul>
+
+<h3>7.3 围术期治疗</h3>
+<ul>
+  <li><strong>围术期化疗（欧洲标准）</strong>：FLOT方案（多西他赛+奥沙利铂+LV+5-FU）围术期各4周期（FLOT4研究，mOS 50个月）</li>
+  <li><strong>术后辅助化疗（亚洲标准）</strong>：S-1单药（ACTS-GC研究，日本）/ CAPOX方案（CLASSIC研究，亚洲）</li>
+  <li><strong>辅助放化疗（北美标准）</strong>：5-FU/LV+放疗（INT 0116）</li>
+  <li>HER2+围术期：曲妥珠单抗联合化疗（HELOISE研究数据有限，非标准）</li>
+</ul>
+
+<h3>7.4 晚期胃癌一线治疗</h3>
+<table>
+  <tr><th>分子状态</th><th>方案</th><th>代表研究</th></tr>
+  <tr><td>HER2+(IHC 3+或2+/FISH+)</td><td>曲妥珠单抗+化疗（奥沙利铂+5-FU/卡培他滨）/ 曲妥珠单抗+帕博利珠单抗+化疗（ToGA2.0研究，CPS≥1）</td><td>ToGA、KEYNOTE-811</td></tr>
+  <tr><td>HER2-，PD-L1 CPS≥5</td><td>纳武利尤单抗+FOLFOX/CAPOX（优先）</td><td>CheckMate 649</td></tr>
+  <tr><td>HER2-，PD-L1 CPS≥10</td><td>帕博利珠单抗+化疗</td><td>KEYNOTE-590（食管胃结合部）</td></tr>
+  <tr><td>CLDN18.2高表达，HER2-</td><td>Zolbetuximab（IMAB362）+CAPOX/mFOLFOX6</td><td>SPOTLIGHT、GLOW</td></tr>
+  <tr><td>标准化疗（无靶点）</td><td>FOLFOX / CAPOX / SOX（S-1+奥沙利铂）</td><td>FLAGS、REAL-2</td></tr>
+</table>
+
+<h3>7.5 晚期胃癌二线及以后</h3>
+<ul>
+  <li>雷莫芦单抗+紫杉醇（RAINBOW研究）：二线标准之一</li>
+  <li>紫杉醇单药（若未用过）</li>
+  <li>伊立替康单药或联合（IRIS）</li>
+  <li>HER2+二线：T-DXd（DS-8201）（DESTINY-Gastric01）</li>
+  <li>dMMR/MSI-H：帕博利珠单抗（KN059二线）</li>
+  <li>FGFR2扩增：Futibatinib/Infigratinib（研究中）</li>
+</ul>
+</section>
+
+<!-- ===== SECTION 8: 肝癌 ===== -->
+<section id="s8">
+<h2>八、肝细胞癌（HCC）</h2>
+<p>中国HCC年新发约37万例，死亡约33万例，占全球HCC约55%。背景肝病多为HBV相关。</p>
+
+<h3>8.1 高危人群与监测</h3>
+<ul>
+  <li>HBV/HCV肝硬化患者：每6个月超声+AFP筛查</li>
+  <li>HBV感染（无肝硬化）：每6个月超声+AFP</li>
+  <li>其他原因肝硬化（酒精、NASH）：每6个月超声</li>
+</ul>
+
+<h3>8.2 诊断（临床诊断路径）</h3>
+<div class="info-box">
+<div class="box-title">HCC临床诊断（无需活检）</div>
+<ul>
+  <li>肝硬化背景 + 病灶≥1cm + 增强CT/MRI显示"快进快出"特征（动脉期强化+门脉期/延迟期廓清）</li>
+  <li>两种影像均满足：直接临床诊断HCC（AASLD/ESMO标准）</li>
+  <li>AFP≥400ng/mL + 肝硬化背景（中国CNLC诊断路径）</li>
+</ul>
+</div>
+
+<h3>8.3 BCLC分期与治疗选择</h3>
+<table>
+  <tr><th>BCLC分期</th><th>肿瘤状态</th><th>肝功能</th><th>推荐治疗</th></tr>
+  <tr><td>0（极早期）</td><td>单个&lt;2cm</td><td>Child-Pugh A</td><td>射频消融/手术切除</td></tr>
+  <tr><td>A（早期）</td><td>单个或≤3个&lt;3cm</td><td>Child-Pugh A-B</td><td>手术切除/肝移植/射频消融</td></tr>
+  <tr><td>B（中期）</td><td>多发，无血管侵犯/肝外</td><td>Child-Pugh A-B</td><td>TACE（肝动脉化疗栓塞）</td></tr>
+  <tr><td>C（晚期）</td><td>门脉侵犯或肝外转移</td><td>Child-Pugh A-B</td><td>系统治疗（靶向+免疫）</td></tr>
+  <tr><td>D（终末期）</td><td>任何</td><td>Child-Pugh C</td><td>最佳支持治疗</td></tr>
+</table>
+
+<h3>8.4 系统治疗</h3>
+<table>
+  <tr><th>方案</th><th>代表研究</th><th>mOS</th><th>适用</th></tr>
+  <tr><td>阿替利珠单抗+贝伐珠单抗（T+A）</td><td>IMbrave150</td><td>19.2个月</td><td>一线首选（中国NMPA批准）</td></tr>
+  <tr><td>信迪利单抗+贝伐珠单抗类似物（IBI305）</td><td>ORIENT-32</td><td>22.8个月</td><td>一线（中国，HBV相关HCC）</td></tr>
+  <tr><td>度伐利尤单抗+Tremelimumab（STRIDE）</td><td>HIMALAYA</td><td>16.4个月</td><td>一线（贝伐禁忌者）</td></tr>
+  <tr><td>索拉非尼</td><td>SHARP、ORIENTALE</td><td>10.7个月</td><td>一线备选（无法免疫治疗者）</td></tr>
+  <tr><td>仑伐替尼</td><td>REFLECT</td><td>13.6个月（非劣于索拉非尼）</td><td>一线备选</td></tr>
+  <tr><td>瑞戈非尼</td><td>RESORCE</td><td>10.6个月</td><td>二线（索拉非尼后进展）</td></tr>
+  <tr><td>卡博替尼</td><td>CELESTIAL</td><td>10.2个月</td><td>二线/三线</td></tr>
+  <tr><td>雷莫芦单抗</td><td>REACH-2</td><td>8.5个月</td><td>二线，AFP≥400ng/mL</td></tr>
+</table>
+<div class="warn-box">
+<div class="box-title">⚠️ HCC系统治疗禁忌注意</div>
+<ul>
+  <li>贝伐珠单抗：食管胃底静脉曲张高出血风险者禁用 → 需先胃镜评估</li>
+  <li>Child-Pugh C：系统治疗获益有限，建议最佳支持治疗</li>
+  <li>HBV复制活跃：抗病毒治疗先行，避免免疫治疗诱发肝炎暴发</li>
+</ul>
+</div>
+
+<h3>8.5 局部治疗</h3>
+<ul>
+  <li><strong>TACE（肝动脉化疗栓塞）</strong>：中期HCC首选局部治疗，常用药物：表柔比星/顺铂+碘化油</li>
+  <li><strong>HAIC（肝动脉灌注化疗）</strong>：FOLFOX方案，对门脉侵犯者效果较TACE好（中国研究）</li>
+  <tr><td><strong>RFA（射频消融）</strong>：肿瘤≤3cm，可达根治；3-5cm疗效下降</td></tr>
+  <li><strong>MWA（微波消融）</strong>：消融范围更大，可用于3-5cm肿瘤</li>
+  <li><strong>SBRT</strong>：不可切除、射频消融失败者</li>
+  <li><strong>钇-90微球（90Y SIRT/TARE）</strong>：TACE失败或伴门脉侵犯</li>
+  <li><strong>肝移植</strong>：符合Milan标准（单发≤5cm或≤3个≤3cm）的早期HCC，5年生存率>70%</li>
+</ul>
+</section>
+
+<!-- ===== SECTION 9: 食管癌 ===== -->
+<section id="s9">
+<h2>九、食管癌</h2>
+<p>中国食管癌约占全球60%，以<strong>鳞状细胞癌</strong>为主（>90%，欧美以腺癌为主）。高发区：河南、河北、山西"太行山区"。</p>
+
+<h3>9.1 诊断与分型</h3>
+<ul>
+  <li>胃镜+碘液染色+活检：诊断金标准</li>
+  <li>EUS：T分期最准确</li>
+  <li>CT胸腹增强：N、M分期</li>
+  <li>PET-CT：疑远处转移</li>
+  <li>分子检测：PD-L1（CPS）、HER2、dMMR/MSI、TMB</li>
+</ul>
+
+<h3>9.2 治疗原则</h3>
+<table>
+  <tr><th>分期</th><th>治疗策略</th></tr>
+  <tr><td>T1a N0</td><td>ESD/EMR（黏膜内癌）</td></tr>
+  <tr><td>T1b-T4a N0-N1 可切除</td><td>新辅助同步放化疗（紫杉醇+卡铂+放疗45Gy）→手术（CROSS方案）/ 新辅助化疗→手术</td></tr>
+  <tr><td>不可切除III期</td><td>根治性同步放化疗（RTOG 85-01方案：5-FU+顺铂+放疗50.4Gy）</td></tr>
+  <tr><td>IV期（晚期）</td><td>系统治疗</td></tr>
+</table>
+
+<h3>9.3 晚期食管癌系统治疗</h3>
+<table>
+  <tr><th>分子状态</th><th>一线方案</th><th>代表研究</th></tr>
+  <tr><td>PD-L1 CPS≥10</td><td>帕博利珠单抗+顺铂+5-FU</td><td>KEYNOTE-590（鳞癌）</td></tr>
+  <tr><td>PD-L1任何表达</td><td>纳武利尤单抗+化疗 或 纳武利尤单抗+伊匹木单抗</td><td>CheckMate-648</td></tr>
+  <tr><td>食管腺癌/胃食管结合部</td><td>参照胃癌方案</td><td>ToGA、KN811</td></tr>
+  <tr><td>标准化疗</td><td>紫杉醇+顺铂 / 顺铂+5-FU</td><td>—</td></tr>
+</table>
+</section>
+
+<!-- ===== SECTION 10: 胰腺癌 ===== -->
+<section id="s10">
+<h2>十、胰腺癌</h2>
+<p>胰腺癌是预后最差的恶性肿瘤，5年生存率约12%。85%为胰腺导管腺癌（PDAC）。</p>
+
+<h3>10.1 诊断</h3>
+<ul>
+  <li>CT胰腺增强（三期）：最重要的影像诊断工具</li>
+  <li>MRI+MRCP：胆管、胰管评估</li>
+  <li>EUS+FNA：获取组织学诊断（CT引导穿刺需注意种植转移风险）</li>
+  <li>PET-CT：疑有转移</li>
+  <li>CA19-9：诊断、疗效监测（Lewis抗原阴性者CA19-9不升高）</li>
+  <li>分子检测：BRCA1/2（约7%）、ATM、PALB2、KRAS G12C（约3%）、NTRK、MSI（少见但重要）</li>
+</ul>
+
+<h3>10.2 可切除性评估</h3>
+<table>
+  <tr><th>分类</th><th>与血管关系</th><th>治疗策略</th></tr>
+  <tr><td>可切除</td><td>无与SMV/PV/SMA/腹腔干接触</td><td>直接手术→辅助化疗</td></tr>
+  <tr><td>交界可切除</td><td>与血管接触但可重建</td><td>新辅助化疗→重新评估→手术</td></tr>
+  <tr><td>局部进展</td><td>与血管包绕>180°，无法切除</td><td>化疗±放化疗，争取转化</td></tr>
+  <tr><td>转移性</td><td>远处转移</td><td>系统化疗</td></tr>
+</table>
+
+<h3>10.3 化疗方案</h3>
+<table>
+  <tr><th>方案</th><th>药物</th><th>适用</th><th>代表研究</th></tr>
+  <tr><td>FOLFIRINOX</td><td>奥沙利铂85+伊立替康180+LV400+5-FU400 bolus+2400 civ，q14d</td><td>体能状态好（PS 0-1），转移性</td><td>PRODIGE4/ACCORD11</td></tr>
+  <tr><td>白蛋白紫杉醇+吉西他滨</td><td>白蛋白紫杉醇125mg/m² d1,8,15 + 吉西他滨1000mg/m² d1,8,15，q28d</td><td>PS 0-2，转移性</td><td>MPACT</td></tr>
+  <tr><td>吉西他滨单药</td><td>吉西他滨1000mg/m² d1,8,15，q28d</td><td>PS≥2，不耐受联合方案</td><td>Burris 1997</td></tr>
+  <tr><td>吉西他滨+厄洛替尼</td><td>吉西他滨1000+厄洛替尼100mg/d</td><td>标准之一，获益有限</td><td>PA.3</td></tr>
+  <tr><td>PARP抑制剂维持（BRCA+）</td><td>奥拉帕利300mg bid</td><td>BRCA1/2突变，铂类治疗无进展</td><td>POLO</td></tr>
+</table>
+
+<h3>10.4 辅助化疗</h3>
+<ul>
+  <li>改良FOLFIRINOX 6个月：首选（PRODIGE 24研究，DFS 21.6个月）</li>
+  <li>吉西他滨+卡培他滨：次选（ESPAC-4研究）</li>
+  <li>手术后4-8周内开始</li>
+</ul>
+</section>
+
+<!-- ===== SECTION 11: 妇科肿瘤 ===== -->
+<section id="s11">
+<h2>十一、妇科肿瘤</h2>
+
+<h3 id="s11-1">11.1 宫颈癌</h3>
+<p>与HPV感染密切相关，HPV 16/18型约占70%。接种HPV疫苗可有效预防。</p>
+<h4>分期与治疗</h4>
+<table>
+  <tr><th>分期（FIGO 2018）</th><th>主要治疗</th></tr>
+  <tr><td>I A1-A2</td><td>宫颈锥切/简单子宫切除</td></tr>
+  <tr><td>I B1-IIA1</td><td>根治性子宫切除+盆腔淋巴结清扫 或 根治性放疗</td></tr>
+  <tr><td>I B2-IVA</td><td>同步放化疗（顺铂+放疗，RTOG 9601）</td></tr>
+  <tr><td>IVB/复发转移</td><td>含铂化疗（顺铂+紫杉醇±贝伐珠单抗） + 帕博利珠单抗（PD-L1+，KEYNOTE-826）</td></tr>
+</table>
+<h4>重要进展</h4>
+<ul>
+  <li>KEYNOTE-826：晚期/复发宫颈癌，帕博利珠单抗+化疗±贝伐，PD-L1 CPS≥1显著改善OS</li>
+  <li>GOG 240：贝伐珠单抗+化疗改善晚期/复发宫颈癌OS</li>
+  <li>TISOTUMAB VEDOTIN（TV，抗组织因子ADC）：二线获批</li>
+</ul>
+
+<h3 id="s11-2">11.2 卵巢癌</h3>
+<p>上皮性卵巢癌占90%，高级别浆液性癌最多见，诊断时多为晚期，5年生存率约49%。</p>
+<h4>分期（FIGO 2014）与治疗</h4>
+<table>
+  <tr><th>分期</th><th>治疗</th></tr>
+  <tr><td>I A/IB（G1）</td><td>手术（全面分期）单药化疗（卡铂3-6周期）或观察</td></tr>
+  <tr><td>IC-IIB</td><td>全面分期手术 → 卡铂+紫杉醇6周期</td></tr>
+  <tr><td>IIIA-IVB（晚期）</td><td>满意减瘤手术→TC化疗6周期±贝伐（前线维持）→PARP抑制剂维持</td></tr>
+</table>
+<h4>PARP抑制剂维持治疗</h4>
+<div class="success-box">
+<div class="box-title">✅ PARP抑制剂维持治疗适应证</div>
+<table>
+  <tr><th>分子状态</th><th>药物</th><th>代表研究</th></tr>
+  <tr><td>BRCA1/2突变（铂敏感复发后CR/PR）</td><td>奥拉帕利 / 尼拉帕利 / 卢卡帕利</td><td>SOLO2、NOVA</td></tr>
+  <tr><td>HRD（+）（含BRCA+）新诊断晚期</td><td>奥拉帕利+贝伐（前线维持）</td><td>PAOLA-1</td></tr>
+  <tr><td>BRCA1/2突变（新诊断晚期，铂基化疗后）</td><td>奥拉帕利单药维持</td><td>SOLO1</td></tr>
+  <tr><td>全人群新诊断晚期（无论HRD状态）</td><td>尼拉帕利单药维持</td><td>PRIMA</td></tr>
+</table>
+</div>
+<h4>铂敏感复发 vs 铂耐药复发</h4>
+<ul>
+  <li><strong>铂敏感复发</strong>（末次铂≥6个月）：再次含铂方案（卡铂+吉西他滨/卡铂+PLD/卡铂+紫杉醇）+ PARP抑制剂维持</li>
+  <li><strong>铂耐药复发</strong>（末次铂&lt;6个月）：单药非铂方案（吉西他滨/PLD/紫杉醇/拓扑替康）±贝伐</li>
+  <li>MIRVETUXIMAB SORAVTANSINE（FRGF受体α靶向ADC）：铂耐药复发（高FRα表达），二线获批</li>
+</ul>
+
+<h3 id="s11-3">11.3 子宫内膜癌</h3>
+<h4>分型与特征</h4>
+<table>
+  <tr><th>类型</th><th>I型（Endometrioid）</th><th>II型（非内膜样）</th></tr>
+  <tr><td>比例</td><td>~75%</td><td>~25%</td></tr>
+  <tr><td>分子特征</td><td>ER+，PTEN突变，MSI，微卫星不稳定</td><td>TP53突变，HER2扩增（浆液性）</td></tr>
+  <tr><td>预后</td><td>较好</td><td>较差</td></tr>
+</table>
+<h4>TCGA分子分型（2013）</h4>
+<ul>
+  <li><strong>POLE超突变型</strong>（~7%）：极好预后，可能减少辅助治疗</li>
+  <li><strong>MSI-H型</strong>（~29%）：中等预后，免疫治疗获益</li>
+  <li><strong>低拷贝数型</strong>（~39%）：中等预后</li>
+  <li><strong>高拷贝数型（浆液性样）</strong>（~26%）：预后最差，TP53突变率高</li>
+</ul>
+<h4>治疗要点</h4>
+<ul>
+  <li>手术（全子宫+双附件+盆腔淋巴结）为主要治疗</li>
+  <li>高危/进展期：辅助化疗（卡铂+紫杉醇）±放疗</li>
+  <li>晚期/复发：帕博利珠单抗+仑伐替尼（KEYNOTE-775，pMMR优先）/ 帕博利珠单抗单药（dMMR/MSI-H）</li>
+  <li>HER2+浆液性：曲妥珠单抗+化疗（NCT01005329）</li>
+</ul>
+</section>
+
+<!-- ===== SECTION 12: 泌尿系统肿瘤 ===== -->
+<section id="s12">
+<h2>十二、泌尿系统肿瘤</h2>
+
+<h3 id="s12-1">12.1 肾细胞癌（RCC）</h3>
+<h4>病理分型</h4>
+<ul>
+  <li>透明细胞癌（ccRCC）：~75%，VHL突变最常见，对TKI和免疫治疗敏感</li>
+  <li>乳头状癌（pRCC）：~15%，I型（MET突变），II型（FH突变）</li>
+  <li>嫌色细胞癌（chRCC）：~5%，预后最好</li>
+  <li>集合管癌：罕见，预后差</li>
+</ul>
+<h4>晚期ccRCC系统治疗</h4>
+<table>
+  <tr><th>IMDC风险</th><th>一线方案</th><th>代表研究</th></tr>
+  <tr><td>良好/中等/差风险</td><td>帕博利珠单抗+仑伐替尼（首选）</td><td>CLEAR</td></tr>
+  <tr><td>良好/中等/差风险</td><td>纳武利尤单抗+卡博替尼</td><td>CheckMate 9ER</td></tr>
+  <tr><td>中等/差风险</td><td>纳武利尤单抗+伊匹木单抗（双免）</td><td>CheckMate 214</td></tr>
+  <tr><td>良好/中等/差风险</td><td>帕博利珠单抗+阿昔替尼</td><td>KEYNOTE-426</td></tr>
+  <tr><td>良好风险（备选）</td><td>舒尼替尼/帕唑帕尼/卡博替尼（TKI单药）</td><td>COMPARZ</td></tr>
+</table>
+<h4>二线治疗</h4>
+<ul>
+  <li>TKI后进展：纳武利尤单抗 / 卡博替尼 / 仑伐替尼+依维莫司</li>
+  <li>依维莫司（mTOR抑制剂）：多线失败后</li>
+  <li>HIF-2α抑制剂Belzutifan：VHL病相关或多线难治性HCC（FDA批准）</li>
+</ul>
+
+<h3 id="s12-2">12.2 膀胱癌（尿路上皮癌）</h3>
+<h4>治疗要点</h4>
+<ul>
+  <li>NMIBC（非肌层浸润）：TURBT（经尿道电切）→膀胱灌注化疗（丝裂霉素）或BCG治疗</li>
+  <li>MIBC（肌层浸润）：新辅助含铂化疗（GC/ddMVAC）→根治性膀胱切除 或 保膀胱三联治疗（TURBT+放疗+顺铂）</li>
+  <li>晚期/转移性一线：GC方案（吉西他滨+顺铂）/ MVAC方案 / 顺铂不耐受者：卡铂+吉西他滨 / 阿替利珠单抗/帕博利珠单抗（CIS不耐受）</li>
+  <li>铂类后进展：帕博利珠单抗（KEYNOTE-045）/ 阿替利珠单抗 / Enfortumab Vedotin（EV，抗Nectin-4 ADC，KEYNOTE-EV联合帕博利珠单抗一线）</li>
+  <li>FGFR3突变/融合：Erdafitinib（泛FGFR抑制剂，二线）</li>
+</ul>
+
+<h3 id="s12-3">12.3 前列腺癌</h3>
+<h4>风险分层（局限期，NCCN）</h4>
+<table>
+  <tr><th>风险</th><th>标准</th><th>治疗</th></tr>
+  <tr><td>极低/低危</td><td>PSA&lt;10, Gleason≤6, cT1-2a, &lt;3针阳性&lt;50%</td><td>主动监测 或 手术/根治放疗</td></tr>
+  <tr><td>中危</td><td>PSA 10-20 或 Gleason 7 或 cT2b-2c</td><td>手术 或 放疗+短程ADT</td></tr>
+  <tr><td>高危</td><td>PSA>20 或 Gleason 8-10 或 cT3a</td><td>放疗+长程ADT（2-3年）</td></tr>
+  <tr><td>极高危/局部进展</td><td>cT3b-4，多个高危因素</td><td>放疗+长程ADT ± 多西他赛/阿比特龙</td></tr>
+</table>
+<h4>转移性前列腺癌</h4>
+<ul>
+  <li><strong>转移性激素敏感性前列腺癌（mHSPC）</strong>：ADT + 新型内分泌药物（阿比特龙+泼尼松/恩扎卢胺/阿帕他胺/达洛鲁胺）± 多西他赛</li>
+  <li><strong>去势抵抗性前列腺癌（mCRPC）</strong>：
+    <ul>
+      <li>恩扎卢胺 / 阿比特龙（内分泌治疗第一代后进展）</li>
+      <li>多西他赛（化疗）</li>
+      <li>卡巴他赛（多西他赛后）</li>
+      <li>PARP抑制剂：BRCA1/2或HRR突变（奥拉帕利/卢卡帕利，PROfound研究）</li>
+      <li>177Lu-PSMA-617（Lutetium PSMA，VISION研究）：PSMA PET-CT阳性，多线后</li>
+      <li>镭-223二氯化物（Xofigo）：有症状骨转移，无内脏转移</li>
+    </ul>
+  </li>
+</ul>
+</section>
+
+
+<!-- ===== SECTION 13: 淋巴瘤与白血病 ===== -->
+<section id="s13">
+<h2>十三、淋巴瘤与白血病</h2>
+
+<h3 id="s13-1">13.1 淋巴瘤</h3>
+<h4>分类概述</h4>
+<table>
+  <tr><th>分类</th><th>主要亚型</th><th>占比</th><th>特点</th></tr>
+  <tr><td>霍奇金淋巴瘤（HL）</td><td>经典型HL（NSHL、MCHL、LRcHL、LDcHL）/ 结节性淋巴细胞为主型</td><td>~10%</td><td>年轻患者多，Reed-Sternberg细胞，可治愈</td></tr>
+  <tr><td>弥漫大B细胞淋巴瘤（DLBCL）</td><td>GCB型、ABC型</td><td>最常见NHL（~30%）</td><td>侵袭性强，可治愈</td></tr>
+  <tr><td>滤泡性淋巴瘤（FL）</td><td>1-3A级</td><td>~20% NHL</td><td>惰性，不可治愈但长期生存</td></tr>
+  <tr><td>套细胞淋巴瘤（MCL）</td><td>经典型/惰性型</td><td>~5%</td><td>侵袭性，SOX11+，t(11;14)</td></tr>
+  <tr><td>T细胞淋巴瘤</td><td>PTCL-NOS、ALCL（ALK+/-）、AITL</td><td>~15% NHL</td><td>预后差，治疗困难</td></tr>
+  <tr><td>Burkitt淋巴瘤</td><td>散发性/流行性/免疫相关</td><td>罕见</td><td>高度侵袭性，需紧急治疗，c-MYC易位</td></tr>
+  <tr><td>CLL/SLL</td><td>慢性淋巴细胞白血病/小淋巴细胞淋巴瘤</td><td>~25% NHL</td><td>惰性，老年，BTK抑制剂改善预后</td></tr>
+</table>
+
+<h4>霍奇金淋巴瘤（HL）治疗</h4>
+<table>
+  <tr><th>分期</th><th>标准治疗</th><th>代表研究</th></tr>
+  <tr><td>早期预后良好（I-IIA无危险因素）</td><td>ABVD×2周期 + 局部放疗20-30Gy</td><td>GHSG HD10</td></tr>
+  <tr><td>早期预后不良（I-IIB或有危险因素）</td><td>ABVD×4周期 + 放疗30Gy</td><td>GHSG HD11</td></tr>
+  <tr><td>晚期（III-IVB）</td><td>ABVD×6周期 / BV-AVD（维布妥昔单抗+AVD）</td><td>ECHELON-1</td></tr>
+  <tr><td>复发/难治</td><td>Brentuximab vedotin（BV）+ 挽救化疗 → ASCT → BV维持1年</td><td>AETHERA</td></tr>
+</table>
+<div class="drug-card">
+<h5>ABVD方案</h5>
+<ul>
+  <li>多柔比星（A）25mg/m² + 博莱霉素（B）10U/m² + 长春碱（V）6mg/m² + 达卡巴嗪（D）375mg/m²，d1,15，q28d</li>
+  <li>注意：博莱霉素累积剂量>400U时肺毒性风险增加</li>
+</ul>
+</div>
+
+<h4>弥漫大B细胞淋巴瘤（DLBCL）治疗</h4>
+<div class="drug-card">
+<h5>R-CHOP方案（标准一线）</h5>
+<ul>
+  <li>利妥昔单抗 375mg/m² d0 + 环磷酰胺 750mg/m² d1 + 多柔比星 50mg/m² d1 + 长春新碱 1.4mg/m²（最大2mg）d1 + 泼尼松 100mg d1-5，q21d × 6-8周期</li>
+  <li>IPI评分（0-5分）：年龄>60、ECOG PS≥2、LDH升高、Ann Arbor III-IV期、结外病灶>1个</li>
+  <li>高IPI（3-5分）：考虑R-CHOEP（加依托泊苷）或挽救治疗后ASCT</li>
+</ul>
+</div>
+<ul>
+  <li><strong>MYC+BCL2双表达（DE DLBCL）</strong>：Pola-R-CHP（泊洛妥珠单抗+利妥昔单抗+CHP，POLARIX研究）优于R-CHOP</li>
+  <li><strong>Double/Triple Hit淋巴瘤</strong>：DA-EPOCH-R方案</li>
+  <li><strong>复发难治</strong>：挽救化疗（R-ICE、R-DHAP、R-GDP）→ ASCT / CAR-T细胞治疗（Axi-cel、Tisa-cel，2线或2线后复发）</li>
+  <li><strong>CNS预防</strong>：高IPI、乳腺/睾丸/肾上腺/硬膜外受累者：鞘注MTX×4-8次或大剂量MTX静脉</li>
+</ul>
+
+<h4>CLL治疗</h4>
+<ul>
+  <li>依据：Binet分期（A/B/C）或Rai分期（0-IV）、FISH（del(17p)/TP53突变、del(11q)）、IGHV突变状态</li>
+  <li><strong>有治疗指征（Rai III-IV 或 Binet C 或有症状B）</strong>：
+    <ul>
+      <li>无del(17p)/TP53突变：伊布替尼或泽布替尼（BTK抑制剂）单药（优先）/ FCR方案（IGHV突变型，年轻，可考虑）/ Venetoclax+Obinutuzumab（ABC方案）</li>
+      <li>del(17p)/TP53突变：BTK抑制剂（伊布替尼/泽布替尼/阿可替尼）/ Venetoclax+Obinutuzumab</li>
+    </ul>
+  </li>
+  <li>复发/难治：换用BTKi / Venetoclax方案 / CAR-T</li>
+</ul>
+
+<h3 id="s13-2">13.2 白血病</h3>
+<h4>急性髓系白血病（AML）</h4>
+<div class="warn-box">
+<div class="box-title">⚠️ AML须紧急启动治疗（尤其APL）</div>
+APL（急性早幼粒细胞白血病，PML-RARα阳性）：ATRA+砷剂（As2O3）可引发分化综合征，需密切监测；DIC风险高，须紧急处理出血。
+</div>
+<table>
+  <tr><th>亚型</th><th>分子标志</th><th>一线治疗</th><th>预后</th></tr>
+  <tr><td>APL（M3）</td><td>PML-RARα，t(15;17)</td><td>ATRA+As2O3（±伊达柔比星）</td><td>极好（CR>90%，5年OS>85%）</td></tr>
+  <tr><td>CBF-AML</td><td>t(8;21)/inv(16)</td><td>7+3方案（阿糖胞苷+去甲氧柔红）→ 大剂量AraC巩固</td><td>良好（5年OS~60%）</td></tr>
+  <tr><td>FLT3-ITD/TKD</td><td>FLT3突变</td><td>7+3+米哚妥林 → allo-HSCT</td><td>中等（需移植）</td></tr>
+  <tr><td>IDH1突变</td><td>IDH1</td><td>艾伏尼布（Ivosidenib）/ 7+3</td><td>中等</td></tr>
+  <tr><td>IDH2突变</td><td>IDH2</td><td>恩西地平（Enasidenib）/ 7+3</td><td>中等</td></tr>
+  <tr><td>不良细胞遗传学</td><td>复杂核型/TP53/单体核型</td><td>7+3或低强度（Venetoclax+阿扎胞苷）→ allo-HSCT</td><td>差</td></tr>
+  <tr><td>老年/不适合强化</td><td>—</td><td>Venetoclax+阿扎胞苷（VIALE-A研究）/ 低剂量Ara-C</td><td>中等</td></tr>
+</table>
+
+<h4>急性淋巴细胞白血病（ALL）</h4>
+<ul>
+  <li><strong>Ph-阴性B-ALL</strong>：多药联合诱导（VDCP/VDLP方案）→ 巩固→ 维持治疗（2-3年）/ 高危者allo-HSCT</li>
+  <li><strong>Ph+ALL（BCR-ABL1）</strong>：伊马替尼/达沙替尼（TKI）+ 化疗 → allo-HSCT（可能治愈）</li>
+  <li><strong>T-ALL</strong>：与B-ALL类似方案，加Nelarabine</li>
+  <li><strong>复发/难治</strong>：
+    <ul>
+      <li>Blinatumomab（CD3×CD19双特异性抗体，吉妥单抗）</li>
+      <li>Inotuzumab ozogamicin（奥加伊妥珠单抗，抗CD22 ADC）</li>
+      <li>CAR-T（Tisagenlecleucel，Kymriah，B-ALL）</li>
+    </ul>
+  </li>
+</ul>
+
+<h4>慢性髓系白血病（CML）</h4>
+<ul>
+  <li>BCR-ABL1（t(9;22)，Ph染色体）：分子靶向治疗革命性进展</li>
+  <li><strong>一线TKI</strong>：伊马替尼400mg/d（标准）/ 达沙替尼100mg/d / 尼洛替尼400mg bid（高危或快速达标）</li>
+  <li><strong>监测</strong>：每3个月BCR-ABL PCR监测，目标：3个月主要分子反应（BCR-ABL1≤10%），12个月MR4.5</li>
+  <li><strong>耐药/不耐受</strong>：换用二代TKI（尼洛替尼/达沙替尼/博苏替尼）或检测ABL突变（T315I→泊那替尼/阿西米尼）</li>
+  <li><strong>停药</strong>（Treatment-Free Remission）：持续深度分子反应≥2年，可尝试停药</li>
+</ul>
+</section>
+
+<!-- ===== SECTION 14: 其他常见肿瘤 ===== -->
+<section id="s14">
+<h2>十四、其他常见肿瘤</h2>
+
+<h3>14.1 鼻咽癌（NPC）</h3>
+<ul>
+  <li>中国南方高发，EBV相关，WHO分型以非角化型为主</li>
+  <li>早期（I-IIA）：根治性放疗（IMRT）</li>
+  <li>局部晚期（IIB-IVA）：同步放化疗（顺铂100mg/m² q3w × 3）+ 辅助化疗 / 诱导化疗（TPF/GP）→ 同步放化疗</li>
+  <li>晚期/复发：GP方案（吉西他滨+顺铂，KN-B方案）+ 帕博利珠单抗（KEYNOTE-122）/ 卡瑞利珠单抗+化疗</li>
+  <li>EBV-DNA监测：疗效和复发监测指标</li>
+</ul>
+
+<h3>14.2 甲状腺癌</h3>
+<table>
+  <tr><th>类型</th><th>比例</th><th>主要分子</th><th>治疗</th></tr>
+  <tr><td>乳头状癌（PTC）</td><td>~85%</td><td>BRAF V600E（~60%），RET/PTC融合</td><td>手术+131I（高危）+ TSH抑制</td></tr>
+  <tr><td>滤泡性癌（FTC）</td><td>~10%</td><td>RAS突变，PAX8-PPARγ</td><td>手术+131I + TSH抑制</td></tr>
+  <tr><td>髓样癌（MTC）</td><td>~3%</td><td>RET突变（散发/MEN2）</td><td>手术，RET抑制剂（索托西尼/普雷沙替尼）用于转移性</td></tr>
+  <tr><td>未分化癌（ATC）</td><td>~1%</td><td>TP53，BRAF V600E</td><td>BRAF V600E：达拉非尼+曲美替尼（生存改善），放化疗，预后极差</td></tr>
+</table>
+
+<h3>14.3 神经内分泌肿瘤（NET）</h3>
+<ul>
+  <li>分级：G1（Ki-67&lt;3%）、G2（Ki-67 3-20%）、G3（Ki-67>20%）/ NEC（神经内分泌癌）</li>
+  <li>功能性NET：胰岛素瘤、胃泌素瘤（Zollinger-Ellison）、VIP瘤、胰高糖素瘤等</li>
+  <li>治疗：手术切除（首选）；生长抑素类似物（奥曲肽/兰瑞肽，抑制功能综合征+抗增殖）；依维莫司（RADIANT-3，胰腺NET）；舒尼替尼（胰腺NET）；177Lu-DOTATATE（NETTER-1，中/后肠NET）；化疗（NEC：依托泊苷+顺铂）</li>
+</ul>
+
+<h3>14.4 软组织肉瘤（STS）</h3>
+<ul>
+  <li>50余种亚型，需病理明确亚型后制定方案</li>
+  <li>手术：R0切除是核心，保肢手术+辅助放疗</li>
+  <li>高危辅助化疗：多柔比星+异磷酰胺（AI方案）</li>
+  <li>晚期化疗：多柔比星单药（一线）/ AI方案 / 吉西他滨+多西他赛（血管周上皮样肿瘤等）</li>
+  <li>亚型特异性靶向：GIST（伊马替尼→舒尼替尼→瑞戈非尼→ripretinib→avapritinib（D842V））；隆突性皮肤纤维肉瘤（达沙替尼，COL1A1-PDGFB）；腺泡型横纹肌肉瘤（PAX3/7-FOXO1）</li>
+</ul>
+
+<h3>14.5 黑色素瘤</h3>
+<ul>
+  <li>亚洲人以肢端型和黏膜型为主，BRAF V600E突变约15-25%（欧美约50%）</li>
+  <li>手术切除：宽切缘，前哨淋巴结活检</li>
+  <li><strong>BRAF V600E/K突变</strong>：达拉非尼+曲美替尼 / 威罗非尼+Cobimetinib（辅助或晚期）</li>
+  <li><strong>免疫治疗</strong>：纳武利尤单抗+伊匹木单抗（双免，CheckMate 067）/ 帕博利珠单抗单药</li>
+  <li>高危辅助治疗：纳武利尤单抗 / 帕博利珠单抗（KEYNOTE-716）/ 达拉非尼+曲美替尼（BRAF V600E/K突变）</li>
+  <li>脑转移：LAG-3抑制剂Relatlimab+纳武利尤单抗（RELATIVITY-047）；BRAF靶向治疗颅内活性好</li>
+</ul>
+
+<h3>14.6 原发不明肿瘤（CUP）</h3>
+<ul>
+  <li>占所有恶性肿瘤约2-5%，预后差（中位OS约9-12个月）</li>
+  <li>推荐全面分子检测（NGS）寻找可靶向突变</li>
+  <li>有利亚型：女性腹腔播散（卵巢癌样治疗）；腋窝淋巴结转移（乳腺癌样治疗）；单发转移灶；神经内分泌CUP</li>
+  <li>经验性化疗：铂类+吉西他滨/紫杉醇；基于NGS的匹配治疗</li>
+</ul>
+</section>
+
+<!-- ===== SECTION 15: 化疗药物学 ===== -->
+<section id="s15">
+<h2>十五、化疗药物学</h2>
+
+<h3>15.1 化疗基本原理</h3>
+<ul>
+  <li><strong>细胞周期特异性（CCSA）</strong>：仅对特定细胞周期阶段有效，如抗代谢药（S期）、植物碱（M期）</li>
+  <li><strong>细胞周期非特异性（CCNSA）</strong>：对所有增殖期细胞有效，如烷化剂、铂类、蒽环类</li>
+  <li><strong>剂量-效应关系</strong>：CCNSA药物剂量越高效果越好；CCSA药物超过某剂量无增加获益</li>
+  <li><strong>Norton-Simon模型</strong>：肿瘤体积越小，化疗效果越好 → 支持辅助化疗</li>
+</ul>
+
+<h3>15.2 主要化疗药物分类</h3>
+
+<h4>烷化剂（Alkylating Agents）</h4>
+<div class="drug-card">
+<h5>环磷酰胺（CTX）</h5>
+<ul>
+  <li>机制：与DNA交叉联结，细胞周期非特异性</li>
+  <li>前体药物，经肝P450激活，代谢产物丙烯醛引起出血性膀胱炎</li>
+  <li>预防膀胱毒性：充分水化+美司钠（MESNA）</li>
+  <li>常用剂量：600-1000mg/m² iv，或口服50-150mg/d</li>
+  <li>主要不良反应：骨髓抑制、出血性膀胱炎、恶心呕吐、脱发、致癌性、不育</li>
+</ul>
+</div>
+<div class="drug-card">
+<h5>异磷酰胺（IFO）</h5>
+<ul>
+  <li>与CTX结构类似但毒性不同；必须联合MESNA（剂量=IFO剂量的60%）</li>
+  <li>主要不良反应：出血性膀胱炎、神经毒性（IFO脑病，高危因素：肾功不全、低白蛋白、既往顺铂）</li>
+  <li>IFO脑病处理：亚甲蓝1-2mg/kg iv</li>
+</ul>
+</div>
+<div class="drug-card">
+<h5>替莫唑胺（TMZ）</h5>
+<ul>
+  <li>口服烷化剂，穿透血脑屏障，用于胶质母细胞瘤</li>
+  <li>MGMT启动子甲基化：TMZ敏感预测标志物</li>
+  <li>标准方案：放疗同期75mg/m²/d × 6周 → 辅助150-200mg/m² d1-5，q28d × 6周期</li>
+  <li>不良反应：骨髓抑制（血小板减少为主）、恶心、疲劳、PCP肺炎（需TMP-SMX预防）</li>
+</ul>
+</div>
+
+<h4>铂类（Platinum Compounds）</h4>
+<div class="drug-card">
+<h5>顺铂（DDP/CDDP）</h5>
+<ul>
+  <li>与DNA形成链内和链间交联，干扰DNA复制</li>
+  <li>常用剂量：60-100mg/m²，需充分水化（前1000mL+后2000mL生理盐水），利尿（甘露醇）</li>
+  <li>主要不良反应：肾毒性（剂量限制）、严重恶心呕吐（最高致吐性）、耳毒性、神经毒性、低镁/低钾血症</li>
+  <li>禁忌：肾功能不全（CrCl&lt;60mL/min 慎用，&lt;45mL/min 禁用）</li>
+</ul>
+</div>
+<div class="drug-card">
+<h5>卡铂（CBP）</h5>
+<ul>
+  <li>肾毒性、耳毒性、神经毒性均低于顺铂；血液毒性（血小板减少）更明显</li>
+  <li><strong>Calvert公式计算剂量</strong>：剂量(mg) = AUC × (GFR + 25)，常用AUC 5-6</li>
+  <li>不能用于顺铂替代在NSCLC/NPC等（某些方案顺铂是关键）</li>
+</ul>
+</div>
+<div class="drug-card">
+<h5>奥沙利铂（OXA）</h5>
+<ul>
+  <li>第三代铂类，无肾毒性，无耳毒性</li>
+  <li>独特神经毒性：急性（冷感觉异常）+ 慢性（累积性周围神经病变，剂量限制）</li>
+  <li>禁止与含氯化物溶液配伍（影响药效）；使用葡萄糖溶液稀释</li>
+  <li>冷激发痉挛：避免接触冷物，输液加温</li>
+</ul>
+</div>
+
+<h4>抗代谢药（Antimetabolites）</h4>
+<div class="drug-card">
+<h5>甲氨蝶呤（MTX）</h5>
+<ul>
+  <li>二氢叶酸还原酶（DHFR）抑制剂，阻断叶酸代谢，干扰嘌呤/嘧啶合成</li>
+  <li>大剂量MTX（HD-MTX）：>1g/m²，需碱化尿液（pH≥7，尿量>100mL/h）</li>
+  <li>亚叶酸钙（CF）解救：HD-MTX后24h开始，直至MTX血浓度&lt;0.1μmol/L</li>
+  <li>不良反应：黏膜炎（严重）、骨髓抑制、肾毒性（>1g/m²），避免与NSAIDs、青霉素合用</li>
+</ul>
+</div>
+<div class="drug-card">
+<h5>5-氟尿嘧啶（5-FU）</h5>
+<ul>
+  <li>胸苷酸合成酶（TS）抑制剂；DPD酶代谢，DPD缺陷者毒性极重</li>
+  <li>亚叶酸钙（LV）增效：增加5-FU与TS结合（FUDR-TS三联体稳定）</li>
+  <li>持续静脉输注（civ）vs bolus：civ骨髓毒性低，手足综合征和黏膜炎更多</li>
+  <li>卡培他滨：口服前体药，肿瘤内经胸苷磷酸化酶转化为5-FU，手足综合征为主要不良反应</li>
+</ul>
+</div>
+<div class="drug-card">
+<h5>吉西他滨（GEM）</h5>
+<ul>
+  <li>胞嘧啶核苷类似物，掺入DNA链终止合成；可自我增强（增强磷酸化）</li>
+  <li>常用剂量：1000-1250mg/m² d1,8，q21d；≤30分钟输注（延长输注增加毒性）</li>
+  <li>主要不良反应：骨髓抑制（剂量限制）、流感样症状、肝酶升高、毛细血管渗漏（罕见）</li>
+</ul>
+</div>
+<div class="drug-card">
+<h5>培美曲塞（PEM）</h5>
+<ul>
+  <li>多靶点叶酸拮抗剂（TS、DHFR、GARFT），非鳞NSCLC和胸膜间皮瘤</li>
+  <li><strong>必须预处理</strong>：叶酸400-1000μg/d（每天，给药前7天开始直到末次化疗后21天）+ 维生素B12 1000μg im（给药前7天，每9周一次）+ 地塞米松4mg bid（给药前一天、当天、次天）</li>
+  <li>不良反应：骨髓抑制、黏膜炎、皮疹（预处理可显著降低）</li>
+</ul>
+</div>
+
+<h4>蒽环类（Anthracyclines）</h4>
+<div class="drug-card">
+<h5>多柔比星（Doxorubicin/ADM）/ 表柔比星（EPI）/ 伊达柔比星（IDA）/ 米托蒽醌</h5>
+<ul>
+  <li>机制：嵌入DNA、拓扑异构酶II抑制、自由基生成</li>
+  <li><strong>心脏毒性（最重要限制）</strong>：累积剂量限制（多柔比星&lt;450-550mg/m²，表柔比星&lt;900mg/m²）</li>
+  <li>右丙亚胺（Dexrazoxane）：心脏保护剂，用于>300mg/m²多柔比星累积后</li>
+  <li>脂质体多柔比星（PLD）：心脏毒性显著降低，掌跖红斑综合征（手足综合征）增加</li>
+  <li>严禁漏于血管外（强烈组织坏死，处理：冰敷+右丙亚胺静脉注射）</li>
+  <li>不良反应：心脏毒性、骨髓抑制、黏膜炎、脱发、恶心呕吐</li>
+</ul>
+</div>
+
+<h4>微管抑制剂（Antimicrotubule Agents）</h4>
+<div class="drug-card">
+<h5>紫杉醇（PTX）/ 多西他赛（DTX）/ 白蛋白紫杉醇（nab-PTX）</h5>
+<ul>
+  <li>机制：促进微管聚合/稳定，抑制微管解聚，阻断有丝分裂</li>
+  <li>紫杉醇溶剂：Cremophor EL（蓖麻油），需预防用药（地塞米松+苯海拉明+西咪替丁防超敏反应）</li>
+  <li>白蛋白紫杉醇：无Cremophor，无需预防，输注时间短（30分钟），神经毒性相对少</li>
+  <li>主要不良反应：周围神经病变（剂量限制）、骨髓抑制（尤其紫杉醇）、脱发、关节/肌肉痛（多西他赛）、液体潴留（多西他赛，预防用地塞米松）</li>
+</ul>
+</div>
+<div class="drug-card">
+<h5>长春新碱（VCR）/ 长春碱（VLB）/ 长春瑞滨（NVB）</h5>
+<ul>
+  <li>机制：与微管蛋白结合，阻断微管聚合（与紫杉烷类相反）</li>
+  <li><strong>严禁鞘注（长春新碱鞘注=致死）</strong>！</li>
+  <li>主要不良反应：长春新碱：神经毒性（剂量限制，周围神经病变、便秘/麻痹性肠梗阻）；长春瑞滨：骨髓抑制为主；静脉炎</li>
+</ul>
+</div>
+
+<h4>拓扑异构酶抑制剂</h4>
+<div class="drug-card">
+<h5>伊立替康（CPT-11）/ 拓扑替康（TOPO）</h5>
+<ul>
+  <li>机制：拓扑异构酶I抑制剂，CPT-11经UGT1A1代谢为活性产物SN-38</li>
+  <li><strong>UGT1A1*28纯合子（TA7/7）</strong>：SN-38代谢减慢，严重腹泻/中性粒细胞减少风险高，需减量</li>
+  <li>迟发性腹泻（给药24h后）：洛哌丁胺（易蒙停）处理，每次腹泻后4mg，最大16mg/d；严重时住院补液</li>
+  <li>急性胆碱能综合征（给药30min内）：阿托品0.25-0.5mg im/sc</li>
+</ul>
+</div>
+<div class="drug-card">
+<h5>依托泊苷（VP-16）/ 替尼泊苷（VM-26）</h5>
+<ul>
+  <li>机制：拓扑异构酶II抑制剂</li>
+  <li>依托泊苷：SCLC、生殖细胞肿瘤、AML（大剂量方案）的基础药物</li>
+  <li>不良反应：骨髓抑制（剂量限制）、低血压（快速静脉）、继发性白血病风险（长期使用）</li>
+</ul>
+</div>
+
+<h3>15.3 化疗不良反应的分级与处理</h3>
+<h4>骨髓抑制</h4>
+<table>
+  <tr><th>CTCAE分级</th><th>白细胞（WBC）</th><th>ANC</th><th>血小板（PLT）</th><th>Hb</th></tr>
+  <tr><td>1级</td><td>3.0-&lt;LLN</td><td>1.5-&lt;LLN</td><td>75-&lt;LLN</td><td>10-LLN g/dL</td></tr>
+  <tr><td>2级</td><td>2.0-&lt;3.0</td><td>1.0-&lt;1.5</td><td>50-&lt;75</td><td>8-&lt;10 g/dL</td></tr>
+  <tr><td>3级</td><td>1.0-&lt;2.0</td><td>0.5-&lt;1.0</td><td>25-&lt;50</td><td>8 g/dL 需输血</td></tr>
+  <tr><td>4级</td><td>&lt;1.0</td><td>&lt;0.5（粒缺）</td><td>&lt;25</td><td>危及生命</td></tr>
+</table>
+<div class="warn-box">
+<div class="box-title">⚠️ 粒细胞减少伴发热（FN）处理</div>
+<ul>
+  <li><strong>定义</strong>：ANC&lt;0.5×10⁹/L，体温>38.3°C一次或>38.0°C持续1小时</li>
+  <li><strong>紧急处理</strong>：30-60分钟内启动经验性抗感染治疗</li>
+  <li>低危（MASCC≥21分）：口服抗感染（环丙沙星+阿莫西林克拉维酸）</li>
+  <li>高危（MASCC&lt;21分）：住院、静脉抗感染（哌拉西林他唑巴坦/头孢吡肟/亚胺培南），覆盖铜绿假单胞菌</li>
+  <li>G-CSF（非格司亭/培非格司亭）：缩短中性粒减少持续时间</li>
+</ul>
+</div>
+<div class="info-box">
+<div class="box-title">G-CSF预防使用适应证（ASCO/NCCN）</div>
+<ul>
+  <li>FN风险≥20%：初级预防G-CSF（高风险方案如CHOP、BEACOPP）</li>
+  <li>FN风险10-20%：综合考虑患者危险因素（≥65岁、PS差、肝肾功能不全、前次FN等），可用G-CSF</li>
+  <li>FN风险&lt;10%：不常规使用G-CSF</li>
+</ul>
+</div>
+</section>
+
+
+<!-- ===== SECTION 16: 靶向治疗 ===== -->
+<section id="s16">
+<h2>十六、靶向治疗</h2>
+
+<h3>16.1 EGFR靶向治疗</h3>
+<table>
+  <tr><th>代</th><th>药物</th><th>靶点</th><th>适应证</th><th>主要不良反应</th></tr>
+  <tr><td>1代TKI</td><td>吉非替尼、厄洛替尼、埃克替尼</td><td>EGFR 19del/21 L858R</td><td>NSCLC EGFR敏感突变一线（已被3代取代）</td><td>皮疹、腹泻、肝酶升高、间质性肺病（少见）</td></tr>
+  <tr><td>2代TKI</td><td>阿法替尼、达可替尼</td><td>EGFR/HER2/HER4泛ErbB不可逆</td><td>NSCLC EGFR敏感突变一线；De novo S768I、L861Q、G719X</td><td>腹泻（更严重）、皮疹、口腔炎</td></tr>
+  <tr><td>3代TKI</td><td>奥希替尼、阿美替尼、伏美替尼</td><td>EGFR突变（含T790M）不可逆</td><td>一线首选（FLAURA/AENEAS/FURLONG）；T790M耐药二线</td><td>腹泻、皮疹、间质性肺病、QT延长、血栓</td></tr>
+</table>
+<div class="warn-box">
+<div class="box-title">⚠️ EGFR TKI耐药机制（以一代为例）</div>
+<ul>
+  <li>EGFR T790M突变（~50%）：三代TKI可克服</li>
+  <li>MET扩增（~5-10%）：联合MET抑制剂</li>
+  <li>HER2扩增、KRAS突变、PIK3CA突变、BRAF V600E</li>
+  <li>小细胞转化（~5%）：化疗</li>
+  <li>EMT（上皮-间质转化）</li>
+</ul>
+奥希替尼（三代）耐药：EGFR C797S、MET扩增、HER2扩增、KRAS突变、RET/ALK融合（二代ALKi可能有效）
+</div>
+
+<h3>16.2 ALK靶向治疗</h3>
+<table>
+  <tr><th>代</th><th>药物</th><th>特点</th><th>代表研究</th></tr>
+  <tr><td>1代</td><td>克唑替尼</td><td>同时抑制ALK/MET/ROS1，颅内活性弱</td><td>PROFILE 1007</td></tr>
+  <tr><td>2代</td><td>阿来替尼（首选）、布格替尼、色瑞替尼</td><td>强效、颅内活性强，克服大多数克唑替尼耐药</td><td>ALEX、ALESIA（阿来替尼）</td></tr>
+  <tr><td>3代</td><td>洛拉替尼</td><td>最强颅内活性，克服ALK G1202R耐药，可一线使用</td><td>CROWN</td></tr>
+</table>
+
+<h3>16.3 HER2靶向治疗</h3>
+<table>
+  <tr><th>药物类型</th><th>药物名称</th><th>机制</th><th>主要适应证</th></tr>
+  <tr><td>单克隆抗体</td><td>曲妥珠单抗（H）</td><td>HER2胞外域IV结合，ADCC</td><td>乳腺癌、胃癌（HER2+）</td></tr>
+  <tr><td>单克隆抗体</td><td>帕妥珠单抗（P）</td><td>HER2胞外域II结合，阻断HER2二聚化</td><td>乳腺癌（HER2+），与H联合（双靶）</td></tr>
+  <tr><td>TKI</td><td>拉帕替尼、吡咯替尼、图卡替尼、奈拉替尼</td><td>HER1/HER2胞内激酶抑制</td><td>乳腺癌HER2+ 多线治疗；脑转移（图卡替尼）</td></tr>
+  <tr><td>ADC</td><td>T-DM1（恩美曲妥珠单抗）</td><td>曲妥珠单抗+DM1（微管抑制剂）</td><td>乳腺癌HER2+ 二线（EMILIA）；新辅助non-pCR辅助（KATHERINE）</td></tr>
+  <tr><td>ADC</td><td>T-DXd（DS-8201，德曲妥珠单抗）</td><td>曲妥珠单抗+拓扑异构酶I抑制剂（DXd）</td><td>HER2+乳腺癌（优于T-DM1，DB-03）；HER2低表达乳腺癌（DB-04）；HER2+胃癌；HER2突变NSCLC</td></tr>
+</table>
+<div class="danger-box">
+<div class="box-title">⚡ T-DXd重要安全提示：间质性肺病（ILD）</div>
+T-DXd的ILD/肺炎发生率约10-15%，2-3级约10%，可致命（4-5级）。<br>
+一旦出现呼吸困难/咳嗽/发热，须行胸部CT。<br>
+分级处理：1级→暂停，密切观察；2级→暂停+激素（地塞米松0.5mg/kg/d）；3-4级→永久停药+大剂量激素。
+</div>
+
+<h3>16.4 VEGF/VEGFR靶向治疗</h3>
+<table>
+  <tr><th>药物</th><th>靶点</th><th>主要适应证</th><th>重要不良反应</th></tr>
+  <tr><td>贝伐珠单抗</td><td>VEGF-A</td><td>结直肠癌、NSCLC（非鳞）、卵巢癌、宫颈癌、HCC、GBM</td><td>高血压、蛋白尿、出血/血栓、创伤愈合不良、肠穿孔、RPLS</td></tr>
+  <tr><td>雷莫芦单抗</td><td>VEGFR-2</td><td>胃癌二线、CRC二线、NSCLC二线（+多西他赛）</td><td>高血压、出血</td></tr>
+  <tr><td>舒尼替尼</td><td>VEGFR/PDGFR/KIT/FLT3/RET</td><td>肾癌一线、GIST二线、胰腺NET</td><td>手足皮肤反应、高血压、甲减、心脏毒性、肝毒性</td></tr>
+  <tr><td>索拉非尼</td><td>RAF/VEGFR/PDGFR/KIT/RET</td><td>HCC一线、肾癌、甲状腺癌</td><td>手足皮肤反应（HFSR）、高血压、腹泻、疲劳</td></tr>
+  <tr><td>仑伐替尼</td><td>VEGFR1-3/FGFR1-4/PDGFR/KIT/RET</td><td>HCC一线、肾癌（+帕博利珠单抗）、甲状腺癌（放射碘难治）、子宫内膜癌（+帕博利珠单抗）</td><td>高血压、蛋白尿、腹泻、疲劳、甲减</td></tr>
+  <tr><td>卡博替尼</td><td>VEGFR/MET/RET/AXL/KIT</td><td>肾癌（一线/二线）、HCC二线、甲状腺髓样癌</td><td>手足皮肤反应、腹泻、疲劳、高血压</td></tr>
+  <tr><td>安罗替尼</td><td>VEGFR/FGFR/PDGFR/c-KIT</td><td>NSCLC三线、SCLC三线、软组织肉瘤（中国）</td><td>高血压、手足皮肤反应、蛋白尿、甲减</td></tr>
+  <tr><td>阿帕替尼</td><td>VEGFR-2</td><td>胃癌三线（中国）</td><td>高血压、手足综合征</td></tr>
+</table>
+
+<h3>16.5 PARP抑制剂</h3>
+<p>PARP（聚ADP核糖聚合酶）抑制剂通过合成致死机制（BRCA缺陷+PARP抑制=DNA修复完全缺失→细胞死亡）发挥抗肿瘤作用。</p>
+<table>
+  <tr><th>药物</th><th>主要适应证</th><th>代表研究</th></tr>
+  <tr><td>奥拉帕利</td><td>BRCA+卵巢癌/乳腺癌/胰腺癌/前列腺癌；HRD+卵巢癌一线维持（+贝伐）</td><td>SOLO1/2、OlympiAD、POLO、PROfound</td></tr>
+  <tr><td>尼拉帕利</td><td>卵巢癌一线维持（全人群，包括HRD-）</td><td>PRIMA、NOVA</td></tr>
+  <tr><td>卢卡帕利</td><td>BRCA+卵巢癌维持/治疗</td><td>ARIEL2/3</td></tr>
+  <tr><td>他拉唑帕利</td><td>BRCA+晚期乳腺癌</td><td>EMBRACA</td></tr>
+  <tr><td>氟唑帕利</td><td>BRCA+卵巢癌维持/乳腺癌（中国）</td><td>国内研究</td></tr>
+  <tr><td>帕米帕利</td><td>BRCA+卵巢癌（中国）</td><td>国内研究</td></tr>
+</table>
+<div class="warn-box">
+<div class="box-title">⚠️ PARP抑制剂不良反应</div>
+<ul>
+  <li><strong>骨髓抑制</strong>（主要）：贫血、血小板减少、中性粒细胞减少；尼拉帕利血小板减少更常见</li>
+  <li><strong>恶心</strong>：常见，可用止吐药预防</li>
+  <li><strong>MDS/AML</strong>（继发，&lt;1%）：长期使用需警惕</li>
+  <li>尼拉帕利个体化起始剂量（体重&lt;77kg或基线血小板&lt;150×10⁹/L：200mg/d；其余：300mg/d）</li>
+</ul>
+</div>
+
+<h3>16.6 CDK4/6抑制剂</h3>
+<p>CDK4/6抑制剂阻断细胞周期G1→S期转变，与内分泌治疗协同，用于HR+/HER2-乳腺癌。</p>
+<table>
+  <tr><th>药物</th><th>代表研究</th><th>OS获益</th><th>骨髓毒性</th><th>其他特殊毒性</th></tr>
+  <tr><td>哌柏西利（Palbociclib）</td><td>PALOMA-2/3</td><td>无统计学差异</td><td>强（中性粒细胞减少为主，4级约5%）</td><td>感染风险</td></tr>
+  <tr><td>瑞博西利（Ribociclib）</td><td>MONALEESA-2/3/7</td><td>有（MONALEESA-2/3）</td><td>中等（中性粒细胞减少）</td><td>QT延长（监测ECG），肝酶升高</td></tr>
+  <tr><td>阿贝西利（Abemaciclib）</td><td>MONARCH-2/3，monarchE</td><td>有（高危早期，monarchE）</td><td>弱（腹泻更多，≥3级）</td><td>腹泻（需止泻治疗）、血栓</td></tr>
+  <tr><td>达尔西利（Dalpiciclib，中国）</td><td>DAWNA-1/2</td><td>国内数据</td><td>中等</td><td>国内批准</td></tr>
+</table>
+</section>
+
+<!-- ===== SECTION 17: 免疫治疗 ===== -->
+<section id="s17">
+<h2>十七、免疫治疗</h2>
+
+<h3>17.1 免疫检查点抑制剂（ICI）</h3>
+<h4>作用机制</h4>
+<ul>
+  <li>PD-1（程序性死亡蛋白1）：表达于活化T细胞，与PD-L1/PD-L2结合抑制T细胞活性</li>
+  <li>PD-L1：表达于肿瘤细胞/免疫细胞，肿瘤免疫逃逸机制</li>
+  <li>CTLA-4：表达于T细胞，竞争结合APC的B7，抑制早期T细胞活化</li>
+  <li>PD-1/CTLA-4抑制剂→解除免疫抑制→激活抗肿瘤T细胞免疫</li>
+</ul>
+<h4>主要药物</h4>
+<table>
+  <tr><th>类型</th><th>药物</th><th>靶点</th><th>主要批准适应证（中国）</th></tr>
+  <tr><td>PD-1抗体</td><td>纳武利尤单抗（O药）</td><td>PD-1</td><td>NSCLC、胃癌、食管癌、黑色素瘤、HCC、RCC、头颈鳞癌、CRC（dMMR）、尿路上皮癌</td></tr>
+  <tr><td>PD-1抗体</td><td>帕博利珠单抗（K药）</td><td>PD-1</td><td>NSCLC、黑色素瘤、胃癌、宫颈癌、子宫内膜癌、TMB-H/dMMR泛癌种、膀胱癌、TNBC、HCC、CRC（dMMR）</td></tr>
+  <tr><td>PD-1抗体</td><td>卡瑞利珠单抗</td><td>PD-1</td><td>HCC、食管癌、NSCLC、鼻咽癌、经典HL（中国）</td></tr>
+  <tr><td>PD-1抗体</td><td>信迪利单抗</td><td>PD-1</td><td>HCC、NSCLC、胃癌、食管癌、HL（中国）</td></tr>
+  <tr><td>PD-1抗体</td><td>替雷利珠单抗</td><td>PD-1</td><td>NSCLC、胃癌、食管癌、HCC、尿路上皮癌、HL（中国）</td></tr>
+  <tr><td>PD-L1抗体</td><td>阿替利珠单抗（T药）</td><td>PD-L1</td><td>SCLC、TNBC、HCC、NSCLC、尿路上皮癌</td></tr>
+  <tr><td>PD-L1抗体</td><td>度伐利尤单抗（I药）</td><td>PD-L1</td><td>NSCLC（III期，PACIFIC）、SCLC、胆道癌、HCC（HIMALAYA）</td></tr>
+  <tr><td>CTLA-4抗体</td><td>伊匹木单抗（Y药）</td><td>CTLA-4</td><td>黑色素瘤（+纳武利尤单抗）、RCC、HCC（HIMALAYA）</td></tr>
+</table>
+
+<h4>免疫相关不良反应（irAE）</h4>
+<div class="danger-box">
+<div class="box-title">⚡ irAE是ICI治疗最重要的安全挑战</div>
+irAE可累及任何器官，机制为免疫激活后攻击自身组织（非直接毒性），与化疗毒性处理原则完全不同。
+</div>
+<table>
+  <tr><th>irAE类型</th><th>发生率</th><th>发生时间</th><th>分级处理</th></tr>
+  <tr><td>皮肤（皮疹、瘙痒、苔藓样变）</td><td>30-40%</td><td>早（2-4周）</td><td>1级：局部激素；2级：口服泼尼松0.5mg/kg；3-4级：1-2mg/kg+暂停/永停ICI</td></tr>
+  <tr><td>结肠炎（腹泻、腹痛、血便）</td><td>10-20%（CTLA-4高）</td><td>4-10周</td><td>1-2级：止泻+口服激素（2级≥0.5mg/kg）；3-4级：住院+1-2mg/kg iv激素，激素抵抗加英夫利西单抗</td></tr>
+  <tr><td>肝炎（转氨酶升高）</td><td>5-15%</td><td>8-12周</td><td>2级(ALT>3×ULN)：暂停+监测；3级：0.5-1mg/kg激素；4级：1-2mg/kg，激素抵抗加吗替麦考酚酯</td></tr>
+  <tr><td>肺炎（咳嗽、呼吸困难）</td><td>3-5%</td><td>8-12周（变化大）</td><td>1级：暂停+监测；2级：1mg/kg泼尼松；3-4级：永停+2mg/kg iv甲泼尼龙，激素抵抗加英夫利西单抗/吗替麦考酚酯</td></tr>
+  <tr><td>内分泌（甲减、垂体炎、肾上腺危象）</td><td>甲减10-20%；垂体炎1-3%（CTLA-4）</td><td>12-24周</td><td>甲减：左甲状腺素替代；垂体炎：皮质醇替代（激素冲击可选）；肾上腺危象：紧急氢化可的松</td></tr>
+  <tr><td>心肌炎（罕见但危重）</td><td>&lt;1%，致死率可达50%</td><td>早（2-4周）</td><td>立即停ICI，高剂量激素（1-2mg/kg），转ICU，考虑心脏专科</td></tr>
+  <tr><td>神经毒性（脑炎、GBS、MG样综合征）</td><td>&lt;1%</td><td>变化大</td><td>立即停ICI，激素（1-2mg/kg）+ 相应神经科支持治疗</td></tr>
+  <tr><td>肾毒性（肌酐升高）</td><td>2-5%</td><td>12-24周</td><td>排除其他原因，肾活检确诊；激素治疗</td></tr>
+</table>
+<div class="info-box">
+<div class="box-title">📋 irAE使用激素的通用原则</div>
+<ul>
+  <li>感染除外后启动激素（结核、机会性感染）</li>
+  <li>泼尼松 0.5-2mg/kg/d（视严重程度）</li>
+  <li>激素减量：症状控制后缓慢减量，总程≥4-6周（过快减量会复发）</li>
+  <li>激素抵抗/依赖型irAE：加用英夫利西单抗（结肠炎/肝炎）、吗替麦考酚酯（肝炎/肺炎/肾炎）等免疫抑制剂</li>
+  <li>英夫利西单抗用于肝炎时须谨慎（有肝毒性）</li>
+</ul>
+</div>
+
+<h3>17.2 双特异性抗体</h3>
+<ul>
+  <li><strong>Blinatumomab（贝林妥欧单抗）</strong>：CD3×CD19，连接T细胞与B细胞，用于复发难治B-ALL，R/R DLBCL</li>
+  <li><strong>Teclistamab</strong>：CD3×BCMA，用于多发性骨髓瘤多线难治</li>
+  <li><strong>Talquetamab</strong>：CD3×GPRC5D，用于多发性骨髓瘤多线难治</li>
+</ul>
+
+<h3>17.3 CAR-T细胞治疗</h3>
+<p>嵌合抗原受体T细胞（CAR-T）：体外改造患者自体T细胞，表达特异性肿瘤抗原受体，回输后高效杀伤肿瘤。</p>
+<h4>已获批产品（中国）</h4>
+<table>
+  <tr><th>产品</th><th>靶点</th><th>适应证</th></tr>
+  <tr><td>Axi-cel（Yescarta，阿基仑赛）</td><td>CD19</td><td>R/R DLBCL（2线后）、FL（3线后）</td></tr>
+  <tr><td>Tisa-cel（Kymriah，替沙仑赛）</td><td>CD19</td><td>R/R B-ALL（儿童/青年）、R/R DLBCL（2线后）</td></tr>
+  <tr><td>Relmacabtagene autoleucel（瑞基仑赛）</td><td>CD19</td><td>R/R DLBCL（中国）</td></tr>
+  <tr><td>伊基仑赛（Equecabtagene autoleucel）</td><td>BCMA</td><td>R/R多发性骨髓瘤（中国）</td></tr>
+</table>
+<h4>CAR-T主要毒性</h4>
+<div class="danger-box">
+<div class="box-title">⚡ CAR-T两大危重并发症</div>
+<ol>
+  <li><strong>细胞因子释放综合征（CRS）</strong>：发热、低血压、低氧血症；机制：T细胞活化→大量IL-6、IFN-γ等释放
+    <ul>
+      <li>分级处理：1级→支持；2级→托珠单抗8mg/kg iv + 激素；3-4级→托珠单抗+高剂量激素，ICU</li>
+    </ul>
+  </li>
+  <li><strong>免疫效应细胞相关神经毒性综合征（ICANS）</strong>：脑病、癫痫、脑水肿
+    <ul>
+      <li>分级处理：1级→监测；2-3级→激素（地塞米松10mg q6h）；4级→激素+抗癫痫+神经ICU</li>
+      <li>托珠单抗对ICANS无效（IL-6不穿透血脑屏障），用激素</li>
+    </ul>
+  </li>
+</ol>
+</div>
+</section>
+
+<!-- ===== SECTION 18: 内分泌治疗 ===== -->
+<section id="s18">
+<h2>十八、内分泌治疗</h2>
+
+<h3>18.1 乳腺癌内分泌治疗</h3>
+<h4>作用机制</h4>
+<ul>
+  <li><strong>SERM（选择性雌激素受体调节剂）</strong>：他莫昔芬（TAM）→乳腺：竞争ER（拮抗）；子宫：ER激动剂（内膜增生风险）</li>
+  <li><strong>AI（芳香化酶抑制剂）</strong>：来曲唑/阿那曲唑（非甾体）、依西美坦（甾体）→阻断雄激素→雌激素转化，仅用于绝经后</li>
+  <li><strong>OFS（卵巢功能抑制）</strong>：戈舍瑞林/亮丙瑞林（GnRH激动剂）→化学绝经，绝经前高危患者联合AI</li>
+  <li><strong>SERD（选择性雌激素受体降解剂）</strong>：氟维司群（im注射）/ Elacestrant（口服）→受体降解</li>
+</ul>
+<h4>内分泌治疗不良反应管理</h4>
+<table>
+  <tr><th>不良反应</th><th>药物</th><th>处理</th></tr>
+  <tr><td>更年期症状（潮热、汗）</td><td>TAM、AI、OFS</td><td>文拉法辛/度洛西汀/加巴喷丁；避免激素替代（乳腺癌禁忌）</td></tr>
+  <tr><td>骨密度下降/骨折</td><td>AI（尤其严重）</td><td>钙+Vit D补充；双膦酸盐/地舒单抗（T-score&lt;-2.0或高骨折风险）；运动</td></tr>
+  <tr><td>子宫内膜增生/癌</td><td>TAM</td><td>年度妇科检查；绝经后异常出血须内膜活检；必要时换药</td></tr>
+  <tr><td>血栓风险</td><td>TAM</td><td>高凝患者慎用；制动时预防性抗凝</td></tr>
+  <tr><td>关节痛/肌肉痛</td><td>AI</td><td>运动、NSAIDs、维生素D；不耐受时更换AI药物</td></tr>
+  <tr><td>阴道干燥/萎缩</td><td>所有内分泌治疗</td><td>阴道保湿剂（非激素类）；局部雌激素（部分指南认为安全）</td></tr>
+</table>
+
+<h3>18.2 前列腺癌内分泌治疗</h3>
+<ul>
+  <li><strong>ADT（雄激素剥夺治疗）</strong>：
+    <ul>
+      <li>手术去势（双侧睾丸切除）：永久性，快速降低睾酮</li>
+      <li>GnRH激动剂（亮丙瑞林、戈舍瑞林）：初次注射睾酮激增（flare），需加用抗雄（比卡鲁胺）2-4周</li>
+      <li>GnRH拮抗剂（地加瑞克、瑞卢戈利）：无激素激增，心血管风险可能低于激动剂</li>
+    </ul>
+  </li>
+  <li><strong>新型内分泌药物</strong>：
+    <ul>
+      <li>阿比特龙（CYP17抑制剂）+ 泼尼松：阻断肾上腺雄激素合成；不良反应：盐皮质激素过多（低钾、高血压、水肿），需泼尼松对抗</li>
+      <li>恩扎卢胺（AR拮抗剂）：竞争性AR拮抗，核转位抑制；不良反应：疲劳、癫痫（高危因素时慎用）、神经认知</li>
+      <li>阿帕他胺（AR拮抗剂）：FDA批准mHSPC和nmCRPC</li>
+      <li>达洛鲁胺（AR拮抗剂）：nmCRPC和mHSPC</li>
+    </ul>
+  </li>
+</ul>
+</section>
+
+
+<!-- ===== SECTION 19: 支持治疗 ===== -->
+<section id="s19">
+<h2>十九、支持治疗（Supportive Care）</h2>
+
+<h3>19.1 化疗相关恶心呕吐（CINV）预防</h3>
+<h4>致吐风险分层</h4>
+<table>
+  <tr><th>风险等级</th><th>代表药物</th><th>急性呕吐发生率</th></tr>
+  <tr><td>高度致吐（HEC）</td><td>顺铂、达卡巴嗪、氮芥、环磷酰胺>1500mg/m²、卡铂AUC≥4</td><td>>90%</td></tr>
+  <tr><td>中度致吐（MEC）</td><td>奥沙利铂、伊立替康、环磷酰胺&lt;1500mg/m²、多柔比星、依托泊苷</td><td>30-90%</td></tr>
+  <tr><td>低度致吐</td><td>紫杉醇、多西他赛、培美曲塞、吉西他滨（单药）、甲氨蝶呤（低剂量）</td><td>10-30%</td></tr>
+  <tr><td>极低致吐</td><td>贝伐珠单抗、长春碱、博莱霉素</td><td>&lt;10%</td></tr>
+</table>
+<h4>止吐方案</h4>
+<div class="info-box">
+<div class="box-title">HEC（顺铂）止吐方案（ASCO指南）</div>
+<ul>
+  <li>d1：5-HT3受体拮抗剂（昂丹司琼8mg iv 或格拉司琼1mg iv）+ NK1受体拮抗剂（阿瑞匹坦125mg po 或福沙匹坦150mg iv）+ 地塞米松12mg + 奥氮平（10mg po，高推荐）</li>
+  <li>d2-3：阿瑞匹坦80mg po + 地塞米松8mg po + 奥氮平10mg</li>
+  <li>d4：地塞米松8mg po</li>
+  <li>NEPA（奈妥匹坦+帕洛诺司琼固定复方）可简化方案</li>
+</ul>
+</div>
+<div class="info-box">
+<div class="box-title">MEC止吐方案</div>
+<ul>
+  <li>d1：5-HT3RA + 地塞米松8mg（±NK1RA）</li>
+  <li>d2-3：5-HT3RA 或 地塞米松（延迟期）</li>
+</ul>
+</div>
+<p>爆发性呕吐处理：增加一类机制不同的止吐药（如氟哌啶醇0.5-1mg po/iv、劳拉西泮0.5-1mg po）</p>
+
+<h3>19.2 骨转移与骨骼相关事件（SRE）预防</h3>
+<ul>
+  <li><strong>骨骼相关事件（SRE）</strong>：病理性骨折、脊髓压迫、需手术或放疗干预的骨病变、高钙血症</li>
+  <li><strong>双膦酸盐</strong>：唑来膦酸4mg iv（30min，每3-4周）→ 预防SRE（乳腺癌、前列腺癌、NSCLC、多发性骨髓瘤等）
+    <ul>
+      <li>注意：肾功能损害需减量/延长间隔（CrCl 30-60：减量；&lt;30：慎用）</li>
+      <li>颌骨坏死（ONJ）：术前停药3-6个月；口腔卫生维护</li>
+    </ul>
+  </li>
+  <li><strong>地舒单抗（Denosumab）</strong>：RANKL抑制剂，120mg sc q4w →优于唑来膦酸（NSCLC骨转移SRE预防）
+    <ul>
+      <li>无肾毒性（不需根据肾功调整）</li>
+      <li>停药后可出现反弹性高钙血症</li>
+      <li>ONJ风险与双膦酸盐类似</li>
+    </ul>
+  </li>
+  <li><strong>骨放疗</strong>：有症状骨转移，单次8Gy与30Gy/10f疼痛缓解率相当</li>
+</ul>
+
+<h3>19.3 癌症疼痛管理</h3>
+<h4>WHO三阶梯镇痛原则</h4>
+<div class="info-box">
+<div class="box-title">📋 WHO镇痛五项原则</div>
+<ol>
+  <li><strong>口服给药</strong>：首选口服（方便、依从性好）</li>
+  <li><strong>按时给药</strong>：定时给药，不按需给药</li>
+  <li><strong>按阶梯给药</strong>：从弱到强逐步升级</li>
+  <li><strong>个体化</strong>：剂量因人而异，以有效控制疼痛为准</li>
+  <li><strong>注意细节</strong>：监测不良反应，记录疼痛日记</li>
+</ol>
+</div>
+<table>
+  <tr><th>阶梯</th><th>疼痛强度（NRS）</th><th>药物选择</th></tr>
+  <tr><td>第一阶梯</td><td>轻度（1-3分）</td><td>非阿片类：对乙酰氨基酚（1-2g q6-8h）、NSAIDs（布洛芬、双氯芬酸）±辅助镇痛药</td></tr>
+  <tr><td>第二阶梯</td><td>中度（4-6分）</td><td>弱阿片类：曲马多50-100mg q4-6h（最大400mg/d）、可待因30-60mg q4-6h ± 非阿片类</td></tr>
+  <tr><td>第三阶梯</td><td>重度（7-10分）</td><td>强阿片类：吗啡（即释：5-15mg q4h，起始；控释：30-60mg q12h）、羟考酮、芬太尼贴片（适于稳定疼痛） ± 非阿片类</td></tr>
+</table>
+<h4>阿片类药物使用要点</h4>
+<ul>
+  <li><strong>滴定（吗啡为例）</strong>：初始5mg q4h，每24小时总量不足则20-30%增量，直到满意镇痛；再转换为控释制剂（总量/2，q12h）</li>
+  <li><strong>爆发痛解救剂量</strong>：24小时总量的10-15%，口服即释，每2-4小时一次</li>
+  <li><strong>阿片类不良反应预防</strong>：
+    <ul>
+      <li>便秘（必然发生，不耐受）：联合番泻叶、甲基纳曲酮（外周阿片受体拮抗剂）</li>
+      <li>恶心/镇静：初期常见，通常1-2周适应</li>
+      <li>呼吸抑制（罕见，剂量过高）：纳洛酮0.4mg稀释后每2分钟0.1mg滴定至呼吸改善</li>
+    </ul>
+  </li>
+  <li><strong>辅助镇痛药</strong>：神经性疼痛加加巴喷丁/普瑞巴林/三环抗抑郁药；骨痛加NSAIDs+双膦酸盐；神经压迫加地塞米松</li>
+</ul>
+
+<h3>19.4 癌症相关性疲劳（CRF）</h3>
+<ul>
+  <li>最常见肿瘤症状（>75%患者），独立影响QoL</li>
+  <li>评估：VAS或NRS（0-10），≥4分为中重度</li>
+  <li>处理：排除可纠正因素（贫血→EPO/输血；甲减→替代；抑郁→治疗）；运动疗法（有氧运动最有效）；认知行为治疗；哌甲酯/莫达非尼（部分情况）</li>
+</ul>
+
+<h3>19.5 肿瘤营养支持</h3>
+<ul>
+  <li>营养筛查：NRS 2002（住院，≥3分有营养风险）/ PG-SGA（肿瘤患者专用）</li>
+  <li>目标：能量25-30 kcal/kg/d；蛋白质1.2-2.0 g/kg/d</li>
+  <li>首选肠内营养（EN）→ 肠外营养（PN）</li>
+  <li>恶液质（Cachexia）：体重减轻>5%或BMI&lt;20且体重减轻>2%，伴肌肉减少；处理：营养+运动+甲地孕酮/糖皮质激素（短期改善食欲）</li>
+  <li>甲地孕酮不良反应：血栓、肾上腺抑制、水钠潴留</li>
+</ul>
+
+<h3>19.6 肿瘤相关贫血</h3>
+<ul>
+  <li>常见原因：化疗骨髓抑制、肾功能损害（EPO减少）、慢性病贫血、失血</li>
+  <li><strong>输血阈值</strong>：通常Hb&lt;7-8g/dL，或有症状时输红细胞</li>
+  <li><strong>EPO/达贝泊汀</strong>：非治愈性肿瘤、化疗相关贫血，目标Hb 10-12g/dL（不超过12g/dL，血栓风险）；不用于非化疗相关贫血；不用于治愈性意图治疗期间（可能促肿瘤生长）</li>
+  <li><strong>铁剂补充</strong>：绝对铁缺乏（铁蛋白&lt;100ng/mL）或功能性铁缺乏（铁蛋白100-800+TSAT&lt;20%）：静脉铁（首选，口服吸收差）</li>
+</ul>
+</section>
+
+<!-- ===== SECTION 20: 肿瘤急症 ===== -->
+<section id="s20">
+<h2>二十、肿瘤急症</h2>
+
+<h3>20.1 上腔静脉综合征（SVCS）</h3>
+<div class="info-box">
+<div class="box-title">📋 病因、临床表现与处理</div>
+<ul>
+  <li><strong>病因</strong>：纵隔肿瘤压迫（SCLC、NSCLC、NHL、胸腺瘤）→ SVC阻塞；血栓形成（CVC相关）</li>
+  <li><strong>症状</strong>：面颈部水肿、上肢水肿、颈静脉充盈、头痛、视力模糊、呼吸困难（前倾位减轻）、脑水肿（嗜睡/意识改变）</li>
+  <li><strong>处理</strong>：
+    <ul>
+      <li>紧急：半坐卧位、吸氧；若气道受压严重→支架置入（血管内介入，快速缓解）</li>
+      <li>病因治疗：SCLC/NHL（高度放化疗敏感）→ 立即化疗；NSCLC → 放疗或化疗；SVC支架植入（最快缓解，不论病因）</li>
+      <li>地塞米松：有争议，可用于急性期减轻水肿（4mg q6h）</li>
+      <li>利尿：减轻水肿，不过度（低血压风险）</li>
+    </ul>
+  </li>
+  <li>不必在活检获得病理前延迟治疗（若威胁生命）</li>
+</ul>
+</div>
+
+<h3>20.2 脊髓压迫（MSCC）</h3>
+<div class="danger-box">
+<div class="box-title">⚡ 肿瘤急症！须在24小时内启动治疗</div>
+<ul>
+  <li><strong>临床表现</strong>：背痛（首发症状，>95%）→ 下肢运动障碍/无力→ 感觉异常→ 括约肌功能障碍（晚期，预后差）</li>
+  <li><strong>诊断</strong>：全脊柱MRI（首选，可发现多节段病变）</li>
+  <li><strong>紧急处理</strong>（确诊后立即）：
+    <ul>
+      <li>地塞米松：10mg iv负荷，然后4mg q6h（减轻水肿）</li>
+      <li>手术减压：脊柱不稳定、骨性压迫、单处压迫、放疗不敏感肿瘤、需明确病理（优先于放疗，Patchell研究）</li>
+      <li>放疗：30Gy/10f或20Gy/5f；放疗敏感肿瘤（淋巴瘤、骨髓瘤）可单独放疗</li>
+      <li>化疗：高度化疗敏感肿瘤（SCLC、淋巴瘤）可考虑</li>
+    </ul>
+  </li>
+  <li><strong>预后</strong>：治疗前能行走者预后好；一旦截瘫超过24小时，恢复概率极低</li>
+</ul>
+</div>
+
+<h3>20.3 高钙血症（Hypercalcemia of Malignancy）</h3>
+<ul>
+  <li><strong>病因</strong>：PTHrP分泌（实体瘤，~80%）/ 溶骨性骨转移（骨髓瘤、乳腺癌）/ 活性维生素D增加（淋巴瘤）/ 异位PTH（极罕见）</li>
+  <li><strong>分级与症状</strong>（校正钙）：轻度（2.6-3.0）：无症状；中度（3.0-3.5）：恶心、乏力、多尿；重度（>3.5）：意识障碍、心律失常、急性肾损伤</li>
+  <li><strong>处理</strong>：
+    <ul>
+      <li>生理盐水水化（2-4L/d）：首要措施，促进钙从肾脏排出</li>
+      <li>双膦酸盐：唑来膦酸4mg iv（30分钟，24-48h起效，持续2-4周）→ 一线治疗；帕米膦酸60-90mg iv</li>
+      <li>地舒单抗：120mg sc，唑来膦酸无效或双膦酸盐禁忌（肾功不全）时</li>
+      <li>降钙素：4-8IU/kg q12h im/sc（起效最快，24-48h内；但24-48h后耐受，不宜单独长期使用）</li>
+      <li>皮质激素：有效于淋巴瘤/维生素D介导的高钙血症</li>
+      <li>血液透析：严重肾功能不全或危及生命时</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>20.4 肿瘤溶解综合征（TLS）</h3>
+<div class="warn-box">
+<div class="box-title">⚠️ 高危肿瘤：Burkitt淋巴瘤、ALL、AML、高负荷DLBCL</div>
+</div>
+<h4>Cairo-Bishop诊断标准（实验室TLS）</h4>
+<ul>
+  <li>尿酸≥476μmol/L（8mg/dL）或较基线升高≥25%</li>
+  <li>钾≥6.0mmol/L或较基线升高≥25%</li>
+  <li>磷≥1.45mmol/L（儿童≥2.1）或较基线升高≥25%</li>
+  <li>钙≤1.75mmol/L（校正钙）或较基线降低≥25%</li>
+  <li>满足≥2项：实验室TLS；合并肌酐升高/心律失常/癫痫/死亡：临床TLS</li>
+</ul>
+<h4>预防与治疗</h4>
+<ul>
+  <li>充分水化：3L/m²/d（维持尿量>100mL/h），化疗前24-48h开始</li>
+  <li>别嘌醇：300mg/d（高危，化疗前24h开始）→降低尿酸生成</li>
+  <li>拉布立酶（Rasburicase）：重组尿酸氧化酶，快速降尿酸（0.2mg/kg iv qd × 5-7d）→高危/极高危首选；G6PD缺乏症禁忌（溶血）</li>
+  <li>高钾血症：心电图监测，葡萄糖酸钙、胰岛素+葡萄糖、聚苯乙烯磺酸钠，透析</li>
+  <li>高磷血症：磷酸盐结合剂（碳酸钙）</li>
+  <li>低钙血症（有症状）：葡萄糖酸钙补充（无症状时补钙可加重磷酸钙沉积）</li>
+  <li>严重TLS：血液透析</li>
+</ul>
+
+<h3>20.5 心包积液与心脏压塞</h3>
+<ul>
+  <li>常见原因：乳腺癌、肺癌、淋巴瘤、黑色素瘤、白血病的心包转移；放疗相关</li>
+  <li>临床表现（Beck三联征）：低血压 + 颈静脉充盈 + 心音遥远；奇脉（吸气时收缩压下降>10mmHg）</li>
+  <li>诊断：心脏超声（首选，快速确诊）；ECG（低电压、电交替）</li>
+  <li>处理：心包穿刺引流（紧急，可挽救生命）→ 心包积液细胞学/病理检查；化疗/放疗（病因）；心包腔注入顺铂（部分研究显示可减少复发）；心包窗手术（复发性）</li>
+</ul>
+
+<h3>20.6 粒细胞减少伴发热（FN）处理流程</h3>
+<div class="info-box">
+<div class="box-title">📋 MASCC评分（高危标准）</div>
+评分&lt;21分=高危。评分项目：症状负荷（无/轻=5，中=3）+低血压无（5）+COPD无（4）+实体瘤/血液肿瘤无既往真菌感染（4）+门诊发病（3）+脱水无（3）+年龄&lt;60岁（2）
+</div>
+<ul>
+  <li>高危：住院+静脉广谱抗感染（哌拉西林/他唑巴坦4.5g q8h，或头孢吡肟2g q8h，或亚胺培南/西司他丁，覆盖铜绿假单胞菌）</li>
+  <li>持续发热48-72h：加抗革兰阳性菌覆盖（万古霉素）（血流动力学不稳定/皮肤软组织感染/肺炎/可疑MRSA）</li>
+  <li>持续发热4-7天：加抗真菌（伏立康唑/卡泊芬净），尤其血液肿瘤患者</li>
+  <li>G-CSF使用：缩短中性粒细胞减少时间，不改变病死率（已发生FN时，高危酌情加用）</li>
+</ul>
+</section>
+
+<!-- ===== SECTION 21: 临床试验 ===== -->
+<section id="s21">
+<h2>二十一、临床试验设计与解读</h2>
+
+<h3>21.1 临床试验分期</h3>
+<table>
+  <tr><th>分期</th><th>目的</th><th>样本量</th><th>特点</th></tr>
+  <tr><td>I期</td><td>安全性、药代、剂量探索（MTD、RP2D）</td><td>20-80人</td><td>DLT、3+3设计或BOIN设计，健康志愿者或难治性肿瘤患者</td></tr>
+  <tr><td>II期</td><td>有效性信号探索、剂量确认</td><td>50-300人</td><td>单臂（ORR为主要终点）或随机双臂；概念验证</td></tr>
+  <tr><td>III期</td><td>有效性确认，与标准治疗对比</td><td>数百-数千人</td><td>随机对照（RCT），OS/PFS为主要终点，注册研究</td></tr>
+  <tr><td>IV期</td><td>上市后监测，安全性、扩大人群</td><td>大样本</td><td>药物警戒、真实世界</td></tr>
+</table>
+
+<h3>21.2 关键统计概念</h3>
+<ul>
+  <li><strong>OS（总生存期）</strong>：随机化至死亡；金标准终点，不受混杂</li>
+  <li><strong>PFS（无进展生存期）</strong>：随机化至进展或死亡；比OS成熟快，存在偏倚（评估频率、RECIST执行差异）</li>
+  <li><strong>EFS（无事件生存期）</strong>：疾病进展、死亡、开始新治疗均为事件</li>
+  <li><strong>DFS（无病生存期）</strong>：常用于辅助治疗，完全切除后至复发或死亡</li>
+  <li><strong>ORR（客观缓解率）</strong>：CR+PR，常用于II期，不能替代生存终点</li>
+  <li><strong>风险比（HR）</strong>：试验组vs对照组的事件风险比，HR&lt;1表示获益</li>
+  <li><strong>置信区间（CI）</strong>：95%CI不跨越1提示统计学显著差异（生存分析）</li>
+  <li><strong>α错误（I型）</strong>：假阳性，通常&lt;0.05；β错误（II型）：假阴性，通常&lt;0.20</li>
+  <li><strong>检验效能（Power）</strong>：1-β，通常≥80%</li>
+  <li><strong>随机化</strong>：消除选择偏倚；分层随机化（按关键预后因素）</li>
+  <li><strong>盲法</strong>：单盲（患者）、双盲（患者+医生）、三盲（+统计）；减少信息偏倚</li>
+  <li><strong>ITT分析（意向治疗分析）</strong>：按随机分组分析，不管实际治疗；保证随机化完整性</li>
+</ul>
+
+<h3>21.3 生物标志物研究设计</h3>
+<ul>
+  <li><strong>全入组型（All-comer）</strong>：标志物回顾性探索，风险：样本量要求大</li>
+  <li><strong>富集型（Enrichment）</strong>：仅纳入生物标志物阳性患者（如EGFR突变NSCLC）；优点：样本量小，快速</li>
+  <li><strong>生物标志物分层型</strong>：纳入所有患者，按标志物分层分析</li>
+  <li><strong>伞型试验（Umbrella）</strong>：一种肿瘤，按分子亚型分至不同治疗臂</li>
+  <li><strong>篮型试验（Basket）</strong>：一种分子靶点，不同肿瘤类型纳入（泛癌种）</li>
+  <li><strong>MASTER平台型试验</strong>：持续纳入多个分子靶向组，可加减治疗臂</li>
+</ul>
+</section>
+
+<!-- ===== SECTION 22: 医患沟通 ===== -->
+<section id="s22">
+<h2>二十二、医患沟通与执业规范</h2>
+
+<h3>22.1 告知坏消息（SPIKES模型）</h3>
+<div class="info-box">
+<div class="box-title">S-P-I-K-E-S 六步法</div>
+<ol>
+  <li><strong>S（Setting）设置</strong>：私密环境，安排家属在场，关闭手机，坐下面对患者</li>
+  <li><strong>P（Perception）评估认知</strong>：了解患者已知道多少（"关于您的检查，您目前了解多少？"）</li>
+  <li><strong>I（Invitation）邀请</strong>：询问患者希望知道多少信息（"您希望我详细告知检查结果吗？"）</li>
+  <li><strong>K（Knowledge）传递信息</strong>：清晰、简洁、避免术语；分段告知；停顿确认理解</li>
+  <li><strong>E（Empathy）同理心回应</strong>：识别情绪（"这对您来说一定很难接受..."），给予情感支持</li>
+  <li><strong>S（Strategy）策略与总结</strong>：提供具体治疗计划，明确随访安排，提供希望但不虚假保证</li>
+</ol>
+</div>
+
+<h3>22.2 多学科诊疗（MDT）模式</h3>
+<ul>
+  <li>MDT团队：肿瘤内科、外科（相关专科）、放疗科、影像科、病理科（核心）+ 营养科、心理科、护理（辅助）</li>
+  <li>MDT适应证：疑难复杂病例、需多学科协作（如肝转移手术评估）、新方案启动前</li>
+  <li>MDT决策记录、追踪落实</li>
+</ul>
+
+<h3>22.3 肿瘤相关法律法规要点</h3>
+<ul>
+  <li>知情同意：化疗/临床试验/手术前必须签署知情同意书，向患者/委托人充分告知风险获益</li>
+  <li>处方权：主治医师以上可开具麻醉性镇痛药物（阿片类）；需使用专用处方，严格管理</li>
+  <li>不良反应报告：化疗严重不良反应应按ADR上报制度向药监部门报告</li>
+  <li>临床试验：须经伦理委员会（IRB/EC）审批，受试者自愿签署知情同意（ICF），严格按GCP规范进行</li>
+</ul>
+</section>
+
+<!-- ===== REFERENCES ===== -->
+<section id="refs">
+<h2>参考文献与延伸阅读</h2>
+<p>以下参考文献来源于权威指南、临床试验和教科书，均附可点击的直达链接。</p>
+
+<h3>🔗 权威指南（实时更新）</h3>
+<ol class="ref-list">
+  <li>NCCN Clinical Practice Guidelines in Oncology（美国国家综合癌症网络指南）<br>
+    <a href="https://www.nccn.org/professionals/physician_gls/default.aspx" target="_blank">https://www.nccn.org/professionals/physician_gls/default.aspx</a></li>
+  <li>CSCO（中国临床肿瘤学会）诊疗指南<br>
+    <a href="https://www.csco.ac.cn/guide.html" target="_blank">https://www.csco.ac.cn/guide.html</a></li>
+  <li>ESMO（欧洲肿瘤学会）临床实践指南<br>
+    <a href="https://www.esmo.org/guidelines" target="_blank">https://www.esmo.org/guidelines</a></li>
+  <li>ASCO（美国临床肿瘤学会）指南<br>
+    <a href="https://www.asco.org/practice-patients/guidelines" target="_blank">https://www.asco.org/practice-patients/guidelines</a></li>
+  <li>中国国家卫生健康委员会肿瘤诊疗规范<br>
+    <a href="http://www.nhc.gov.cn/yzygj/s7659/201808/e4a7a69c3e3c4de58e45a3024e9ccf32.shtml" target="_blank">http://www.nhc.gov.cn/yzygj/s7659/201808/e4a7a69c3e3c4de58e45a3024e9ccf32.shtml</a></li>
+  <li>IARC/WHO World Cancer Report 2020<br>
+    <a href="https://www.iarc.who.int/cards_page/world-cancer-report/" target="_blank">https://www.iarc.who.int/cards_page/world-cancer-report/</a></li>
+</ol>
+
+<h3>🧪 重要临床试验（PubMed链接）</h3>
+<ol class="ref-list">
+  <li>FLAURA研究（奥希替尼一线EGFR NSCLC）：Ramalingam SS et al. <em>N Engl J Med</em> 2020;382:41-50.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/31751012/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/31751012/</a></li>
+  <li>PACIFIC研究（度伐利尤单抗III期NSCLC）：Antonia SJ et al. <em>N Engl J Med</em> 2017;377:1919-29.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/28885881/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/28885881/</a></li>
+  <li>KEYNOTE-024（帕博利珠单抗PD-L1≥50%NSCLC）：Reck M et al. <em>N Engl J Med</em> 2016;375:1823-33.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/27718847/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/27718847/</a></li>
+  <li>CLEOPATRA（帕妥珠单抗+曲妥珠单抗+多西他赛HER2+乳腺癌）：Swain SM et al. <em>N Engl J Med</em> 2015;372:724-34.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/25693012/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/25693012/</a></li>
+  <li>DESTINY-Breast03（T-DXd vs T-DM1，HER2+乳腺癌）：Cortés J et al. <em>N Engl J Med</em> 2022;386:1143-54.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/35320644/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/35320644/</a></li>
+  <li>KEYNOTE-177（帕博利珠单抗一线MSI-H结直肠癌）：André T et al. <em>N Engl J Med</em> 2020;383:2207-18.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/32511981/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/32511981/</a></li>
+  <li>BEACON-CRC（BRAF V600E结直肠癌）：Kopetz S et al. <em>N Engl J Med</em> 2019;381:1632-43.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/31566309/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/31566309/</a></li>
+  <li>IMbrave150（阿替利珠单抗+贝伐珠单抗一线HCC）：Finn RS et al. <em>N Engl J Med</em> 2020;382:1894-905.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/32402160/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/32402160/</a></li>
+  <li>CheckMate 649（纳武利尤单抗+化疗一线胃癌）：Janjigian YY et al. <em>Nature</em> 2021;590:521-27.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/33442041/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/33442041/</a></li>
+  <li>SOLO-1（奥拉帕利维持一线卵巢癌）：Moore K et al. <em>N Engl J Med</em> 2018;379:2495-505.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/30345884/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/30345884/</a></li>
+  <li>FLOT4（FLOT围术期胃癌）：Al-Batran SE et al. <em>Lancet</em> 2019;393:1948-57.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/30982686/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/30982686/</a></li>
+  <li>CheckMate 067（纳武利尤单抗+伊匹木单抗黑色素瘤）：Larkin J et al. <em>N Engl J Med</em> 2015;373:23-34.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/26027431/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/26027431/</a></li>
+  <li>CLEAR（帕博利珠单抗+仑伐替尼一线肾癌）：Motzer R et al. <em>N Engl J Med</em> 2021;384:1289-300.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/33616958/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/33616958/</a></li>
+  <li>VISION（177Lu-PSMA-617前列腺癌）：Sartor O et al. <em>N Engl J Med</em> 2021;385:1091-103.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/34161051/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/34161051/</a></li>
+  <li>VIALE-A（Venetoclax+阿扎胞苷AML）：DiNardo CD et al. <em>N Engl J Med</em> 2020;383:617-29.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/32786187/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/32786187/</a></li>
+  <li>ECHELON-1（BV-AVD vs ABVD晚期HL）：Connors JM et al. <em>N Engl J Med</em> 2018;378:331-44.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/29224502/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/29224502/</a></li>
+  <li>POLARIX（Pola-R-CHP vs R-CHOP DLBCL）：Tilly H et al. <em>N Engl J Med</em> 2022;386:351-63.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/35021821/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/35021821/</a></li>
+  <li>PRODIGE4/ACCORD11（FOLFIRINOX转移性胰腺癌）：Conroy T et al. <em>N Engl J Med</em> 2011;364:1817-25.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/21561347/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/21561347/</a></li>
+  <li>POLO（奥拉帕利维持BRCA+胰腺癌）：Golan T et al. <em>N Engl J Med</em> 2019;381:317-27.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/31157963/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/31157963/</a></li>
+  <li>OlympiAD（奥拉帕利BRCA+晚期乳腺癌）：Robson M et al. <em>N Engl J Med</em> 2017;377:523-33.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/28578601/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/28578601/</a></li>
+  <li>KEYNOTE-522（帕博利珠单抗早期TNBC）：Schmid P et al. <em>N Engl J Med</em> 2020;382:810-21.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/31808800/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/31808800/</a></li>
+  <li>MONALEESA-7（瑞博西利+内分泌绝经前乳腺癌）：Tripathy D et al. <em>Lancet Oncol</em> 2018;19:904-15.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/29804902/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/29804902/</a></li>
+  <li>IMpower133（阿替利珠单抗+EC方案SCLC）：Horn L et al. <em>N Engl J Med</em> 2018;379:2220-29.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/30280641/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/30280641/</a></li>
+  <li>ALEX（阿来替尼一线ALK+ NSCLC）：Peters S et al. <em>N Engl J Med</em> 2017;377:829-38.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/28586279/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/28586279/</a></li>
+  <li>HER2CLIMB（图卡替尼+曲妥珠单抗+卡培他滨HER2+乳腺癌脑转移）：Murthy RK et al. <em>N Engl J Med</em> 2020;382:597-609.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/31825569/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/31825569/</a></li>
+  <li>Hanahan D, Weinberg RA. Hallmarks of Cancer: The Next Generation. <em>Cell</em> 2011;144:646-74.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/21376230/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/21376230/</a></li>
+  <li>ASCENT研究（戈沙妥珠单抗TNBC）：Bardia A et al. <em>N Engl J Med</em> 2021;384:1529-41.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/33882206/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/33882206/</a></li>
+  <li>NETTER-1（177Lu-DOTATATE中/后肠NET）：Strosberg J et al. <em>N Engl J Med</em> 2017;376:125-35.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/28076709/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/28076709/</a></li>
+  <li>PROfound（奥拉帕利HRR突变前列腺癌）：de Bono J et al. <em>N Engl J Med</em> 2020;382:2091-102.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/32343890/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/32343890/</a></li>
+  <li>CREATE-X研究（卡培他滨辅助non-pCR乳腺癌）：Masuda N et al. <em>N Engl J Med</em> 2017;376:2147-59.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/28564564/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/28564564/</a></li>
+  <li>KATHERINE研究（T-DM1辅助HER2+ non-pCR乳腺癌）：von Minckwitz G et al. <em>N Engl J Med</em> 2019;380:617-28.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/30516102/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/30516102/</a></li>
+  <li>HIMAYALA研究（度伐利尤单抗±Tremelimumab HCC）：Kelley RK et al. <em>Lancet Oncol</em> 2022;23:357-70.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/35090721/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/35090721/</a></li>
+  <li>KEYNOTE-826（帕博利珠单抗宫颈癌）：Colombo N et al. <em>N Engl J Med</em> 2021;385:1856-67.<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/34534429/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/34534429/</a></li>
+</ol>
+
+<h3>📚 经典教科书及综合参考资源</h3>
+<ol class="ref-list">
+  <li>DeVita VT, Lawrence TS, Rosenberg SA. DeVita, Hellman, and Rosenberg's Cancer: Principles & Practice of Oncology, 11th Ed. Wolters Kluwer, 2019.<br>
+    <a href="https://www.wolterskluwer.com/en/solutions/ovid/cancer-principles-and-practice-of-oncology-18" target="_blank">https://www.wolterskluwer.com/en/solutions/ovid</a></li>
+  <li>IARC Global Cancer Observatory (GLOBOCAN 2022)<br>
+    <a href="https://gco.iarc.fr/" target="_blank">https://gco.iarc.fr/</a></li>
+  <li>中国国家癌症中心/中国癌症数据报告<br>
+    <a href="https://www.cancer-data.cn/" target="_blank">https://www.cancer-data.cn/</a></li>
+  <li>UpToDate（临床决策支持，循证医学）<br>
+    <a href="https://www.uptodate.com/contents/table-of-contents/oncology" target="_blank">https://www.uptodate.com/contents/table-of-contents/oncology</a></li>
+  <li>PubMed NCBI（医学文献数据库）<br>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/</a></li>
+  <li>ClinicalTrials.gov（临床试验注册数据库）<br>
+    <a href="https://clinicaltrials.gov/" target="_blank">https://clinicaltrials.gov/</a></li>
+  <li>中国临床试验注册中心（ChiCTR）<br>
+    <a href="http://www.chictr.org.cn/" target="_blank">http://www.chictr.org.cn/</a></li>
+  <li>AJCC Cancer Staging Manual, 8th Edition (2017)<br>
+    <a href="https://www.facs.org/quality-programs/cancer-programs/american-joint-committee-on-cancer/cancer-staging-systems/" target="_blank">https://www.facs.org/quality-programs/cancer-programs/american-joint-committee-on-cancer/</a></li>
+</ol>
+
+<div class="warn-box" style="margin-top:24px">
+<div class="box-title">⚠️ 免责声明</div>
+本文档内容仅供医学学习与参考，不构成具体临床建议。临床诊疗决策应遵循最新版权威指南、循证医学证据，并结合患者个体情况由有资质的医师做出。医学知识快速发展，建议以最新发布的指南和文献为准。
+</div>
+</section>
+
+</div><!-- end container -->
+
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="返回顶部">↑</button>
+
+<script>
+// 点击页面其他区域关闭侧边栏
+document.addEventListener('click', function(e) {
+  var sidebar = document.getElementById('sidebar');
+  var btn = document.getElementById('toc-btn');
+  if (!sidebar.contains(e.target) && e.target !== btn) {
+    sidebar.classList.remove('open');
+  }
+});
+
+// 目录链接点击后关闭侧边栏
+document.querySelectorAll('#sidebar a').forEach(function(link) {
+  link.addEventListener('click', function() {
+    document.getElementById('sidebar').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
