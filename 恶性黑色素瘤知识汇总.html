@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>恶性黑色素瘤 — 全面知识汇总</title>
+  <style>
+    :root {
+      --primary: #1a3a5c;
+      --accent:  #2e86c1;
+      --light:   #eaf4fb;
+      --border:  #c5d9ea;
+      --text:    #1a1a2e;
+      --muted:   #5d6d7e;
+      --success: #1a7a4a;
+      --warn:    #7a4a1a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f8fc;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    /* ---- Header ---- */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #0d2137 100%);
+      color: #fff;
+      padding: 40px 24px 32px;
+      text-align: center;
+    }
+    header h1 { font-size: 2.2rem; letter-spacing: 2px; }
+    header p  { margin-top: 8px; opacity: .8; font-size: .95rem; }
+    /* ---- TOC ---- */
+    #toc {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 20px 28px;
+    }
+    #toc h2 { color: var(--primary); font-size: 1.1rem; margin-bottom: 10px; }
+    #toc ol { padding-left: 20px; }
+    #toc li { margin: 4px 0; }
+    #toc a  { color: var(--accent); text-decoration: none; }
+    #toc a:hover { text-decoration: underline; }
+    /* ---- Sections ---- */
+    .container { max-width: 900px; margin: 0 auto 60px; padding: 0 16px; }
+    section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .sec-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-header .num {
+      background: rgba(255,255,255,.25);
+      border-radius: 50%;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .85rem; flex-shrink: 0;
+    }
+    .sec-header h2 { font-size: 1.1rem; letter-spacing: 1px; }
+    .sec-body { padding: 20px 24px; }
+    h3 { color: var(--primary); font-size: 1rem; margin: 18px 0 8px; border-left: 4px solid var(--accent); padding-left: 10px; }
+    h4 { color: var(--muted); font-size: .92rem; margin: 14px 0 6px; }
+    p  { margin-bottom: 10px; }
+    ul, ol { padding-left: 20px; margin-bottom: 10px; }
+    li { margin: 4px 0; }
+    /* ---- Tables ---- */
+    .tbl-wrap { overflow-x: auto; margin: 10px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th { background: var(--primary); color: #fff; padding: 8px 12px; text-align: left; }
+    td { padding: 7px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:nth-child(even) td { background: var(--light); }
+    /* ---- Callouts ---- */
+    .callout {
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: .9rem;
+    }
+    .callout-info  { background: #e8f4fd; border-left: 4px solid var(--accent); }
+    .callout-warn  { background: #fef9e7; border-left: 4px solid #d4ac0d; }
+    .callout-key   { background: #eafaf1; border-left: 4px solid var(--success); }
+    /* ---- References ---- */
+    #references .sec-body ol { padding-left: 24px; }
+    #references .sec-body li { margin: 8px 0; font-size: .88rem; color: var(--muted); }
+    #references a { color: var(--accent); word-break: break-all; }
+    /* ---- Tags ---- */
+    .tag {
+      display: inline-block;
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: .78rem;
+      margin: 2px;
+      color: var(--primary);
+    }
+    /* ---- Back-to-top ---- */
+    #btt {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 44px; height: 44px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,.25);
+      display: none;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>恶性黑色素瘤</h1>
+  <p>Malignant Melanoma — 全面知识汇总（理论 &amp; 临床）· 2024/2025 最新版</p>
+  <p style="margin-top:6px;font-size:.82rem;opacity:.6">整理依据：CSCO 2024/2025、NCCN 2026、ESMO 2024、WHO 分类</p>
+</header>
+
+<!-- 目录 -->
+<div id="toc">
+  <h2>📋 目录</h2>
+  <ol>
+    <li><a href="#s1">概述与流行病学</a></li>
+    <li><a href="#s2">病因与危险因素</a></li>
+    <li><a href="#s3">发病机制与分子生物学</a></li>
+    <li><a href="#s4">组织学分型</a></li>
+    <li><a href="#s5">病理特征与免疫组化</a></li>
+    <li><a href="#s6">AJCC 第8版分期系统（TNM）</a></li>
+    <li><a href="#s7">临床表现与早期识别（ABCDE法则）</a></li>
+    <li><a href="#s8">诊断流程与辅助检查</a></li>
+    <li><a href="#s9">鉴别诊断</a></li>
+    <li><a href="#s10">手术治疗</a></li>
+    <li><a href="#s11">辅助治疗与新辅助治疗</a></li>
+    <li><a href="#s12">靶向治疗（BRAF/MEK 抑制剂等）</a></li>
+    <li><a href="#s13">免疫治疗（免疫检查点抑制剂）</a></li>
+    <li><a href="#s14">化学治疗</a></li>
+    <li><a href="#s15">放射治疗</a></li>
+    <li><a href="#s16">特殊部位/亚型黑色素瘤</a></li>
+    <li><a href="#s17">脑转移处理</a></li>
+    <li><a href="#s18">预后因素与生存率</a></li>
+    <li><a href="#s19">随访与复发监测</a></li>
+    <li><a href="#s20">中国黑色素瘤的特殊性</a></li>
+    <li><a href="#references">参考文献</a></li>
+  </ol>
+</div>
+
+<div class="container">
+
+<!-- ===================== SECTION 1 ===================== -->
+<section id="s1">
+  <div class="sec-header"><span class="num">1</span><h2>概述与流行病学</h2></div>
+  <div class="sec-body">
+    <h3>定义</h3>
+    <p>恶性黑色素瘤（Malignant Melanoma）是起源于黑色素细胞（Melanocyte）的高度恶性肿瘤，可发生于皮肤、黏膜、眼葡萄膜、软脑膜等含有黑色素细胞的部位。皮肤黑色素瘤约占所有皮肤恶性肿瘤的 4%，但其致死人数占皮肤癌死亡的 80% 以上。</p>
+
+    <h3>全球流行病学</h3>
+    <ul>
+      <li>全球发病率约 <strong>22/10 万</strong>（白种人），澳大利亚/新西兰为全球最高（>50/10 万）。</li>
+      <li>欧美每年新发病例约 32 万，死亡约 5.7 万（2020 年 GLOBOCAN 数据）。</li>
+      <li>在北欧、北美，由于防晒教育推广，发病率趋于稳定甚至下降，但由于免疫治疗革命，死亡率自 2010 年代起显著下降。</li>
+    </ul>
+
+    <h3>中国流行病学</h3>
+    <ul>
+      <li>中国年发病率约 <strong>0.6～1/10 万</strong>，远低于西方白种人（约 80 倍差距）。</li>
+      <li>年新发病例约 2 万，死亡约 3 000 例（2022 年估算）。</li>
+      <li>2000—2018 年间发病率以 AAPC ≈ +1.5%/年的速度缓慢上升，可能与诊断意识提升和皮肤镜普及相关。</li>
+      <li><strong>亚型构成与西方本质不同：</strong>肢端黑色素瘤约占 <strong>50%</strong>（西方仅 2—5%），黏膜黑色素瘤约占 <strong>20%</strong>（西方 &lt;5%），这两种亚型与紫外线暴露无关，预后较差。</li>
+      <li>中国 BRAF 突变率约 25—35%，低于西方（40—50%）；KIT 突变率相对较高。</li>
+    </ul>
+
+    <div class="callout callout-key">
+      <strong>🔑 核心要点：</strong>中国黑色素瘤虽发病率低，但因肢端和黏膜亚型比例高、确诊时分期偏晚，死亡/发病比（Mortality-to-Incidence Ratio）高于欧美，改善结局的关键在于早期发现。
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 2 ===================== -->
+<section id="s2">
+  <div class="sec-header"><span class="num">2</span><h2>病因与危险因素</h2></div>
+  <div class="sec-body">
+
+    <h3>环境因素</h3>
+    <ul>
+      <li><strong>紫外线（UV）辐射：</strong>最重要的可干预危险因素。UVB（280—315 nm）和 UVA（315—400 nm）均可导致 DNA 光损伤（CC→TT 转换，C6-4PP 光产物）。<br>
+        — <em>强烈间歇性日晒（灼伤史）</em>与浅表扩散型/结节型相关；<br>
+        — <em>慢性累积日晒</em>与恶性雀斑样黑色素瘤相关；<br>
+        — 肢端型和黏膜型与紫外线无关。</li>
+      <li><strong>人工晒黑设备（日晒床）：</strong>首次使用年龄 &lt;35 岁者风险增加 ≥59%（IARC 2A 级致癌物）。</li>
+    </ul>
+
+    <h3>宿主因素</h3>
+    <ul>
+      <li><strong>肤色与色素：</strong>Fitzpatrick I—II 型（浅肤色、红发、蓝/绿眼睛、易晒伤不晒黑）风险最高。</li>
+      <li><strong>痣的数目与大小：</strong>普通痣 &gt;50 个风险显著增加；非典型发育不良痣（Dysplastic Nevi）是重要前驱和标志；先天性巨大色素痣（&gt;20 cm）终生恶变风险约 5—10%。</li>
+      <li><strong>个人/家族黑色素瘤史：</strong>约 5—10% 患者有家族史，终生复发风险和第二原发风险均升高。</li>
+      <li><strong>免疫抑制：</strong>器官移植后、HIV 感染、长期免疫抑制剂使用者风险增加 3—5 倍。</li>
+      <li><strong>帕金森病：</strong>与皮肤黑色素瘤存在双向关联（同共享 α-突触核蛋白通路）。</li>
+      <li><strong>肢端慢性刺激：</strong>长期摩擦、足底胼胝、慢性创伤（烧伤瘢痕）与肢端型相关。</li>
+      <li><strong>HPV 感染：</strong>与黏膜型（尤其外阴/肛周）相关。</li>
+    </ul>
+
+    <h3>遗传易感基因</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>基因</th><th>遗传方式</th><th>风险比</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td><strong>CDKN2A (p16/p14ARF)</strong></td><td>常染色体显性</td><td>高外显率（终生风险 28—67%）</td><td>约 20—40% 家族性黑色素瘤家系携带</td></tr>
+          <tr><td><strong>CDK4</strong></td><td>常染色体显性</td><td>高外显率</td><td>罕见，与 CDKN2A 功能类似</td></tr>
+          <tr><td><strong>MC1R</strong></td><td>常染色体隐性/加性</td><td>中等（OR 2—3）</td><td>红发/浅肤色关联，与 UV 敏感性相关</td></tr>
+          <tr><td><strong>MITF (E318K)</strong></td><td>常染色体显性</td><td>中等</td><td>与肾细胞癌也相关</td></tr>
+          <tr><td><strong>BAP1</strong></td><td>常染色体显性</td><td>中等</td><td>葡萄膜黑色素瘤、间皮瘤、肾癌综合征</td></tr>
+          <tr><td><strong>TERT 启动子</strong></td><td>常染色体显性</td><td>中等</td><td>家族性黑色素瘤相关</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 3 ===================== -->
+<section id="s3">
+  <div class="sec-header"><span class="num">3</span><h2>发病机制与分子生物学</h2></div>
+  <div class="sec-body">
+
+    <h3>多步骤肿瘤发生模型</h3>
+    <p>黑色素细胞的恶变经历多阶段演进：</p>
+    <p style="text-align:center;font-weight:bold;color:var(--accent);font-size:.95rem;">
+      正常黑色素细胞 → 普通痣 → 非典型增生痣 → 原位黑色素瘤 → 浸润性黑色素瘤 → 转移性黑色素瘤
+    </p>
+
+    <h3>核心信号通路</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>通路</th><th>关键突变</th><th>发生率</th><th>临床意义</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>MAPK/ERK</strong></td>
+            <td>BRAF V600E/K（最常见）</td>
+            <td>皮肤型 59—66%</td>
+            <td>BRAF+MEK 双抑制剂靶点，与年轻、非 CSD 相关</td>
+          </tr>
+          <tr>
+            <td><strong>MAPK/ERK</strong></td>
+            <td>NRAS Q61K/R</td>
+            <td>皮肤型 15—20%</td>
+            <td>与慢性日损伤相关，目前无直接靶向药，对免疫治疗敏感</td>
+          </tr>
+          <tr>
+            <td><strong>RAS</strong></td>
+            <td>NF1 功能缺失突变</td>
+            <td>皮肤型 ≈14%</td>
+            <td>高肿瘤突变负荷（TMB），对免疫治疗反应良好</td>
+          </tr>
+          <tr>
+            <td><strong>c-Kit/SCF</strong></td>
+            <td>KIT 外显子 11/13 突变或扩增</td>
+            <td>肢端型 ≈20%，黏膜型 ≈15—20%</td>
+            <td>伊马替尼/尼洛替尼等 KIT 抑制剂可获益</td>
+          </tr>
+          <tr>
+            <td><strong>Gq 信号</strong></td>
+            <td>GNAQ/GNA11 Q209 突变</td>
+            <td>葡萄膜型 ≈90%</td>
+            <td>皮肤型几乎无；激活 PKC/PI3K/YAP 通路</td>
+          </tr>
+          <tr>
+            <td><strong>PI3K/AKT/mTOR</strong></td>
+            <td>PTEN 缺失、AKT1/3 突变</td>
+            <td>10—20%</td>
+            <td>与 BRAF 抑制剂耐药相关</td>
+          </tr>
+          <tr>
+            <td><strong>TERT 启动子</strong></td>
+            <td>C228T/C250T</td>
+            <td>皮肤型 &gt;70%</td>
+            <td>端粒酶激活，与不良预后相关</td>
+          </tr>
+          <tr>
+            <td><strong>细胞周期</strong></td>
+            <td>CDKN2A 缺失/突变</td>
+            <td>约 40—50%</td>
+            <td>家族性黑色素瘤关键抑癌基因</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>BRAF V600 突变的分子机制</h3>
+    <p>BRAF 是 RAF 丝氨酸/苏氨酸激酶家族成员，第 600 位缬氨酸（V）→谷氨酸（E）突变后，BRAF 的激酶活性提升约 <strong>500 倍</strong>，持续激活 MEK→ERK 信号级联，导致细胞增殖失控并抑制凋亡。这是皮肤黑色素瘤中最常见、最重要的驱动突变（约 40—50% 西方患者，中国约 25—35%）。</p>
+
+    <h3>BRAF 抑制剂耐药机制</h3>
+    <ul>
+      <li><strong>BRAF 扩增/剪切变体：</strong>产生 p61-BRAF，不依赖 RAS 二聚化持续激活 ERK。</li>
+      <li><strong>NRAS 继发突变：</strong>绕过 BRAF 直接激活 MEK。</li>
+      <li><strong>MEK1/2 突变：</strong>直接激活下游。</li>
+      <li><strong>PTEN 缺失/PI3K 激活：</strong>旁路激活生存信号。</li>
+      <li><strong>表型转换（Phenotype switching）：</strong>肿瘤细胞由增殖型向侵袭型转变，降低对靶向药物的依赖。</li>
+      <li>联合 MEK 抑制剂可延缓耐药，中位 PFS 约 11—14 个月（vs 单药 ~6 个月）。</li>
+    </ul>
+
+    <h3>肿瘤免疫微环境</h3>
+    <p>黑色素瘤被认为是免疫原性较强的肿瘤（高 TMB、丰富新抗原）。肿瘤浸润淋巴细胞（TIL）密度与预后正相关。PD-L1 表达于肿瘤细胞和免疫细胞，通过抑制 T 细胞 PD-1 信号逃避免疫杀伤，是 PD-1/PD-L1 抑制剂的理论靶点。</p>
+  </div>
+</section>
+
+<!-- ===================== SECTION 4 ===================== -->
+<section id="s4">
+  <div class="sec-header"><span class="num">4</span><h2>组织学分型</h2></div>
+  <div class="sec-body">
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>亚型</th><th>占比（西方）</th><th>占比（中国）</th><th>好发部位</th><th>特点</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>浅表扩散型（SSM）</strong><br>Superficial Spreading Melanoma</td>
+            <td>60—70%</td>
+            <td>较低</td>
+            <td>躯干（男性背部）、下肢（女性）</td>
+            <td>水平生长期长，早期可见；与强烈间歇性日晒最相关；常见 BRAF 突变</td>
+          </tr>
+          <tr>
+            <td><strong>结节型（NM）</strong><br>Nodular Melanoma</td>
+            <td>15—30%</td>
+            <td>约 20%</td>
+            <td>躯干、头颈</td>
+            <td>直接进入垂直生长期，诊断时 Breslow 厚度常 &gt;2 mm；无水平生长期，预后差；多为无前驱性色素痣</td>
+          </tr>
+          <tr>
+            <td><strong>恶性雀斑样型（LMM）</strong><br>Lentigo Maligna Melanoma</td>
+            <td>5—10%</td>
+            <td>较低</td>
+            <td>老年人面颈部（慢性日光暴露区）</td>
+            <td>前驱为恶性雀斑样痣（原位，可持续多年）；与慢性累积日晒相关；常见 NF1 突变</td>
+          </tr>
+          <tr>
+            <td><strong>肢端雀斑样型（ALM）</strong><br>Acral Lentiginous Melanoma</td>
+            <td>2—5%</td>
+            <td><strong>≈50%</strong></td>
+            <td>手掌、足底、甲床/甲周</td>
+            <td>与紫外线无关；确诊时常较晚；常见 KIT 突变（约 20%）；BRAF 突变率低（约 10—15%）</td>
+          </tr>
+          <tr>
+            <td><strong>黏膜黑色素瘤</strong><br>Mucosal Melanoma</td>
+            <td>&lt;5%</td>
+            <td><strong>≈20%</strong></td>
+            <td>鼻腔/鼻窦、口腔、外阴/阴道、直肠肛管、尿道</td>
+            <td>与紫外线无关；隐蔽、发现晚；KIT 突变约 15—20%；预后最差（5 年 OS 10—25%）</td>
+          </tr>
+          <tr>
+            <td><strong>葡萄膜黑色素瘤</strong><br>Uveal Melanoma</td>
+            <td>成人最常见眼内恶性肿瘤</td>
+            <td>较少</td>
+            <td>脉络膜（90%）、睫状体、虹膜</td>
+            <td>BRAF/NRAS 罕见；GNAQ/GNA11 突变约 90%；BAP1 缺失与转移密切相关；主要经血液转移至肝脏</td>
+          </tr>
+          <tr>
+            <td><strong>促结缔组织增生型（DM）</strong><br>Desmoplastic Melanoma</td>
+            <td>&lt;5%</td>
+            <td>罕见</td>
+            <td>头颈部</td>
+            <td>富含纤维基质；神经侵袭倾向强；免疫治疗高应答（高 TMB）；常误诊为纤维瘤等</td>
+          </tr>
+          <tr>
+            <td><strong>原发不明型</strong></td>
+            <td>2—5%</td>
+            <td>类似</td>
+            <td>淋巴结或远处转移灶为首发</td>
+            <td>原发灶可能自行消退（免疫介导）；预后与同期有原发灶患者相近</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-info">
+      <strong>💡 WHO 2022 分类更新：</strong>将黑色素瘤分为更细的分子亚型（BRAF 突变型、NRAS 突变型、NF1 突变型、三阴性型），强调分子特征与组织学亚型的结合，对临床治疗决策具有重要指导意义。
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 5 ===================== -->
+<section id="s5">
+  <div class="sec-header"><span class="num">5</span><h2>病理特征与免疫组化</h2></div>
+  <div class="sec-body">
+
+    <h3>大体病理</h3>
+    <ul>
+      <li>颜色：棕色、黑色、蓝黑色，可有红、白、粉等多种颜色混杂。</li>
+      <li>约 5% 为无黑色素性黑色素瘤（Amelanotic Melanoma），易误诊。</li>
+      <li>边缘不规则、表面可溃疡或出血。</li>
+    </ul>
+
+    <h3>镜下组织学特征</h3>
+    <ul>
+      <li>异型黑色素细胞不规则巢状或单个分布于表皮、真皮。</li>
+      <li>细胞核大、核仁显著（"地图形"核仁）。</li>
+      <li>Pagetoid 播散：肿瘤细胞向上侵犯表皮（SSM 特征）。</li>
+      <li>有丝分裂像：关键的预后和分期参数（≥1/mm² 为高危因素）。</li>
+      <li>溃疡（Ulceration）：表皮全层缺失至基底膜完全缺如，不包括创伤性溃疡。</li>
+      <li>神经侵犯：与局部复发相关，促结缔组织增生型尤为突出。</li>
+      <li>淋巴血管侵犯（LVI）：与淋巴结转移风险相关。</li>
+      <li>肿瘤浸润淋巴细胞（TIL）：分级为缺如、非浸润性、浸润性。</li>
+    </ul>
+
+    <h3>重要组织学测量参数</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>参数</th><th>定义</th><th>临床意义</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Breslow 厚度（深度）</strong></td><td>从颗粒层（表皮）至最深肿瘤细胞的垂直距离（mm）</td><td>T 分期的核心依据，最强预后因子；每 0.5 mm 增量约增加 10% 死亡风险</td></tr>
+          <tr><td><strong>溃疡（Ulceration）</strong></td><td>病理确认的全层表皮缺损</td><td>独立不良预后因子；T 分期中 "b" 亚分期；溃疡≥正常上调分期</td></tr>
+          <tr><td><strong>有丝分裂率</strong></td><td>真皮中每平方毫米有丝分裂数</td><td>≥1/mm² 为高危，T1 期中纳入分期考量（AJCC 8th）</td></tr>
+          <tr><td><strong>Clark 分级（已废弃）</strong></td><td>I—V 级解剖侵犯深度（表皮→皮下脂肪）</td><td>AJCC 第8版不再使用，已被 Breslow 厚度取代</td></tr>
+          <tr><td><strong>微卫星灶</strong></td><td>原发灶真皮/皮下内 &gt;0.05 mm 的肿瘤细胞巢（距原发灶 &gt;0.3 mm）</td><td>AJCC 8th 纳入 N 分期（N1c/N2c/N3c）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>免疫组化标记物</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>标记物</th><th>敏感度</th><th>特异度</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><strong>S-100 蛋白</strong></td><td>高（97—100%）</td><td>低（也见于神经、软骨、肌上皮）</td><td>筛查首选，尤其促结缔组织增生型</td></tr>
+          <tr><td><strong>HMB-45（gp100）</strong></td><td>中（70—85%）</td><td>高（黑色素细胞高特异性）</td><td>确诊辅助；无色素型应用价值高</td></tr>
+          <tr><td><strong>SOX10</strong></td><td>高（96—99%）</td><td>高（神经嵴来源细胞）</td><td>目前最灵敏的黑色素瘤标记之一，包括促结缔组织增生型</td></tr>
+          <tr><td><strong>Melan-A（MART-1）</strong></td><td>高（80—90%）</td><td>高</td><td>配合 HMB-45 使用；无色素型及转移瘤的确认</td></tr>
+          <tr><td><strong>MITF</strong></td><td>中（75—90%）</td><td>中</td><td>转录因子，核染色；结合 S-100/SOX10 使用</td></tr>
+          <tr><td><strong>Ki-67（MIB-1）</strong></td><td>—</td><td>—</td><td>增殖指数，辅助判断侵袭性；与有丝分裂率互补</td></tr>
+          <tr><td><strong>PD-L1（28-8/22C3 克隆）</strong></td><td>—</td><td>—</td><td>免疫治疗疗效预测（辅助参考，非必要条件）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>分子检测（CSCO 2024/NCCN 2026 推荐）</h3>
+    <ul>
+      <li><strong>必检：</strong>BRAF（V600E/K 为主），指导靶向治疗选择。</li>
+      <li><strong>建议检测：</strong>NRAS、KIT（尤其肢端和黏膜型）、TERT 启动子。</li>
+      <li><strong>特殊类型加测：</strong>黏膜型加测 CCND1；葡萄膜型加测 GNAQ、GNA11、BAP1、SF3B1、EIF1AX。</li>
+      <li><strong>肿瘤突变负荷（TMB）：</strong>高 TMB（≥10 mut/Mb）提示免疫治疗获益可能性较大。</li>
+      <li><strong>液体活检（ctDNA）：</strong>BRAF cfDNA 可用于治疗监测和耐药早期发现。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SECTION 6 ===================== -->
+<section id="s6">
+  <div class="sec-header"><span class="num">6</span><h2>AJCC 第 8 版分期系统（TNM）</h2></div>
+  <div class="sec-body">
+
+    <h3>T 分期（原发肿瘤）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>T 分期</th><th>Breslow 厚度</th><th>溃疡</th></tr></thead>
+        <tbody>
+          <tr><td>Tx</td><td colspan="2">无法评估（刮取活检等）</td></tr>
+          <tr><td>T0</td><td colspan="2">无原发肿瘤证据（原发不明/完全消退）</td></tr>
+          <tr><td>Tis</td><td colspan="2">原位黑色素瘤（0 期）</td></tr>
+          <tr><td>T1a</td><td>&lt;0.8 mm</td><td>无溃疡</td></tr>
+          <tr><td>T1b</td><td>&lt;0.8 mm（有溃疡）或 0.8—1.0 mm（有/无溃疡）</td><td>有溃疡或厚 0.8—1.0 mm</td></tr>
+          <tr><td>T2a</td><td>&gt;1.0—2.0 mm</td><td>无溃疡</td></tr>
+          <tr><td>T2b</td><td>&gt;1.0—2.0 mm</td><td>有溃疡</td></tr>
+          <tr><td>T3a</td><td>&gt;2.0—4.0 mm</td><td>无溃疡</td></tr>
+          <tr><td>T3b</td><td>&gt;2.0—4.0 mm</td><td>有溃疡</td></tr>
+          <tr><td>T4a</td><td>&gt;4.0 mm</td><td>无溃疡</td></tr>
+          <tr><td>T4b</td><td>&gt;4.0 mm</td><td>有溃疡</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>N 分期（区域淋巴结）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>N 分期</th><th>阳性淋巴结数</th><th>附加说明</th></tr></thead>
+        <tbody>
+          <tr><td>N0</td><td>0</td><td>—</td></tr>
+          <tr><td>N1a</td><td>1 个（临床隐匿）</td><td>仅 SLN 活检发现，无移行/微卫星</td></tr>
+          <tr><td>N1b</td><td>1 个（临床显性）</td><td>影像学或临床可检测</td></tr>
+          <tr><td>N1c</td><td>0</td><td>有移行转移/卫星结节/微卫星灶，无淋巴结转移</td></tr>
+          <tr><td>N2a</td><td>2—3 个（临床隐匿）</td><td>—</td></tr>
+          <tr><td>N2b</td><td>2—3 个（≥1 个临床显性）</td><td>—</td></tr>
+          <tr><td>N2c</td><td>1 个（任何）</td><td>+移行转移/卫星/微卫星</td></tr>
+          <tr><td>N3a</td><td>≥4 个（临床隐匿）</td><td>—</td></tr>
+          <tr><td>N3b</td><td>≥4 个（≥1 个临床显性）或融合淋巴结</td><td>—</td></tr>
+          <tr><td>N3c</td><td>≥2 个（任何）</td><td>+移行转移/卫星/微卫星</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>M 分期（远处转移）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>M 分期</th><th>转移部位</th><th>LDH</th></tr></thead>
+        <tbody>
+          <tr><td>M1a(0)</td><td>皮肤、皮下组织、非区域淋巴结</td><td>正常</td></tr>
+          <tr><td>M1a(1)</td><td>同上</td><td>升高</td></tr>
+          <tr><td>M1b(0)</td><td>肺（±M1a 部位）</td><td>正常</td></tr>
+          <tr><td>M1b(1)</td><td>同上</td><td>升高</td></tr>
+          <tr><td>M1c(0)</td><td>非 CNS 内脏器官（±M1a/b 部位）</td><td>正常</td></tr>
+          <tr><td>M1c(1)</td><td>同上</td><td>升高</td></tr>
+          <tr><td>M1d(0)</td><td>CNS（脑/脊髓/软脑膜）</td><td>正常</td></tr>
+          <tr><td>M1d(1)</td><td>同上</td><td>升高</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>总体分期</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>分期</th><th>TNM 组合</th><th>5 年黑色素瘤特异性生存率（MSS）</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>Tis N0 M0</td><td>≈100%</td></tr>
+          <tr><td>IA</td><td>T1a N0 M0</td><td>≈99%</td></tr>
+          <tr><td>IB</td><td>T1b–T2a N0 M0</td><td>≈97%</td></tr>
+          <tr><td>IIA</td><td>T2b–T3a N0 M0</td><td>≈94%</td></tr>
+          <tr><td>IIB</td><td>T3b–T4a N0 M0</td><td>≈87%</td></tr>
+          <tr><td>IIC</td><td>T4b N0 M0</td><td>≈82%</td></tr>
+          <tr><td>IIIA</td><td>T1a–T2a N1a/N2a M0</td><td>≈93%（微转移，负荷小）</td></tr>
+          <tr><td>IIIB</td><td>较高 T、N1—2 组合</td><td>≈83%</td></tr>
+          <tr><td>IIIC</td><td>T4b N1—3 或更高 N</td><td>≈69%</td></tr>
+          <tr><td>IIID</td><td>T4b N3 M0</td><td>≈32%</td></tr>
+          <tr><td>IV</td><td>任何 T/N，M1</td><td>约 34%（免疫治疗时代显著改善）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-warn">
+      <strong>⚠️ 注意：</strong>IIIA 期 5 年 MSS 高于预期（≈93%），因多数为前哨淋巴结微转移，肿瘤负荷极小。IV 期 5 年生存率由于免疫和靶向治疗的进步从历史的 &lt;10% 提升至约 34%，CheckMate 067 研究 10 年随访显示联合免疫治疗总生存率达 43%。
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 7 ===================== -->
+<section id="s7">
+  <div class="sec-header"><span class="num">7</span><h2>临床表现与早期识别</h2></div>
+  <div class="sec-body">
+
+    <h3>ABCDE 法则（皮肤病变筛查标准）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>字母</th><th>含义</th><th>具体描述</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A</strong></td><td>Asymmetry 不对称</td><td>以任何轴对折，两半不对称</td></tr>
+          <tr><td><strong>B</strong></td><td>Border 边缘不规则</td><td>边界模糊、锯齿状、缺口或扇贝状</td></tr>
+          <tr><td><strong>C</strong></td><td>Color 颜色不均</td><td>棕、黑、蓝、红、白等多色混杂</td></tr>
+          <tr><td><strong>D</strong></td><td>Diameter 直径 &gt;6 mm</td><td>虽非绝对，但 &gt;6 mm 应警惕</td></tr>
+          <tr><td><strong>E</strong></td><td>Evolution 进展/变化</td><td>近期形态、颜色、大小、症状（瘙痒、出血）的改变</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>ABCDE 法则对 SSM 敏感性较高，但对结节型（快速垂直生长，可能仅表现为直径 &lt;6 mm 的黑色结节）和无色素型黑色素瘤敏感性较低。可补充 <strong>"EFG" 法则</strong>（Elevated 隆起、Firm 质硬、Growing 快速生长）以提高结节型黑色素瘤检出率。</p>
+
+    <h3>甲黑线（Hutchinson 征）</h3>
+    <p>甲下黑色素瘤的重要特征：<strong>Hutchinson 征</strong>，即甲色素条延伸至甲周皮肤。任何成人新发宽度 &gt;3 mm 的纵向黑甲条（尤其单发、色素不均、边界不规则）均应活检。</p>
+
+    <h3>常见转移表现</h3>
+    <ul>
+      <li><strong>淋巴结：</strong>区域淋巴结无痛性肿大，最常见为腹股沟、腋下、颈部。</li>
+      <li><strong>皮下/卫星/移行转移：</strong>原发灶周围或区域皮肤皮下结节（移行转移距原发灶 &gt;2 cm、&lt;区域淋巴结）。</li>
+      <li><strong>肺：</strong>咳嗽、咯血、胸闷（最常见远处转移器官之一）。</li>
+      <li><strong>脑：</strong>头痛、癫痫、局灶神经体征（约 40—50% IV 期患者发生脑转移）。</li>
+      <li><strong>肝：</strong>右上腹不适、LDH 升高（尤其葡萄膜黑色素瘤）。</li>
+      <li><strong>骨：</strong>骨痛、病理性骨折、高钙血症。</li>
+      <li><strong>小肠：</strong>消化道出血、肠梗阻（黑色素瘤是最常见小肠转移瘤之一）。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SECTION 8 ===================== -->
+<section id="s8">
+  <div class="sec-header"><span class="num">8</span><h2>诊断流程与辅助检查</h2></div>
+  <div class="sec-body">
+
+    <h3>活检原则</h3>
+    <ul>
+      <li><strong>首选完整切除活检</strong>（切缘 1—2 mm 正常皮肤），适用于大多数可疑病灶。</li>
+      <li><strong>切取活检（Incisional biopsy）：</strong>适用于面部大病灶（如恶性雀斑样痣）、黏膜病灶或功能部位，需代表最厚区域（皮肤镜/CLSM 引导）。</li>
+      <li><strong>不推荐刮取活检：</strong>可能导致 Breslow 厚度不准确，影响分期。</li>
+      <li><strong>甲下病灶：</strong>需切除甲板，对甲床行完整切除活检或纵切活检。</li>
+    </ul>
+
+    <h3>辅助诊断工具</h3>
+    <ul>
+      <li><strong>皮肤镜（Dermoscopy）：</strong>将诊断准确率从肉眼的 60—70% 提升至 85—90%；可识别不典型血管结构（点状、不规则血管）、蓝白幕、伪足、非典型色素网等特征性结构。</li>
+      <li><strong>反射式共焦激光显微镜（RCM/CLSM）：</strong>活体实时细胞成像，可显示黑色素细胞排列和核形态；有助于确定活检范围，尤其对恶性雀斑样痣。</li>
+      <li><strong>AI 辅助诊断：</strong>深度学习系统在皮肤镜图像判读中的准确率可媲美皮肤科医生（AUC 0.91—0.96），已逐步进入临床辅助。</li>
+      <li><strong>光学相干断层扫描（OCT）：</strong>用于葡萄膜黑色素瘤。</li>
+    </ul>
+
+    <h3>分期检查（确诊后）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>分期</th><th>推荐检查</th></tr></thead>
+        <tbody>
+          <tr><td><strong>I 期（T1a）</strong></td><td>无需常规影像学（除非有症状）；体检</td></tr>
+          <tr><td><strong>IB—IIA 期</strong></td><td>考虑区域淋巴结超声；无症状者胸/腹/盆 CT 价值有限，可选</td></tr>
+          <tr><td><strong>IIB—IIC 期</strong></td><td>CT（胸腹盆）+ 脑 MRI；或 PET-CT（首选）</td></tr>
+          <tr><td><strong>III—IV 期</strong></td><td>PET-CT（全身）+ 脑 MRI；基线 LDH；BRAF 基因检测（至少，可扩展至 NRAS/KIT/NF1/TMB）；必要时骨扫描</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>前哨淋巴结活检（SLNB）适应证</h3>
+    <ul>
+      <li><strong>推荐 SLNB：</strong>T1b（≥0.8 mm 或伴溃疡）及以上分期，临床淋巴结阴性者。</li>
+      <li><strong>不常规推荐：</strong>T1a（&lt;0.8 mm，无溃疡，低有丝分裂率，无 LVI）。</li>
+      <li>NCCN 2026 V2 新增 <strong>CP-GEP（综合基因组-表达谱分子检测）</strong>用于 T1b—T2a 患者 SLNB 的共同决策工具。</li>
+      <li>SLNB 阳性后：综合考虑 SLN 阳性数目、肿瘤结节大小、是否临床显性，MDT 讨论是否行完全区域淋巴结清扫（CLND）；多数微小 SLN 转移，CLND 获益有限（DeCOG-SLT、MSLT-II 研究证据）。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SECTION 9 ===================== -->
+<section id="s9">
+  <div class="sec-header"><span class="num">9</span><h2>鉴别诊断</h2></div>
+  <div class="sec-body">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>疾病</th><th>鉴别要点</th></tr></thead>
+        <tbody>
+          <tr><td><strong>良性色素痣（普通痣）</strong></td><td>颜色均匀、边缘规整、形态稳定；皮肤镜下见典型色素网</td></tr>
+          <tr><td><strong>发育不良痣（非典型痣）</strong></td><td>部分 ABCDE 特征阳性；病理示轻—中度非典型性，确认后扩切</td></tr>
+          <tr><td><strong>蓝痣（Blue Nevus）</strong></td><td>均匀蓝色，皮肤镜下均质蓝色模式，细胞呈梭形，S-100/HMB45 均可阳性，细胞异型不明显</td></tr>
+          <tr><td><strong>基底细胞癌（色素型）</strong></td><td>皮肤镜：叶状结构、蓝灰色卵圆形巢；免疫组化 BerEP4+/SOX10-</td></tr>
+          <tr><td><strong>脂溢性角化病（深色型）</strong></td><td>皮肤镜：粉刺样开口、粟粒样囊肿、脑回状结构</td></tr>
+          <tr><td><strong>化脓性肉芽肿</strong></td><td>鲜红、血管性，快速生长，皮肤镜下红色均质区；无色素</td></tr>
+          <tr><td><strong>甲下血肿</strong></td><td>Hutchinson 征阴性；生长与甲板同步移动；皮肤镜可见血液降解产物</td></tr>
+          <tr><td><strong>转移性腺癌</strong></td><td>无色素型黑色素瘤需与腺癌鉴别；免疫组化 SOX10/S-100/HMB45 vs CK/CK7/CK20</td></tr>
+          <tr><td><strong>Spitz 痣</strong></td><td>儿童多见，快速生长，上皮样/梭形细胞；与儿童黑色素瘤鉴别困难（需 FISH 或 CGH 辅助）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 10 ===================== -->
+<section id="s10">
+  <div class="sec-header"><span class="num">10</span><h2>手术治疗</h2></div>
+  <div class="sec-body">
+
+    <h3>扩大切除术（Wide Local Excision, WLE）切缘标准</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Breslow 厚度</th><th>推荐切缘</th></tr></thead>
+        <tbody>
+          <tr><td>原位（Tis）</td><td>0.5—1.0 cm（恶性雀斑样痣面部特殊区域酌情缩减）</td></tr>
+          <tr><td>≤1.0 mm（T1）</td><td><strong>1.0 cm</strong></td></tr>
+          <tr><td>1.01—2.0 mm（T2）</td><td><strong>1.0—2.0 cm</strong></td></tr>
+          <tr><td>2.01—4.0 mm（T3）</td><td><strong>2.0 cm</strong></td></tr>
+          <tr><td>&gt;4.0 mm（T4）</td><td><strong>2.0 cm</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>切除深度应达到深筋膜（无肿瘤侵犯时不必切除筋膜本身）；关节、眼周等特殊部位可酌情缩减，但须保证切缘阴性。</p>
+
+    <h3>肢端黑色素瘤手术特点</h3>
+    <ul>
+      <li>甲床下 ALM：需完整切除甲单位，必要时行指/趾节截除（Disarticulation），保肢率 &gt;90%。</li>
+      <li>广泛侵犯骨骼者：截肢（仅在无保肢可能时采用）。</li>
+    </ul>
+
+    <h3>淋巴结处理</h3>
+    <ul>
+      <li><strong>SLNB 阳性后 CLND：</strong>MSLT-II 和 DeCOG-SLT 研究显示，SLN 微转移行 CLND 与单纯随访相比，无远处转移生存（DMFS）和 OS 无显著差异，故不再常规推荐 CLND，但临床显性淋巴结（N1b 及以上）仍应手术清扫。</li>
+      <li><strong>临床显性淋巴结（III 期）：</strong>完全区域淋巴结清扫（CLND）后推荐辅助系统治疗。</li>
+      <li>腹股沟清扫：浅组清扫（Inguinal LND）vs 浅+深（Ilioinguinal LND），取决于盆腔 CT 评估（Cloquet 淋巴结是否受侵）。</li>
+    </ul>
+
+    <h3>寡转移（IV 期）的手术</h3>
+    <ul>
+      <li>可切除的孤立远处转移（尤其肺、皮下）：手术切除可延长生存，MDT 评估后决定。</li>
+      <li>SBRT（立体定向放疗）可作为不可切除寡转移的替代局部治疗手段。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SECTION 11 ===================== -->
+<section id="s11">
+  <div class="sec-header"><span class="num">11</span><h2>辅助治疗与新辅助治疗</h2></div>
+  <div class="sec-body">
+
+    <h3>辅助免疫治疗（Adjuvant Immunotherapy）</h3>
+    <ul>
+      <li><strong>帕博利珠单抗（Pembrolizumab，KEYTRUDA）：</strong>
+        <br>— IIB—IIC 期（KEYNOTE-716，2022 FDA 批准）：1 年辅助治疗显著降低复发/死亡风险（HR 0.61）。
+        <br>— III 期（KEYNOTE-054）：1 年辅助治疗，4 年无复发生存率 59.8% vs 安慰剂 44.1%。
+        <br>— 剂量：200 mg Q3W（成人固定剂量），共 1 年。</li>
+      <li><strong>纳武利尤单抗（Nivolumab，OPDIVO）：</strong>
+        <br>— III/IV 期术后（CheckMate 238）：9 年随访 RFS 44% vs 伊匹木单抗 37%，毒性更可控。
+        <br>— 剂量：480 mg Q4W，共 1 年。</li>
+      <li><strong>伊匹木单抗 + 纳武利尤单抗（双免联合）：</strong>III 期可切除（ESMO 1 类推荐）；毒性高于单药，慎重选择。</li>
+    </ul>
+
+    <h3>辅助靶向治疗（BRAF V600 突变者）</h3>
+    <ul>
+      <li><strong>达拉非尼 + 曲美替尼（Dabrafenib + Trametinib）：</strong>
+        <br>— III 期（COMBI-AD）：5 年 RFS 52% vs 安慰剂 36%，OS 显著改善。
+        <br>— 疗程 1 年；适用于 BRAF V600E/K 突变的 III 期术后患者（IIB/IIC 适应证尚在探索）。</li>
+    </ul>
+
+    <h3>新辅助治疗（Neoadjuvant Therapy）</h3>
+    <p>对于 III 期可切除黑色素瘤，新辅助治疗策略日益受到重视：</p>
+    <ul>
+      <li><strong>NADINA 研究（NEJM 2024）：</strong>新辅助伊匹木单抗 + 纳武利尤单抗 vs 单纯辅助纳武利尤单抗，主要病理缓解（MPR）率 59%，1 年 EFS 显著优于对照组；ESMO 2024 已纳入 1 类推荐。</li>
+      <li>病理完全缓解（pCR）患者可豁免辅助治疗（INMC 标准）。</li>
+      <li>BRAF 突变患者术前 BRAF/MEK 抑制剂新辅助治疗亦显示良好 pCR 率（约 25%）。</li>
+      <li>CSCO 2025：肢端和黏膜型新辅助治疗循证证据仍有限，不常规推荐。</li>
+    </ul>
+
+    <h3>辅助放疗</h3>
+    <ul>
+      <li>适应证：淋巴结清扫术后高危局部复发（淋巴结巨大融合、≥4 个阳性、包膜外侵犯）。</li>
+      <li><strong>重要证据：</strong>辅助放疗可降低局部区域复发率，但不改善总生存（OS）（ANZMTG 01.02/TROG 02.01）。</li>
+      <li>头颈部黏膜黑色素瘤术后辅助放疗：标准方案，可提高局部控制率。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SECTION 12 ===================== -->
+<section id="s12">
+  <div class="sec-header"><span class="num">12</span><h2>靶向治疗（BRAF/MEK 抑制剂等）</h2></div>
+  <div class="sec-body">
+
+    <h3>BRAF + MEK 双抑制剂联合方案</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>药物组合</th><th>代表研究</th><th>ORR</th><th>中位 PFS</th><th>中位 OS</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>达拉非尼（Dabrafenib）+ 曲美替尼（Trametinib）</strong></td>
+            <td>COMBI-d, COMBI-v</td>
+            <td>~69%</td>
+            <td>~11—14 月</td>
+            <td>~26 月（3 年 OS 44%）</td>
+          </tr>
+          <tr>
+            <td><strong>维莫非尼（Vemurafenib）+ 考比替尼（Cobimetinib）</strong></td>
+            <td>coBRIM</td>
+            <td>~68%</td>
+            <td>~12 月</td>
+            <td>~22 月</td>
+          </tr>
+          <tr>
+            <td><strong>恩考非尼（Encorafenib）+ 比美替尼（Binimetinib）</strong></td>
+            <td>COLUMBUS</td>
+            <td>~63%</td>
+            <td>~14.9 月</td>
+            <td>~33 月（NCCN 1 类推荐）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>靶向治疗特点与注意事项</h3>
+    <ul>
+      <li>起效快，1—2 周可见肿瘤缩小，适合症状性快速进展患者。</li>
+      <li>皮肤毒性：光敏反应、手足综合征、皮肤鳞状细胞癌（BRAF 单药常见，联合 MEK 抑制剂可大幅降低）。</li>
+      <li>心脏毒性：QTc 延长（维莫非尼需监测）；左心室射血分数下降（曲美替尼）。</li>
+      <li>眼毒性：浆液性视网膜脱离（MEK 抑制剂）。</li>
+      <li>BRAF 单药（如维莫非尼单药）不再推荐用于转移性黑色素瘤，联合 MEK 抑制剂是标准。</li>
+    </ul>
+
+    <h3>靶向 vs 免疫治疗的选择（BRAF V600 突变患者）</h3>
+    <p>SECOMBIT（II 期，2024）和多项分析提示：</p>
+    <ul>
+      <li>免疫治疗一线→进展后靶向治疗：4 年 OS 更优，适合 PD-L1 表达较高、肿瘤负荷不高的患者。</li>
+      <li>靶向治疗一线→进展后免疫治疗：起效快，适合高肿瘤负荷、症状明显、需要快速控制病情的患者。</li>
+      <li>8 周靶向诱导后序贯免疫（SECOMBIT 组 C）：OS 居中，不优于免疫先行。</li>
+      <li>大多数指南（ESMO 2024、CSCO 2025）推荐以免疫治疗为首选，靶向治疗作为替代（尤其高肿瘤负荷情况下）。</li>
+    </ul>
+
+    <h3>KIT 抑制剂</h3>
+    <ul>
+      <li><strong>伊马替尼（Imatinib）：</strong>KIT 外显子 11/13 突变者 ORR 约 23—29%；中国 KIT 阳性黑色素瘤研究 II 期 ORR 23%。</li>
+      <li><strong>尼洛替尼（Nilotinib）：</strong>伊马替尼耐药或不耐受后选择；ORR 约 26%。</li>
+      <li>适用于 KIT 突变的肢端和黏膜型黑色素瘤（CSCO III—I 级推荐）。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SECTION 13 ===================== -->
+<section id="s13">
+  <div class="sec-header"><span class="num">13</span><h2>免疫治疗（免疫检查点抑制剂）</h2></div>
+  <div class="sec-body">
+
+    <h3>主要药物及关键研究</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>药物/方案</th><th>靶点</th><th>代表研究</th><th>ORR</th><th>5 年/10 年 OS</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>纳武利尤单抗（Nivolumab）</strong></td>
+            <td>PD-1</td>
+            <td>CheckMate 066</td>
+            <td>~40%</td>
+            <td>5 年 OS ~39%</td>
+          </tr>
+          <tr>
+            <td><strong>帕博利珠单抗（Pembrolizumab）</strong></td>
+            <td>PD-1</td>
+            <td>KEYNOTE-006</td>
+            <td>~37—45%</td>
+            <td>5 年 OS ~38—41%</td>
+          </tr>
+          <tr>
+            <td><strong>伊匹木单抗 + 纳武利尤单抗（双免）</strong></td>
+            <td>CTLA-4 + PD-1</td>
+            <td>CheckMate 067</td>
+            <td>~57%</td>
+            <td>10 年 OS 43%（联合）vs 37%（Nivo 单药）</td>
+          </tr>
+          <tr>
+            <td><strong>瑞拉利单抗 + 纳武利尤单抗（RELATIVITY-047）</strong></td>
+            <td>LAG-3 + PD-1</td>
+            <td>RELATIVITY-047</td>
+            <td>~43%</td>
+            <td>中位 PFS 10.1 月 vs 4.6 月（Nivo 单药），FDA 2022 批准</td>
+          </tr>
+          <tr>
+            <td><strong>特瑞普利单抗（Toripalimab）</strong></td>
+            <td>PD-1（中国原研）</td>
+            <td>POLARIS-01（黏膜型）</td>
+            <td>黏膜型 ORR 20.7%</td>
+            <td>中位 OS 8.7 月（黏膜型）</td>
+          </tr>
+          <tr>
+            <td><strong>卡瑞利珠单抗 + 阿帕替尼 + 替莫唑胺（CAP-03）</strong></td>
+            <td>PD-1 + VEGFR</td>
+            <td>CAP-03</td>
+            <td>肢端型 64%</td>
+            <td>中位 PFS 18.4 月（CSCO 2025 I 级推荐）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>免疫相关不良反应（irAE）管理</h3>
+    <ul>
+      <li><strong>皮肤毒性（最常见）：</strong>皮疹、瘙痒（Grade 1—2 局部激素处理；Grade 3 暂停）。</li>
+      <li><strong>免疫性肠炎：</strong>腹泻、血便（Grade 2 以上暂停并使用激素；Grade 3—4 暂停并英夫利西单抗）。</li>
+      <li><strong>免疫性肺炎：</strong>咳嗽、呼吸困难、发热（CT 评估；Grade 2 以上暂停并激素）。</li>
+      <li><strong>免疫性肝炎：</strong>AST/ALT 升高（Grade 2 暂停；Grade 3—4 永久停药，激素 ± 吗替麦考酚酯）。</li>
+      <li><strong>内分泌毒性：</strong>垂体炎（头痛/视野缺损）、甲状腺功能减退、肾上腺功能不全（激素替代治疗，多数不可逆）。</li>
+      <li><strong>神经毒性：</strong>重症肌无力、吉兰-巴雷综合征（罕见但严重，ICU 管理）。</li>
+      <li>双免联合方案 Grade 3—4 irAE 发生率约 55—60%（vs 单药 PD-1 ~15—20%）。</li>
+    </ul>
+
+    <h3>T-VEC（Talimogene Laherparepvec）</h3>
+    <p>溶瘤病毒疗法（基因改造的 HSV-1，表达 GM-CSF）。FDA 2015 批准用于不可手术切除的 III/IVA/IVB 期皮肤、皮下和淋巴结黑色素瘤病灶瘤内注射。ORR 约 26%，持续缓解率约 16%，可与 PD-1 抑制剂联合（MASTERKEY-265，联合帕博利珠单抗）。</p>
+
+    <h3>Tebentafusp（双特异性 TCR-抗 CD3）</h3>
+    <p>首个获批用于 HLA-A*02:01 阳性转移性葡萄膜黑色素瘤的药物（EMA/FDA 2022）。靶向 gp100（黑色素细胞分化抗原）和 CD3（T 细胞活化）。III 期研究 3 年 OS 率 27% vs 对照 18%，中位 OS 21.6 vs 16.9 个月。</p>
+  </div>
+</section>
+
+<!-- ===================== SECTION 14 ===================== -->
+<section id="s14">
+  <div class="sec-header"><span class="num">14</span><h2>化学治疗</h2></div>
+  <div class="sec-body">
+
+    <div class="callout callout-warn">
+      <strong>⚠️ 重要提示：</strong>在免疫治疗和靶向治疗时代，化疗在转移性黑色素瘤中已退居后线，主要用于免疫治疗/靶向治疗失败或不耐受的姑息性治疗，或与免疫联合的探索方案中。
+    </div>
+
+    <h3>常用化疗方案</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>药物/方案</th><th>ORR</th><th>适应证/备注</th></tr></thead>
+        <tbody>
+          <tr><td><strong>达卡巴嗪（Dacarbazine, DTIC）</strong></td><td>5—15%</td><td>历史标准方案；单药一线（免疫/靶向治疗时代已不常用）</td></tr>
+          <tr><td><strong>替莫唑胺（Temozolomide）</strong></td><td>~13%</td><td>口服达卡巴嗪前体，可透过血脑屏障；脑转移辅助</td></tr>
+          <tr><td><strong>紫杉醇 + 卡铂</strong></td><td>~15—25%</td><td>NCCN 2026 V2 新增进入后线化疗选项</td></tr>
+          <tr><td><strong>白蛋白紫杉醇（nab-paclitaxel）</strong></td><td>~22%</td><td>较普通紫杉醇更优，可联合抗血管生成药物</td></tr>
+          <tr><td><strong>阿帕替尼（Apatinib，VEGFR2 抑制剂）联合化疗</strong></td><td>晚期黏膜型 ORR 较高</td><td>CSCO 推荐用于晚期黏膜型黑色素瘤（联合化疗/免疫）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>化疗在中国黑色素瘤中的特殊地位</h3>
+    <ul>
+      <li>肢端型和黏膜型对免疫治疗总体应答率低于皮肤型，化疗联合免疫（如 TMZ 联合 PD-1 单抗）的探索正在进行。</li>
+      <li>CSCO 2025：达卡巴嗪/替莫唑胺/紫杉醇/白蛋白紫杉醇 ± 铂类 ± 抗血管生成药物由二线 I 级推荐改为 III 级推荐（降级），反映化疗在新方案中地位的进一步降低。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SECTION 15 ===================== -->
+<section id="s15">
+  <div class="sec-header"><span class="num">15</span><h2>放射治疗</h2></div>
+  <div class="sec-body">
+
+    <h3>头颈部黏膜黑色素瘤辅助放疗</h3>
+    <p>鼻腔/鼻窦、口腔黑色素瘤根治性手术后（尤其切缘阳性或接近阳性、局部复发高风险者），辅助放疗是标准治疗组成部分，可显著提高局部控制率，推荐剂量 60—66 Gy（2 Gy/次）。</p>
+
+    <h3>脑转移放疗</h3>
+    <ul>
+      <li><strong>立体定向放射外科（SRS/SBRT/Gamma Knife）：</strong>适用于 1—4 个（甚至更多）脑转移灶，直径 ≤3—4 cm；局部控制率 &gt;90%；优先于全脑放疗。
+        <br>— 联合 PD-1 单抗（协同效应，"放疗/免疫协同"，远隔效应）：推荐 SRS 联合 PD-1 单抗作为脑转移一线（CSCO 2025 推荐）。</li>
+      <li><strong>全脑放疗（WBRT）：</strong>适用于多发性脑转移（&gt;4 个）、软脑膜转移或 SRS 不可及者；但对神经认知功能影响较大，尽量避免作为首选。</li>
+    </ul>
+
+    <h3>骨转移放疗</h3>
+    <p>姑息性止痛放疗，单次 8 Gy 或分次 20—30 Gy，有效率约 60—70%。</p>
+
+    <h3>黑色素瘤放射抵抗问题</h3>
+    <p>传统认为黑色素瘤对常规分割放疗相对抵抗（高 α/β 比，实则并不支持此说法）。现代 SRS/大分割方案已证明高度有效，联合免疫治疗后放疗作用进一步提升。</p>
+  </div>
+</section>
+
+<!-- ===================== SECTION 16 ===================== -->
+<section id="s16">
+  <div class="sec-header"><span class="num">16</span><h2>特殊部位/亚型黑色素瘤</h2></div>
+  <div class="sec-body">
+
+    <h3>葡萄膜黑色素瘤（Uveal Melanoma）</h3>
+    <ul>
+      <li>原发治疗：脉络膜黑色素瘤 &lt;3 mm 厚可行近距离放疗（Ruthenium/Iodine 敷贴器）；较大者行眼球摘除。</li>
+      <li>约 50% 在 15 年内发生远处转移（主要为肝脏）。</li>
+      <li>系统治疗：Tebentafusp（HLA-A*02:01+）为首选（CSCO II 级推荐）；无此基因型患者：肝动脉化疗栓塞（TACE）、伊匹木单抗 + 纳武利尤单抗联合（部分有效）。</li>
+      <li>GNAQ/GNA11 突变靶向：MEK 抑制剂（单药疗效有限），PKC 抑制剂（临床试验中）。</li>
+    </ul>
+
+    <h3>黏膜黑色素瘤</h3>
+    <ul>
+      <li>头颈部（鼻腔/口腔）：手术根治性切除 + 辅助放疗；晚期：KIT 抑制剂（KIT 突变者）+ 免疫治疗。</li>
+      <li>消化道（直肠肛管 &gt; 食管/胃）：手术 ± 放疗；晚期特瑞普利单抗 + 阿昔替尼（CSCO 2025 I 级推荐）；阿替利珠单抗 + 贝伐珠单抗（II 级推荐）。</li>
+      <li>泌尿生殖系（外阴/阴道/尿道）：广泛局切 ± 腹股沟淋巴结处理；黏膜型预后极差（5 年 OS 约 10—25%）。</li>
+    </ul>
+
+    <h3>肢端黑色素瘤（ALM）</h3>
+    <ul>
+      <li>完整切除肿瘤 + 切缘；甲下病灶须截指节或甲单位切除。</li>
+      <li>BRAF 突变率低（约 10—15%），KIT 突变相对较高（约 20%）。</li>
+      <li>晚期一线（CSCO 2025 I 级推荐）：帕博利珠单抗/特瑞普利单抗；或卡瑞利珠单抗 + 阿帕替尼 + 替莫唑胺。</li>
+    </ul>
+
+    <h3>原发不明黑色素瘤</h3>
+    <ul>
+      <li>以淋巴结或转移灶为首发表现，原发灶不明（可能自行消退）。</li>
+      <li>治疗参照相应分期的系统治疗原则，预后与同期原发灶已知患者相近。</li>
+    </ul>
+
+    <h3>儿童/青少年黑色素瘤</h3>
+    <ul>
+      <li>罕见；常与先天性色素痣、Spitz 痣、BRAF 重排（非 V600 点突变）相关。</li>
+      <li>治疗原则与成人相同，但需注意分子分型差异（BRAF V600 突变率低）。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SECTION 17 ===================== -->
+<section id="s17">
+  <div class="sec-header"><span class="num">17</span><h2>脑转移处理</h2></div>
+  <div class="sec-body">
+
+    <h3>发生率与特点</h3>
+    <p>约 40—50% 的 IV 期皮肤黑色素瘤患者在病程中发生脑转移，是最常见脑转移肿瘤之一（仅次于肺癌）。脑转移是预后不良因素（AJCC M1d），中位 OS 历史上 &lt;6 个月，现代治疗可延长至 12—18 个月甚至更长。</p>
+
+    <h3>分层治疗策略</h3>
+    <ul>
+      <li><strong>少量脑转移（1—4 个，每个 ≤3—4 cm）：</strong>优选 SRS；同步或序贯 PD-1 ± CTLA-4 单抗；BRAF 突变者可联合靶向治疗。</li>
+      <li><strong>多发脑转移（&gt;4 个）：</strong>WBRT（20 Gy/5 fx 或 30 Gy/10 fx）；± 系统治疗；或大范围 SRS（部分中心可处理 &gt;10 个病灶）。</li>
+      <li><strong>软脑膜转移：</strong>预后极差（中位 OS &lt;3 个月）；鞘内化疗（如 MTX/Cytarabine）+ 鞘内 IL-2（临床试验）；WBRT 姑息。</li>
+      <li><strong>手术切除：</strong>适用于单发大病灶（&gt;3 cm）、有占位效应/脑疝风险或需明确病理（原发不明者）。</li>
+      <li><strong>BRAF V600 突变 + 脑转移：</strong>BRAF/MEK 抑制剂颅内应答率 50—60%，起效快，适合症状性急性进展。</li>
+    </ul>
+
+    <div class="callout callout-key">
+      <strong>🔑 关键证据：</strong>ABC 研究（nivolumab + ipilimumab）显示活动性脑转移患者颅内缓解率 46%，颅外 56%。COMBI-MB 研究（达拉非尼 + 曲美替尼）颅内 ORR 58%（BRAF V600E，无脑转移治疗史）。
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 18 ===================== -->
+<section id="s18">
+  <div class="sec-header"><span class="num">18</span><h2>预后因素与生存率</h2></div>
+  <div class="sec-body">
+
+    <h3>不良预后因素</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>类别</th><th>不良因素</th></tr></thead>
+        <tbody>
+          <tr><td>原发肿瘤</td><td>Breslow 厚度 &gt;4 mm、溃疡形成、高有丝分裂率（≥1/mm²）、淋巴血管侵犯、神经侵犯</td></tr>
+          <tr><td>分期</td><td>淋巴结阳性（尤其 N3）、远处转移、脑/肝转移、AJCC M1d</td></tr>
+          <tr><td>分子标记</td><td>NRAS 突变（HR 1.816 for ALM，本研究）、BRAF/NRAS/NF1 三阴性（尤其黏膜型）、TERT 启动子突变、BAP1 缺失（葡萄膜型）</td></tr>
+          <tr><td>实验室</td><td>LDH 升高（AJCC M 分期中"1"亚分型依据）、高 S-100B 水平</td></tr>
+          <tr><td>临床</td><td>确诊时分期晚、黏膜/葡萄膜亚型、ECOG PS &gt;1、脑转移（有症状）</td></tr>
+          <tr><td>治疗反应</td><td>原发免疫治疗耐药、早期进展（&lt;3 个月）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>各期 5 年 / 10 年生存率（AJCC 第 8 版）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>分期</th><th>5 年 MSS</th><th>10 年 MSS</th></tr></thead>
+        <tbody>
+          <tr><td>IA</td><td>99%</td><td>98%</td></tr>
+          <tr><td>IB</td><td>97%</td><td>94%</td></tr>
+          <tr><td>IIA</td><td>94%</td><td>88%</td></tr>
+          <tr><td>IIB</td><td>87%</td><td>82%</td></tr>
+          <tr><td>IIC</td><td>82%</td><td>75%</td></tr>
+          <tr><td>IIIA</td><td>93%</td><td>—</td></tr>
+          <tr><td>IIIB</td><td>83%</td><td>—</td></tr>
+          <tr><td>IIIC</td><td>69%</td><td>—</td></tr>
+          <tr><td>IIID</td><td>32%</td><td>—</td></tr>
+          <tr><td>IV</td><td>~34%（SEER 2016—22）</td><td>约 15—20%（免疫治疗时代改善中）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>免疫治疗时代长期生存数据</h3>
+    <ul>
+      <li>CheckMate 067（10 年随访，2024）：伊匹木单抗 + 纳武利尤单抗联合治疗 10 年总生存率 <strong>43%</strong>；纳武利尤单抗单药 <strong>37%</strong>；存活者中多数（&gt;96%）10 年无进展。</li>
+      <li>KEYNOTE-006（5 年随访）：帕博利珠单抗 5 年 OS 约 38—41%。</li>
+      <li>约 20—25% 晚期患者通过免疫治疗获得长期"功能性治愈"（持续完全缓解）。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SECTION 19 ===================== -->
+<section id="s19">
+  <div class="sec-header"><span class="num">19</span><h2>随访与复发监测</h2></div>
+  <div class="sec-body">
+
+    <h3>随访频率（ESMO/NCCN 2024/2026 推荐）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>分期/时间段</th><th>随访频率</th><th>主要内容</th></tr></thead>
+        <tbody>
+          <tr><td>I 期，前 5 年</td><td>每 6—12 个月</td><td>皮肤全身检查、淋巴结触诊；无需常规影像（有症状则做）</td></tr>
+          <tr><td>II 期，前 2 年</td><td>每 3—6 个月</td><td>皮肤检查、淋巴结超声或 CT；IIB/IIC 考虑 CT ± PET-CT</td></tr>
+          <tr><td>II 期，3—5 年</td><td>每 6—12 个月</td><td>同上</td></tr>
+          <tr><td>III 期，前 2 年</td><td>每 3—4 个月</td><td>CT（胸腹盆）+ 脑 MRI；S-100B/LDH；皮肤镜检</td></tr>
+          <tr><td>III 期，3—5 年</td><td>每 6 个月</td><td>CT + 脑 MRI</td></tr>
+          <tr><td>&gt;5 年（所有分期）</td><td>每 1 年</td><td>皮肤全身检查；自我检查教育</td></tr>
+          <tr><td>IV 期（系统治疗中）</td><td>每 8—12 周（治疗周期）</td><td>CT 评估疗效；ctDNA 动态监测；irAE 监测</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>ctDNA（循环肿瘤 DNA）在随访中的应用</h3>
+    <ul>
+      <li>检测 BRAF V600E cfDNA：比影像学早 2—3 个月发现复发，敏感性约 70—80%。</li>
+      <li>ctDNA 阴性的 III/IV 期患者预后明显优于 ctDNA 阳性者。</li>
+      <li>CSCO 2025 推荐作为辅助检测工具，尚未成为独立治疗决策依据。</li>
+    </ul>
+
+    <h3>自我检查教育要点</h3>
+    <ul>
+      <li>每月自我全身皮肤检查（使用镜子检查背部）。</li>
+      <li>使用防晒系数 ≥50 的广谱防晒霜，避免 10:00—16:00 长时间户外暴露。</li>
+      <li>禁止使用人工晒黑设备（日晒床）。</li>
+      <li>家族性黑色素瘤患者的一级亲属：建议从 10 岁起定期皮肤镜检查。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SECTION 20 ===================== -->
+<section id="s20">
+  <div class="sec-header"><span class="num">20</span><h2>中国黑色素瘤的特殊性</h2></div>
+  <div class="sec-body">
+
+    <h3>中国 vs 西方的关键差异</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>特征</th><th>中国</th><th>西方（白种人）</th></tr></thead>
+        <tbody>
+          <tr><td>主要亚型</td><td>肢端型 ≈50%，黏膜型 ≈20%</td><td>浅表扩散型 ≈60—70%</td></tr>
+          <tr><td>BRAF V600 突变率</td><td>约 25—35%</td><td>约 40—50%</td></tr>
+          <tr><td>KIT 突变率</td><td>约 10—20%（肢端/黏膜型）</td><td>约 1—3%（总体）</td></tr>
+          <tr><td>UV 相关性</td><td>低（主要亚型与 UV 无关）</td><td>高（UV 是主要危险因素）</td></tr>
+          <tr><td>确诊时分期</td><td>偏晚（隐蔽部位）</td><td>偏早（皮肤可见，筛查更普及）</td></tr>
+          <tr><td>死亡/发病比</td><td>较高</td><td>较低</td></tr>
+          <tr><td>免疫治疗应答率（晚期）</td><td>总体低于皮肤型（肢端/黏膜型约 15—20%）</td><td>约 30—40%（皮肤型）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>CSCO 分亚型指南的意义</h3>
+    <p>CSCO 恶性黑色素瘤诊疗指南是<strong>全球首个按皮肤、肢端、黏膜和葡萄膜等不同亚型制定诊疗方案的指南</strong>，充分体现中国黑色素瘤生物学特征和临床实践的特殊性，避免照搬以皮肤型为主的 NCCN 指南。</p>
+
+    <h3>中国原研药物的贡献</h3>
+    <ul>
+      <li><strong>特瑞普利单抗（Toripalimab）：</strong>中国首个获批的 PD-1 抑制剂，POLARIS-01 研究证实在中国黏膜型黑色素瘤中有效，ORR 20.7%（2018 年 NMPA 批准）。</li>
+      <li><strong>卡瑞利珠单抗（Camrelizumab）：</strong>联合阿帕替尼+替莫唑胺（CAP-03）方案用于肢端型，ORR 64%，中位 PFS 18.4 个月（CSCO 2025 I 级推荐）。</li>
+      <li><strong>阿帕替尼（Apatinib）：</strong>VEGFR-2 抑制剂，联合免疫治疗在肢端和黏膜型中均显示协同效应。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== REFERENCES ===================== -->
+<section id="references">
+  <div class="sec-header"><span class="num">📚</span><h2>参考文献</h2></div>
+  <div class="sec-body">
+    <ol>
+      <li>
+        中国临床肿瘤学会（CSCO）. <em>恶性黑色素瘤诊疗指南 2024/2025</em>. 人民卫生出版社. 
+        <a href="https://www.csco.ac.cn/" target="_blank">https://www.csco.ac.cn/</a>
+      </li>
+      <li>
+        National Comprehensive Cancer Network (NCCN). <em>NCCN Clinical Practice Guidelines in Oncology: Melanoma: Cutaneous, Version 2.2026</em>.
+        <a href="https://www.nccn.org/guidelines/guidelines-detail?category=1&id=1492" target="_blank">https://www.nccn.org/guidelines/guidelines-detail?category=1&id=1492</a>
+      </li>
+      <li>
+        Michielin O, et al. <em>European consensus-based interdisciplinary guideline for melanoma. Part 2: Treatment – Update 2024</em>. European Journal of Cancer, 2024.
+        <a href="https://dspace.library.uu.nl/items/599c4e62-ff0b-4ea6-a91c-41d2dbbad975" target="_blank">Full text</a>
+      </li>
+      <li>
+        Garbe C, et al. <em>Cutaneous melanoma: ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up</em>. Annals of Oncology, 2024.
+        <a href="https://www.annalsofoncology.org/article/S0923-7534(24)04912-3/fulltext" target="_blank">https://doi.org/10.1016/j.annonc.2024.11.001</a>
+      </li>
+      <li>
+        Gershenwald JE, et al. <em>Melanoma staging: Evidence-based changes in the American Joint Committee on Cancer eighth edition cancer staging manual</em>. CA: A Cancer Journal for Clinicians, 2017; 67(6): 472–492.
+        <a href="https://doi.org/10.3322/caac.21409" target="_blank">https://doi.org/10.3322/caac.21409</a>
+      </li>
+      <li>
+        Larkin J, et al. <em>Five-Year Survival with Combined Nivolumab and Ipilimumab in Advanced Melanoma (CheckMate 067)</em>. N Engl J Med, 2019; 381: 1535–1546.
+        <a href="https://doi.org/10.1056/NEJMoa1910836" target="_blank">https://doi.org/10.1056/NEJMoa1910836</a>
+      </li>
+      <li>
+        Larkin J, et al. <em>10-Year Outcomes with Nivolumab Plus Ipilimumab (CheckMate 067)</em>. N Engl J Med, 2023; 388: 2545–2554.
+        <a href="https://doi.org/10.1056/NEJMoa2301801" target="_blank">https://doi.org/10.1056/NEJMoa2301801</a>
+      </li>
+      <li>
+        Long GV, et al. <em>Adjuvant Dabrafenib plus Trametinib in Stage III BRAF-Mutated Melanoma (COMBI-AD)</em>. N Engl J Med, 2017; 377: 1813–1823.
+        <a href="https://doi.org/10.1056/NEJMoa1708539" target="_blank">https://doi.org/10.1056/NEJMoa1708539</a>
+      </li>
+      <li>
+        Eggermont AMM, et al. <em>Adjuvant Pembrolizumab versus Placebo in Resected Stage III Melanoma (KEYNOTE-054)</em>. N Engl J Med, 2018; 378: 1789–1801.
+        <a href="https://doi.org/10.1056/NEJMoa1802357" target="_blank">https://doi.org/10.1056/NEJMoa1802357</a>
+      </li>
+      <li>
+        Luke JJ, et al. <em>Pembrolizumab versus Placebo as Adjuvant Therapy in Completely Resected Stage IIB or IIC Melanoma (KEYNOTE-716)</em>. N Engl J Med, 2022; 386: 1385–1395.
+        <a href="https://doi.org/10.1056/NEJMoa2200311" target="_blank">https://doi.org/10.1056/NEJMoa2200311</a>
+      </li>
+      <li>
+        Weber J, et al. <em>Adjuvant Nivolumab versus Ipilimumab in Resected Stage III or IV Melanoma (CheckMate 238)</em>. N Engl J Med, 2017; 377: 1824–1835.
+        <a href="https://doi.org/10.1056/NEJMoa1709030" target="_blank">https://doi.org/10.1056/NEJMoa1709030</a>
+      </li>
+      <li>
+        Ascierto PA, et al. <em>Sequential immunotherapy and targeted therapy for BRAFV600 mutated melanoma: 4-year survival from the phase II SECOMBIT trial</em>. Nature Communications, 2024; 15: 203.
+        <a href="https://doi.org/10.1038/s41467-023-44475-6" target="_blank">https://doi.org/10.1038/s41467-023-44475-6</a>
+      </li>
+      <li>
+        Blank CU, et al. <em>Neoadjuvant versus Adjuvant Pembrolizumab for Resected Stage III Melanoma (NADINA)</em>. N Engl J Med, 2024; 391: 1696–1708.
+        <a href="https://doi.org/10.1056/NEJMoa2402252" target="_blank">https://doi.org/10.1056/NEJMoa2402252</a>
+      </li>
+      <li>
+        Tawbi HA, et al. <em>Relatlimab and Nivolumab versus Nivolumab in Untreated Advanced Melanoma (RELATIVITY-047)</em>. N Engl J Med, 2022; 386: 24–34.
+        <a href="https://doi.org/10.1056/NEJMoa2109970" target="_blank">https://doi.org/10.1056/NEJMoa2109970</a>
+      </li>
+      <li>
+        Nathan P, et al. <em>Overall Survival Benefit with Tebentafusp in Metastatic Uveal Melanoma (IMCgp100-202)</em>. N Engl J Med, 2021; 385: 1196–1206.
+        <a href="https://doi.org/10.1056/NEJMoa2103485" target="_blank">https://doi.org/10.1056/NEJMoa2103485</a>
+      </li>
+      <li>
+        Cui C, et al. <em>CSCO Guidelines for Malignant Melanoma 2023 Update: Progress and Clinical Practice in China</em>. Cancer Medicine, 2023.
+        <a href="https://doi.org/10.1002/cam4.6252" target="_blank">https://doi.org/10.1002/cam4.6252</a>
+      </li>
+      <li>
+        Chi Z, et al. <em>Imatinib in Chinese patients with melanoma: a retrospective analysis</em>. Ann Oncol, 2011; 22(9): 2062–2068.
+        <a href="https://doi.org/10.1093/annonc/mdq648" target="_blank">https://doi.org/10.1093/annonc/mdq648</a>
+      </li>
+      <li>
+        Faries MB, et al. <em>Completion Dissection or Observation for Sentinel-Node Metastasis in Melanoma (MSLT-II)</em>. N Engl J Med, 2017; 376: 2211–2222.
+        <a href="https://doi.org/10.1056/NEJMoa1613210" target="_blank">https://doi.org/10.1056/NEJMoa1613210</a>
+      </li>
+      <li>
+        Henderson MA, et al. <em>Adjuvant lymph-node field radiotherapy versus observation only in patients with melanoma at high risk of further lymph-node field relapse (ANZMTG 01.02/TROG 02.01)</em>. Lancet Oncol, 2015; 16(9): 1049–1060.
+        <a href="https://doi.org/10.1016/S1470-2045(15)00187-4" target="_blank">https://doi.org/10.1016/S1470-2045(15)00187-4</a>
+      </li>
+      <li>
+        Simons EA, et al. <em>A Review of Epidemiology and Cancer Biology of Malignant Melanoma</em>. PMC, 2021.
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8210625/" target="_blank">https://pmc.ncbi.nlm.nih.gov/articles/PMC8210625/</a>
+      </li>
+      <li>
+        CancerFacts. <em>黑色素瘤中国流行病学与分子特征</em>. 康富百科.
+        <a href="https://www.cancerfacts.cn/zh/melanoma/" target="_blank">https://www.cancerfacts.cn/zh/melanoma/</a>
+      </li>
+      <li>
+        崔传亮等. <em>2025年黑色素瘤中国临床肿瘤学会和美国国家综合癌症网络指南更新解读</em>. 实用肿瘤杂志.
+        <a href="https://html.rhhz.net/syzlzz/html/6a3b687f61b753c0c6658746f71a7864.htm" target="_blank">全文链接</a>
+      </li>
+      <li>
+        肖杰等. <em>近5年单中心肢端型及皮肤型黑色素瘤外科治疗患者的预后因素分析</em>. 中国肿瘤外科杂志, 2022.
+        <a href="https://www.china-oncology.com/zh/article/doi/10.19401/j.cnki.1007-3639.2022.12.003/" target="_blank">全文链接</a>
+      </li>
+      <li>
+        Melanoma Staging (AJCC 8th). Oncol.net review article.
+        <a href="https://oncol.net/cancers/melanoma/staging/" target="_blank">https://oncol.net/cancers/melanoma/staging/</a>
+      </li>
+      <li>
+        黑色素瘤预后与生存率（综述）. Health Facts 循证医学.
+        <a href="https://zh.iliveok.com/health/hei-se-su-liu-yu-hou-fen-qi-hua-fen-de-sheng-cun-lu-fu-fa-feng-xian-ji-ying-xiang-yu-hou-de-yin-su_141048i15941.html" target="_blank">全文链接</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  <p>本文档整理于 2026 年 11 月，依据 CSCO 2025、NCCN 2026 V2、ESMO 2024 等最新指南。</p>
+  <p>仅供医学学习参考，临床决策请遵循最新指南及个体化原则。</p>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', function(){
+    document.getElementById('btt').style.display = window.scrollY > 400 ? 'flex' : 'none';
+  });
+</script>
+</body>
+</html>
